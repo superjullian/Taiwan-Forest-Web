@@ -1,0 +1,6 @@
+# 內部交付說明，不進公開 repo
+README.md
+.DS_Store
+/dist/
+/.vercel/
+/.env*
