@@ -16,12 +16,18 @@ if ((originUrl.protocol !== "https:" && !(local && originUrl.protocol === "http:
 const origin = originUrl.origin;
 const brand = "ABOVE 3,000";
 const siteName = "ABOVE 3,000 — Taiwan Mountain Journal";
+const logoPath = "/assets/brand/above-3000.png";
+const logoSize = 256;
 const { generator, images: photos } = JSON.parse(await readFile(new URL("scripts/photos.json", root), "utf8"));
 const esc = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const pathFor = file => file === "index.html" ? "/" : `/${file}`;
 const humanDate = iso => new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso));
 const sourceLink = key => `<a href="${esc(sources[key][1])}">${esc(sources[key][0])}</a>`;
 const imagePath = (id, size) => `/assets/images/ai-${id}-${size}.webp`;
+
+function logoImage(size) {
+  return `<img class="brand-mark" src="${logoPath}" width="${size}" height="${size}" alt="" decoding="async">`;
+}
 
 function image(id, sizes, priority = false) {
   return `<img src="${imagePath(id, 640)}" srcset="${imagePath(id, 640)} 640w, ${imagePath(id, 1280)} 1280w" sizes="${sizes}" width="1280" height="800" alt="${esc(photos[id].alt)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
@@ -54,7 +60,10 @@ function renderBody(template) {
 }
 function graph(file, p, canonical) {
   const site = { "@type": "WebSite", "@id": origin + "/#website", name: siteName, alternateName: brand, url: origin + "/", inLanguage: "en", publisher: { "@id": origin + "/#publisher" } };
-  const org = { "@type": "Organization", "@id": origin + "/#publisher", name: brand, url: origin + "/editorial-policy.html" };
+  const org = {
+    "@type": "Organization", "@id": origin + "/#publisher", name: brand, url: origin + "/editorial-policy.html",
+    logo: { "@type": "ImageObject", url: origin + logoPath, width: logoSize, height: logoSize },
+  };
   const page = { "@type": p.type === "Article" ? "WebPage" : p.type, "@id": canonical + "#webpage", url: canonical, name: p.title, description: p.description, inLanguage: "en",
     isPartOf: { "@id": site["@id"] }, publisher: { "@id": org["@id"] }, dateModified: p.modified || checked };
   const nodes = [site, org, page];
@@ -100,6 +109,9 @@ function renderPage(file, page, body) {
   <title>${esc(title)}</title><meta name="description" content="${esc(page.description)}">
   <meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#13231c">
   <link rel="canonical" href="${esc(canonical)}"><link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/assets/brand/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" sizes="180x180">
   <meta property="og:type" content="${article ? "article" : "website"}"><meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="${esc(siteName)}"><meta property="og:url" content="${esc(canonical)}">
   <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(page.description)}">
@@ -110,7 +122,9 @@ function renderPage(file, page, body) {
 </head><body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="bar"><div class="shell bar-inner">
-  <a class="wordmark" href="/" aria-label="ABOVE 3,000, home"><b>ABOVE 3,000</b><span>Taiwan Mountain Journal</span></a>
+  <a class="wordmark" href="/" aria-label="ABOVE 3,000, home">
+    ${logoImage(52)}<span class="wordmark-type"><b>${brand}</b><small>Taiwan Mountain Journal</small></span>
+  </a>
   <nav aria-label="Primary">${nav.map(([href,label]) => `<a href="/${href}"${href===file?' aria-current="page"':""}>${label}</a>`).join("")}
     <a class="bulletin-link" href="${sources.trails[1]}">Trail status ↗</a></nav>
 </div></header>
@@ -120,7 +134,7 @@ function renderPage(file, page, body) {
     ${home ? '<a class="button" href="/routes.html">Explore the route index <span aria-hidden="true">→</span></a>' : ""}
     ${byline}</div>${page.image ? figure(page.image, true) : ""}</div>
 </div></div>${renderBody(body)}</main>
-<footer class="footer"><div class="shell foot-inner"><div><a class="foot-name" href="/">ABOVE 3,000</a><p>An independent, noncommercial Taiwan mountain journal.</p></div>
+<footer class="footer"><div class="shell foot-inner"><div><a class="foot-name" href="/">${logoImage(38)}${brand}</a><p>An independent, noncommercial Taiwan mountain journal.</p></div>
   <nav aria-label="Footer"><a href="/routes.html">Route index</a><a href="/faq.html">Hiking FAQ</a><a href="/editorial-policy.html">Editorial standards</a><a href="/credits.html">Image notes &amp; sources</a></nav></div></footer>
 </body></html>\n`;
 }
