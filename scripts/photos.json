@@ -1,0 +1,54 @@
+{
+  "generator": "OpenAI ImageGen",
+  "images": {
+    "chilai": {
+      "place": "Chilai ridgeline",
+      "alt": "AI-generated illustration. Rocky mountain ridges rising above a cloud-filled valley.",
+      "caption": "A high ridge inspired by Taiwan’s Chilai massif.",
+      "prompt": "A sweeping Taiwan Central Mountain Range ridgeline inspired by Chilai, seen from an adjacent high shoulder. Weathered dark slate teeth in the center, deep folds of silvergrass and low juniper, a thin quilt of cloud down in the valley and restrained blue morning sky. Broad perspective, like a 32 mm lens."
+    },
+    "paiyun": {
+      "place": "A Yushan mountain refuge",
+      "alt": "AI-generated illustration. A mountain refuge with a metal roof among high-elevation trees.",
+      "caption": "A mountain refuge inspired by the approach to Paiyun Lodge.",
+      "prompt": "Atmospheric Yushan backcountry lodge concept near Taiwan's alpine tree line. A modest two-storey red-brick mountain refuge with a dull green-gray corrugated metal roof stands among Taiwan hemlocks on a steep slope. View diagonally across the ravine in soft afternoon light. The structure is illustrative. No signs or letters. Do not show people or a path diagram."
+    },
+    "hehuan": {
+      "place": "Hehuanshan grassland",
+      "alt": "AI-generated illustration. Morning light falling across an open ridge of golden arrow bamboo.",
+      "caption": "Open, grassy ridges inspired by Hehuanshan.",
+      "prompt": "Sunrise on the rounded, open high slopes of Taiwan's Hehuanshan. Layers of intensely textured golden-green dwarf arrow bamboo and silvergrass on a broad convex ridge, cutting diagonally toward the left with muted distant summits, blue haze and a very faint walking path. Warm sidelighting, quiet cloudless patches, no buildings, roads or signs."
+    },
+    "taroko": {
+      "place": "Taroko marble gorge",
+      "alt": "AI-generated illustration. A narrow river passing between folded marble walls and forest.",
+      "caption": "Marble, forest and river forms inspired by Taroko Gorge.",
+      "prompt": "A river-level telephoto view into a narrow marble canyon in the style of Taiwan's Taroko Gorge. Tall walls of diagonally folded pale marble and dark schist, green subtropical forest crowded above, a winding opaque turquoise-gray river and gravel shoal below, soft overcast light. No roads, people, footpaths, bridges, tunnels or signs."
+    },
+    "xueshan": {
+      "place": "Xueshan cirque in winter",
+      "alt": "AI-generated illustration. Old snow among the rocks of a broad mountain cirque.",
+      "caption": "A winter cirque inspired by the Xueshan range.",
+      "prompt": "An alpine cirque in Taiwan's Xueshan range in late winter, seen from inside the broad rocky bowl. Small irregular patches of old snow among dark gray scree and tawny alpine vegetation, Taiwan fir forest ending lower down, muted cloud on the skyline. No markers, people, glaciers or Alpine chalets."
+    },
+    "yushan-trail": {
+      "place": "Yushan forest approach",
+      "alt": "AI-generated illustration. A narrow, moss-edged trail among mountain trees in mist.",
+      "caption": "A forest approach inspired by Yushan.",
+      "prompt": "On a misty forest approach inspired by Yushan in Taiwan, looking along a narrow mountain footpath on damp earth and slate, twisting hemlock trunks, moss, delicate fern fronds and a cloud-softened background. Quiet low-contrast greens, no people, signage, handrails or buildings."
+    },
+    "yushan-light": {
+      "place": "High-mountain sunrise",
+      "alt": "AI-generated illustration. An orange dawn over overlapping mountain ridges and a sea of clouds.",
+      "caption": "Dawn above Taiwan’s high mountains.",
+      "prompt": "Sunrise from Taiwan's high mountains, above a stratified sea of clouds. Thin orange-red line at the sun against distant overlapping blue-gray silhouettes with one close dark ridge. Natural light and restrained natural tones, not a fantasy sunset. No snowcaps or structures."
+    },
+    "chilai-north": {
+      "place": "Chilai’s high ridges",
+      "alt": "AI-generated illustration. A steep grass-covered ridge and exposed, layered rock.",
+      "caption": "A northern Chilai ridge study.",
+      "prompt": "A close, steep triangular slate ridge inspired by northern Chilai, Taiwan, dark fractured rock faces beside a green tussock-grass crest and tightly folded mountains behind. Late afternoon thin high cloud, clear detail in rock layers. No trail marks, no people, no identifiable summit signage."
+    }
+  },
+  "direction": "Use case: photorealistic-natural. Produce one original photographic-style AI landscape for ABOVE 3,000, a nonprofit hiking journal. Single uninterrupted wide horizontal frame, about 3:2, subject comfortably in the central 80% for a 16:10 or 1.91:1 crop. Restrained natural Taiwan travel editorial look, realistic geology and vegetation, tactile, credible scale, quietly composed, no HDR, no captions, no human-made text, no logos, no frames or montage. This is an atmospheric illustration, not a location record."
+}

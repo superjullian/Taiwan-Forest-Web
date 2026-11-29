@@ -5,6 +5,40 @@
   "buildCommand": "node scripts/build.mjs",
   "outputDirectory": "dist",
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": true }
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/article.html",
+      "destination": "/yushan-permit-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/hero-ridge.jpg",
+      "destination": "/assets/images/ai-chilai-1280.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/article-chilai-ridge.jpg",
+      "destination": "/assets/images/ai-chilai-north-1280.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/film-yushan-sunrise.jpg",
+      "destination": "/assets/images/ai-yushan-light-1280.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/route-day-hikes.jpg",
+      "destination": "/assets/images/ai-taroko-1280.webp",
+      "permanent": true
+    },
+    {
+      "source": "/assets/images/field-test-pack.jpg",
+      "destination": "/assets/images/ai-yushan-trail-1280.webp",
+      "permanent": true
+    }
   ]
 }
