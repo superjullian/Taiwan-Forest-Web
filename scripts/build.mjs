@@ -46,6 +46,7 @@ function credits() {
   return Object.entries(photos).map(([id, p]) => `<figure class="credit-tile" id="photo-${id}">
     ${image(id, "(min-width: 760px) 305px, 90vw")}
     <figcaption><p class="image-label">AI illustration</p><h3>${esc(p.place)}</h3><p>${esc(p.caption)}</p>
+    ${p.sources ? `<p class="source-line">${p.sources.map(sourceLink).join(" · ")}</p>` : ""}
     <a class="original" href="${imagePath(id, 1280)}">View full image<span class="sr-only"> of ${esc(p.place)}</span> ↗</a></figcaption></figure>`).join("\n");
 }
 function renderBody(template) {
@@ -76,7 +77,7 @@ function graph(file, p, canonical) {
   if (p.type === "Article") {
     page.mainEntity = { "@id": canonical + "#article" };
     nodes.push({ "@type": "Article", ...page.mainEntity, headline: p.h1, description: p.description, inLanguage: "en", mainEntityOfPage: { "@id": page["@id"] }, image: origin + "/assets/images/ai-" + p.share + "-share.jpg", author: { "@id": org["@id"] }, publisher: { "@id": org["@id"] },
-      datePublished: "2026-11-29T00:00:00+08:00", dateModified: (p.modified || checked) + "T00:00:00+08:00", citation: p.sources.map(key => sources[key][1]) });
+      datePublished: (p.published || checked) + "T00:00:00+08:00", dateModified: (p.modified || checked) + "T00:00:00+08:00", citation: p.sources.map(key => sources[key][1]) });
   }
   if (p.type === "FAQPage") page.mainEntity = faqGroups.flatMap(g => g.questions.map(([id, q, a]) => ({
     "@type": "Question", "@id": canonical + "#" + id, name: q, acceptedAnswer: { "@type": "Answer", text: a }
@@ -100,7 +101,7 @@ function renderPage(file, page, body) {
   const title = `${page.title} | ${brand}`;
   const heroClass = page.image ? "mast mast-with-photo" : "mast mast-text";
   const date = page.modified || checked;
-  const byline = `<p class="review">${article ? '<a href="/editorial-policy.html">ABOVE 3,000 editorial</a><span aria-hidden="true"> · </span>' : ""}Sources checked <time datetime="${date}">${humanDate(date)}</time></p>`;
+  const byline = `<p class="review">${article ? '<a href="/editorial-policy.html">ABOVE 3,000 editorial</a><span aria-hidden="true"> · </span>Sources checked' : "Updated"} <time datetime="${date}">${humanDate(date)}</time></p>`;
   const crumbs = home ? "" : `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>${article ? '<a href="/routes.html">Route index</a><span aria-hidden="true">/</span>' : ""}<span aria-current="page">${esc(page.name)}</span></nav>`;
   const shareUrl = `${origin}/assets/images/ai-${page.share}-share.jpg`;
   return `<!doctype html>

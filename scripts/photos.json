@@ -1,6 +1,20 @@
 {
   "generator": "OpenAI ImageGen",
   "images": {
+    "xueshan-forest": {
+      "place": "Xueshan’s Black Forest",
+      "alt": "AI-generated illustration. Filtered daylight falls between closely spaced fir trunks on a mossy, rocky slope.",
+      "caption": "A Taiwan fir stand inspired by the Black Forest on Xueshan’s eastern approach.",
+      "prompt": "An original wide landscape-oriented photographic-style field-journal illustration of Taiwan’s Xueshan Black Forest (黑森林) in Shei-Pa National Park. From within a subalpine Taiwan fir stand, predominantly mature Abies kawakamii, tall straight gray-brown trunks and dark green spires, spare lower branches, patches of green moss amid brown fallen needles and angular gray rocks on a gently inclined forest floor. Low morning light filters sideways through a little cool mist. Delicate natural texture, believable spacing and locally plausible ecology. Frame through nearby trunks into the depth of the stand; no giant redwoods, tropical tree ferns, European crags, fantasy sunbeams, buildings, hikers, markings, readable text, maps, watermarks or trail directions. One uninterrupted 3:2 horizontal frame with the most important shapes within the middle for 16:10 or 1.91:1 cropping, restrained natural color, professional Taiwanese mountain journal.",
+      "sources": ["xuePlants","eastXue"]
+    },
+    "jiaming-lake": {
+      "place": "Jiaming Lake grassland",
+      "alt": "AI-generated illustration. A small oval blue lake sits in a hollow of grassy slopes beneath low clouds.",
+      "caption": "The lake basin and arrow-bamboo grassland on the southeast side of Sancha Mountain inspired this scene.",
+      "prompt": "Create one original photographic-style editorial landscape for Taiwan’s ABOVE 3,000 hiking journal, a wide horizontal frame around 3:2, composed for cropping to 16:10 and 1.91:1, no typography. Jiaming Lake (嘉明湖), beneath the broad grassy shoulder of Sancha Mountain in Taitung, Taiwan. View diagonally down from the slope into a small, calm, elongated oval slate-blue tarn cupped in a shallow open hollow of tawny-green Yushan arrow bamboo grassland. Let the close basin rim and gently folding slopes fill most of the composition, with the small lake slightly below center, a thin stony margin on part of the shoreline, no inlet or outlet visible. Soft cool mountain daylight and broken cloud, natural muted colors, credible scale, no dramatic alpine horns, trees at the shoreline, snow, islands, trails marked on the image, humans, structures, labels, captions, borders, or watermark. Quiet natural-history journal illustration inspired by the site's real topography, not a map.",
+      "sources": ["jiaming"]
+    },
     "chilai": {
       "place": "Chilai ridgeline",
       "alt": "AI-generated illustration. Rocky mountain ridges rising above a cloud-filled valley.",
@@ -47,6 +61,7 @@
       "place": "Chilai’s high ridges",
       "alt": "AI-generated illustration. A steep grass-covered ridge and exposed, layered rock.",
       "caption": "A northern Chilai ridge study.",
+      "sources": ["qilai"],
       "prompt": "A close, steep triangular slate ridge inspired by northern Chilai, Taiwan, dark fractured rock faces beside a green tussock-grass crest and tightly folded mountains behind. Late afternoon thin high cloud, clear detail in rock layers. No trail marks, no people, no identifiable summit signage."
     }
   },
