@@ -1,6 +1,55 @@
 {
   "generator": "OpenAI ImageGen",
   "images": {
+    "yushan-north-face": {
+      "place": "The north face of the Yushan massif",
+      "alt": "AI-generated illustration. A layered grey rock face rises above a cloud-filled valley, with stones and a wind-pruned shrub in the foreground.",
+      "caption": "The view back toward the Main Peak from Yushan’s northern ridge inspired this study of the rock face.",
+      "prompt": "Create a completely original realistic AI landscape illustration for an English-language Taiwan mountain field guide. One horizontal 3:2 editorial landscape frame, photographic realism, naturally uneven geology and vegetation specific to subtropical Taiwan, ordinary weather, unforced color, realistic size of foliage and hill forms. Compose the subject in the central portion for a closer 16:10 and social preview crop. No writing, maps, graphic borders, people, logos, signs, arrows, huts, flags or trail blazes. No imaginary infrastructure, Alps, tropical palms or snow. This is a habitat illustration, not a route diagram. From a quiet shoulder high on the Yushan North Peak ridge, look south toward the close steep grey rocky north face of Taiwan's Jade Mountain massif. A broad asymmetrical triangular summit, layered and fractured grey-brown sedimentary ribs with pale scree gullies, a little low wind-pruned juniper among rocky foreground, cloud wisps resting in the deep valleys. Clear cool early light, horizon high, no distant overseas alps or knife-like spires.",
+      "sources": [
+        "northAccount",
+        "northSafety"
+      ]
+    },
+    "junda-bamboo": {
+      "place": "The Junda ridge",
+      "alt": "AI-generated illustration. A tawny bamboo ridge with scattered pines runs beside a darker forest edge, with distant blue ridges beneath small clouds.",
+      "caption": "The Forestry Agency describes open bamboo and pines on one side of Junda’s ridge and denser forest on the other.",
+      "prompt": "Create a completely original realistic AI landscape illustration for an English-language Taiwan mountain field guide. One horizontal 3:2 editorial landscape frame, photographic realism, naturally uneven geology and vegetation specific to subtropical Taiwan, ordinary weather, unforced color, realistic size of foliage and hill forms. Compose the subject in the central portion for a closer 16:10 and social preview crop. No writing, maps, graphic borders, people, logos, signs, arrows, huts, flags or trail blazes. No imaginary infrastructure, Alps, tropical palms or snow. This is a habitat illustration, not a route diagram. On Junda Mountain in Nantou County at about 3,200 m, stand on a rolling sunlit ridge with a slope of straw-green Taiwan arrow bamboo, scattered short wind-shaped pines and a darker forest edge. An uneven summit shoulder continues through the center of the picture; layers of forested mountains far below, scattered cumulus in a pale-blue sky. Midmorning in Taiwan, textured natural vegetation; the key subject is the contrast between the bamboo slope and the denser woods.",
+      "sources": [
+        "jundaGuide"
+      ]
+    },
+    "yangtou-crest": {
+      "place": "The Yangtou ridge above Ci’en",
+      "alt": "AI-generated illustration. Bamboo and conifers frame a steep wooded outcrop above a misty mountain valley.",
+      "caption": "The wooded, mist-prone slopes above Ci’en inspired this close view of the ridge.",
+      "prompt": "Create a completely original realistic AI landscape illustration for an English-language Taiwan mountain field guide. One horizontal 3:2 editorial landscape frame, photographic realism, naturally uneven geology and vegetation specific to subtropical Taiwan, ordinary weather, unforced color, realistic size of foliage and hill forms. Compose the subject in the central portion for a closer 16:10 and social preview crop. No writing, maps, graphic borders, people, logos, signs, arrows, huts, flags or trail blazes. No imaginary infrastructure, Alps, tropical palms or snow. This is a habitat illustration, not a route diagram. At the upper ridge on the approach to Yangtou Mountain above Ci'en in Taroko, Taiwan, foreground of subdued fern-green and yellow-green arrow bamboo and dark conifers along the steep rising shoulder, a compact wooded crag of grey fractured metamorphic rock in middle distance, densely overlapping Central Range ridges beyond. Humid clear interval in drifting orographic fog; intimate compressed view across the ridge and the gorge beyond, not a fantastical horn or stylized sheep head.",
+      "sources": [
+        "yangLocal",
+        "yangCien"
+      ]
+    },
+    "pingfeng-valley": {
+      "place": "The Tacijili valley below Pingfeng",
+      "alt": "AI-generated illustration. A narrow stream flows between moss-covered boulders below steep forested slopes and low cloud.",
+      "caption": "This scene depicts the forested river valley on the Pingfeng approach. The park marks the designated bypass in the field.",
+      "prompt": "Create a completely original realistic AI landscape illustration for an English-language Taiwan mountain field guide. One horizontal 3:2 editorial landscape frame, photographic realism, naturally uneven geology and vegetation specific to subtropical Taiwan, ordinary weather, unforced color, realistic size of foliage and hill forms. Compose the subject in the central portion for a closer 16:10 and social preview crop. No writing, maps, graphic borders, people, logos, signs, arrows, huts, flags or trail blazes. No imaginary infrastructure, Alps, tropical palms or snow. This is a habitat illustration, not a route diagram. Focus on the character of the high Tacijili mountain stream valley below Mount Pingfeng at Dayuling, Taiwan. View along a narrow cold stream bending among large rounded grey boulders, damp moss and river-smoothed rock; steep, dark forested slopes on both sides and drifting mist high in the valley. Temperate Taiwanese broadleaf trees and scattered conifers, softly filtered daylight. Photograph-like but entirely original. No path across the water, bridges, ropes or stepping-stone route.",
+      "sources": [
+        "pingTerrain",
+        "pingEntrance"
+      ]
+    },
+    "dajian-meadow": {
+      "place": "The Youpolan meadow",
+      "alt": "AI-generated illustration. An undulating bamboo meadow meets a stand of dark conifers, with a succession of blue ridges on the horizon.",
+      "caption": "The grassy opening around Youpolan, between the Songmao climb and the summit outings, inspired this scene.",
+      "prompt": "Create a completely original realistic AI landscape illustration for an English-language Taiwan mountain field guide. One horizontal 3:2 editorial landscape frame, photographic realism, naturally uneven geology and vegetation specific to subtropical Taiwan, ordinary weather, unforced color, realistic size of foliage and hill forms. Compose the subject in the central portion for a closer 16:10 and social preview crop. No writing, maps, graphic borders, people, logos, signs, arrows, huts, flags or trail blazes. No imaginary infrastructure, Alps, tropical palms or snow. This is a habitat illustration, not a route diagram. A tranquil opening in the high Youpolan (油婆蘭) meadows along Taiwan's Dajian and Xiaojian itinerary in the Xueshan Range. A broad gently rolling saddle covered in patchy tawny green arrow bamboo near the edge of dark Taiwanese hemlock and fir, rounded forested peaks receding in soft blue layers beyond; diffuse high-altitude afternoon light under a patch of broken cloud. Low eye-level view from the grassy shoulder, no tents, pools, cabins or people. Restrained slate, olive and ochre.",
+      "sources": [
+        "dajianHut",
+        "dajianRidge"
+      ]
+    },
     "nanhu-cirque": {
       "place": "Nanhu’s upper cirque",
       "alt": "AI-generated illustration. A broad, dry mountain basin has a stony floor, sloping walls and patches of low alpine vegetation.",

@@ -4,6 +4,26 @@ export const checked = "2026-11-29";
 const trailEdition = "2026-12-02";
 
 export const sources = {
+  jundaWorks: ["Nantou Branch · forest-road repairs and rockfall precautions (Chinese)", "https://nantou.forest.gov.tw/news/0078691"],
+  northStages: ["Hike Smart Taiwan · Yushan Peaks stages and North Peak–Paiyun distance (Chinese)", "https://hike.taiwan.gov.tw/information_1.aspx?c_id=35"],
+  northAccount: ["National Park Service · the Main–North junction and North Peak ridge (Chinese)", "https://www.taiwan.nps.gov.tw/home/zh-tw/topic/18319.html"],
+  northSafety: ["Yushan National Park · wind gap, check-in and North Peak weather station (Chinese)", "https://www.ysnp.gov.tw/Trail/7fa5c242-df1a-4a8e-bcab-32dc55b1f7b6?Tab=5"],
+  jundaGuide: ["Forestry and Nature Conservation Agency · Junda walking guide and access (PDF, Chinese)", "https://recreation.forest.gov.tw/Files/RT/Doc/07-%E9%83%A1%E5%A4%A7%E5%B1%B10531.pdf"],
+  jundaRoad: ["Nantou Branch · Junda Forest Road controls, works and contact (Chinese)", "https://nantou.forest.gov.tw/ForestRoad/10003316"],
+  jundaPolice: ["National Police Agency · online mountain-entry permits (Chinese)", "https://nv2.npa.gov.tw/NM107-604Client/nV01A01Q_01_Action.do?method=doList&mode=query"],
+  yangStages: ["Hike Smart Taiwan · Taroko itineraries and the Ci’en trailhead (Chinese)", "https://hike.taiwan.gov.tw/information_1.aspx?c_id=8"],
+  yangCien: ["Taroko National Park · Ci’en and the Yangtou return time (Chinese)", "https://www.taroko.gov.tw/ch/trailsAttractions/trail-list/72"],
+  yangLocal: ["Taroko National Park · Ci’en cloud forest and Yangtou summit (Chinese)", "https://www.taroko.gov.tw/ch/trailsAttractions/attractions/34"],
+  tarokoRoutes: ["Ministry of the Interior · Yangtou and Pingfeng route distances, p. 13 (PDF, Chinese)", "https://www.nlma.gov.tw/filesys/file/EMMA/a1120424-4.pdf#page=13"],
+  highway8Dec: ["Highway Bureau · December 2026 access between Dayuling and Taroko (Chinese)", "https://www.thb.gov.tw/News_Content_Table.aspx?n=7839&s=310228"],
+  pingEntrance: ["National Park Service · new km 111.2 entrance and distance to Pingfeng Cabin (Chinese)", "https://www.nps.gov.tw/ch/titlelist/parknews/2166"],
+  pingTerrain: ["Taroko National Park · Pingfeng terrain and the Tacijili River bypass", "https://www.taroko.gov.tw/en/trailsAttractions/trail-list/176"],
+  pingUpper: ["National Park Service · upper Pingfeng trail through the large trees (Chinese)", "https://www.nps.gov.tw/ch/titlelist/parknews/1862"],
+  pingEntry: ["Taroko National Park · Pingfeng ecological zone and route permits from April 2026 (Chinese)", "https://hike.taiwan.gov.tw/news_0_1.aspx?id=4787"],
+  pingReopen: ["Taroko National Park · post-typhoon reopening dates (Chinese)", "https://www.taroko.gov.tw/ch/titlelist/news/4635"],
+  xiulinPolice: ["Ministry of the Interior · Xiulin routes exempt from police entry, including Pingfeng (PDF, Chinese)", "https://ws.moi.gov.tw/Download.ashx?n=5YWN5YWl5ZyS6LOH5paZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvT2xkRmlsZV9UQVJPS08vV2ViRmlsZXMvQXJ0aWNsZUZpbGVzLzc1NzIvZmlsZTI2MzY2NjI5ODcyMjIyOTk2MzEucGRm"],
+  dajianRidge: ["National Park Service · Dajian, Jiayang and Xiaojian ridge elevations (Chinese)", "https://www.taiwan.nps.gov.tw/home/zh-tw/trails/21204.html"],
+  dajianHut: ["National Park Service · Youpolan Hut, water and the Xiaojian return (Chinese)", "https://www.taiwan.nps.gov.tw/home/zh-tw/topic/32822.html"],
   yushan: ["Yushan National Park · Yushan Peaks Trail", "https://www.ysnp.gov.tw/En/Trail/7fa5c242-df1a-4a8e-bcab-32dc55b1f7b6?Tab=1"],
   peaks: ["Yushan National Park · summit elevations", "https://www.ysnp.gov.tw/En/StaticPage/MountainEn"],
   permits: ["Hike Smart Taiwan · Yushan permit requirements by trail", "https://hike.taiwan.gov.tw/en/notice_a1.aspx"],
@@ -104,6 +124,8 @@ export const faqGroups = [
     ["one-day", "Can I use the Yushan one-day route as a substitute for a lodge permit?", "A one-day ascent has its own application category, criteria and quota. Check the park’s one-day route and permit requirements before selecting it. An unsuccessful overnight application does not transfer into that category.", ["day", "permits"]]
   ]},
   { id: "planning", title: "Trail conditions and departure", questions: [
+    ["pingfeng-permit", "Which permit covers an overnight hike to Pingfeng from Dayuling?", "Select the Pingfeng Route in Taroko’s park entry system and request the cabin for your overnight stop. The park introduced this route on 28 April 2026 and accepts itineraries of one to three days. Check the current camping notice and bed calendar before choosing dates.", ["pingEntry", "tarokoBeds"]],
+    ["junda-approach", "Does Junda’s 7.2 km include the forest road?", "The 7.2 km is the return walk from the trailhead at forest-road km 32. Allow separate time for the drive, the police entry check and the road works on the approach. Nantou Branch posts the current controls.", ["jundaGuide", "jundaRoad"]],
     ["road", "Does an open road mean the trails beside it are open?", "A road bulletin covers road travel. Trail closures can apply even when vehicles can pass through the area. Match your trail name and entrance to the park’s entry, then check the road used to reach it.", ["taroko", "roads"]],
     ["forecast", "Where do I check the forecast for a Taiwan summit?", "Use the Central Weather Administration’s mountaineering forecast. Select the mountain or nearby high-elevation location and the hours you expect to be there. Check the approach road separately before departure.", ["weather", "roads"]],
     ["snow-hut", "Where can I check Xueshan trail and hut availability?", "Select the Xue Mountain trailhead and your dates in Shei-Pa’s route calendar. Then check the exact overnight site. Qika Cabin and the Sanliujiu temporary campground appear as separate listings. A campground allocation requires your own tent. Read the notes beside each listing before applying.", ["sheipa", "cabins", "trails"]],
@@ -129,7 +151,7 @@ export const pages = {
   "routes.html": {
     name: "Route index", type: "CollectionPage", title: "Taiwan Hiking Route Index: Peaks, Huts and Permits", h1: "Taiwan hiking route index",
     label: "Routes & access", lead: "Compare entry requirements before choosing a summit. Use the Chinese place names to match a trail sign, map or permit application.",
-    description: "Compare 21 Taiwan trail entries, including the Wuling Four Peaks, Beidawu, Nanhu and Southern Cross-Island Highway mountains. Check trailheads, permits and road closures.", share: "chilai", modified: trailEdition
+    description: "Compare 26 Taiwan trail entries, from Yangtou and Junda day hikes to Pingfeng, Yushan North Peak and the Dajian ridge. Check trailheads, permits and access notices.", share: "chilai", modified: trailEdition
   },
   "yushan-permit-guide.html": {
     name: "Yushan permit guide", type: "Article", title: "Yushan Main Peak Permits and Paiyun Lodge: A Two-Day Guide", h1: "How to plan Yushan Main Peak with a night at Paiyun Lodge",

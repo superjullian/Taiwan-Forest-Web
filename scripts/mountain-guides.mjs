@@ -1,5 +1,50 @@
 // Each entry has a matching HTML article at the site root.
 export const mountainGuides = {
+  "yushan-north-peak.html": {
+    name: "Yushan North Peak", chineseName: "玉山北峰", region: "Yushan National Park",
+    title: "Yushan North Peak from Tataka via Paiyun Lodge", h1: "Across the wind gap to Yushan North Peak",
+    lead: "The upper trail leaves the Main Peak approach at a windy gap. Beyond it a descent and a second climb lead to the weather station and a view back across Yushan’s north face.",
+    description: "Plan the Tataka return to Yushan North Peak via Paiyun Lodge. Find the two walking distances, the approved overnight stop and the exposed crossing above the lodge.",
+    image: "yushan-north-face", categories: ["overnight"],
+    indexNote: "8.5 km from Tataka Saddle to Paiyun Lodge, then 4.8 km each way between the lodge and North Peak. Include the summit and overnight stop in your application.", indexSources: ["lodge","northStages"],
+    sources: ["lodge","northStages","northAccount","peaks","transport","permits","draw","apply","northSafety","yushanStatus","weather"]
+  },
+  "junda-mountain.html": {
+    name: "Junda Mountain", chineseName: "郡大山", region: "Nantou · Forestry and Nature Conservation Agency",
+    title: "Junda Mountain from the 32 km Forest Road Trailhead", h1: "From the Junda Forest Road to the bamboo ridge",
+    lead: "The hike begins well above the valley, beyond a long forest-road approach. Roots and mud give way to a ridge of arrow bamboo, scattered pines and a succession of summits.",
+    description: "Separate Junda’s 7.2 km walking route from the long forest-road approach. Check the Nantou road works, police entry permit and return through the control point.",
+    image: "junda-bamboo", categories: ["day","closure"],
+    indexNote: "The hike is 7.2 km return from road km 32. Works at forest-road km 8–12 and 19–34 affect vehicle access. Check Nantou Branch’s notice for both journeys.", indexSources: ["jundaGuide","jundaRoad"],
+    sources: ["jundaGuide","jundaRoad","peaks","jundaPolice","jundaWorks","weather"]
+  },
+  "yangtou-mountain.html": {
+    name: "Yangtou Mountain via Ci’en", chineseName: "羊頭山", region: "Taroko National Park",
+    title: "Yangtou Mountain Day Hike from Ci’en on Highway 8", h1: "The steep climb from Ci’en to Yangtou Mountain",
+    lead: "Mist often settles around Ci’en on the Central Cross-Island Highway. From this wooded valley, the short distance on the map hides a steep climb to Yangtou’s main ridge.",
+    description: "Plan the 8.2 km return from Ci’en to Yangtou. Locate the correct Highway 8 trailhead, check the Taroko single-day permit and leave time for the road controls.",
+    image: "yangtou-crest", categories: ["day"],
+    indexNote: "8.2 km return from Ci’en, with about 1,000 m of elevation difference. Choose the single-day Yangtou permit and match the road controls to your return time.", indexSources: ["tarokoRoutes","yangCien","tarokoQuota"],
+    sources: ["yangStages","tarokoRoutes","yangLocal","tarokoQuota","apply","yangCien","highway8Dec","roads","taroko","weather"]
+  },
+  "pingfeng-mountain.html": {
+    name: "Pingfeng Mountain via Dayuling", chineseName: "屏風山", region: "Taroko National Park",
+    title: "Pingfeng Mountain from Dayuling via Pingfeng Cabin", h1: "Down to the Tacijili River and up to Pingfeng",
+    lead: "From Highway 8 the trail first loses height into the Tacijili valley. The cabin sits in the forest beyond the crossing, with a steep climb still ahead to the screen-shaped mountain.",
+    description: "Find the Highway 8 km 111.2 entrance to Pingfeng, the 2026 park permit, the cabin and the river bypass. Plan the climb back to the highway on the return.",
+    image: "pingfeng-valley", categories: ["overnight"],
+    indexNote: "About 18 km return from Highway 8 km 111.2. Select the Pingfeng park route and request the cabin for an overnight stay. Use the marked river bypass.", indexSources: ["tarokoRoutes","pingEntrance","pingEntry","pingTerrain"],
+    sources: ["pingEntrance","tarokoRoutes","pingTerrain","pingUpper","pingEntry","xiulinPolice","tarokoBeds","apply","pingReopen","taroko","highway8Dec","weather"]
+  },
+  "dajian-xiaojian.html": {
+    name: "Dajian and Xiaojian via Youpolan", chineseName: "大小劍", region: "Shei-Pa National Park",
+    title: "Dajian and Xiaojian from Songmao via Youpolan Hut", h1: "Two summit days from the Youpolan meadow",
+    lead: "From Songmao, a long climb reaches the meadow at Youpolan. The high ridge then offers two different outings, one over Jiayang to Xiaojian and another north to Dajian.",
+    description: "Plan Shei-Pa’s four-day, 30.2 km Dajian and Xiaojian itinerary. Compare Youpolan Hut and Campground, the Songmao approach and the long return over Jiayang.",
+    image: "dajian-meadow", categories: ["overnight"],
+    indexNote: "Shei-Pa’s four-day Songmao return is 30.2 km. Book Youpolan and allow for the repeated climbs between Jiayang and Xiaojian.", indexSources: ["sheiGrades","dajianHut","cabins"],
+    sources: ["sheiGrades","dajianRidge","dajianHut","sheipa","cabins","xuePermits","apply","trails","weather"]
+  },
   "nanhu-main-peak.html": {
     name: "Nanhu Main Peak", chineseName: "南湖大山", region: "Taroko National Park",
     title: "Nanhu Main Peak via Yunleng Cabin and the Five Crags", h1: "Across the Five Crags to Nanhu’s high cirque",
@@ -93,8 +138,8 @@ export const mountainGuides = {
 };
 
 export const guideRegions = [
-  { name: "Shei-Pa National Park", image: "daba-base", files: ["daba-base-via-guanwu.html", "wuling-four-peaks.html", "zhijiayang-dashan.html"] },
-  { name: "Taroko and the Nenggao trail", image: "nanhu-cirque", files: ["nanhu-main-peak.html", "qilai-south-nanhua.html"] },
-  { name: "Yushan National Park", image: "yushan-front-rocks", files: ["yushan-front-peak.html", "taguan-mountain.html", "guanshanling-mountain.html", "kuhanuosin-mountain.html"] },
-  { name: "Pingtung", image: "beidawu-hemlock", files: ["beidawu-mountain.html"] }
+  { name: "Shei-Pa National Park", image: "daba-base", files: ["daba-base-via-guanwu.html", "wuling-four-peaks.html", "zhijiayang-dashan.html", "dajian-xiaojian.html"] },
+  { name: "Taroko and the Nenggao trail", image: "nanhu-cirque", files: ["nanhu-main-peak.html", "qilai-south-nanhua.html", "yangtou-mountain.html", "pingfeng-mountain.html"] },
+  { name: "Yushan National Park", image: "yushan-front-rocks", files: ["yushan-front-peak.html", "yushan-north-peak.html", "taguan-mountain.html", "guanshanling-mountain.html", "kuhanuosin-mountain.html"] },
+  { name: "Nantou and Pingtung forest trails", image: "beidawu-hemlock", files: ["beidawu-mountain.html", "junda-mountain.html"] }
 ];
