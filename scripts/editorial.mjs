@@ -1,9 +1,14 @@
 import { mountainGuides } from "./mountain-guides.mjs";
+import { routeIndex } from "./route-index.mjs";
 
 export const checked = "2026-11-29";
 const trailEdition = "2026-12-02";
 
 export const sources = {
+  tarokoGeology: ["Taroko National Park · marble and gorge formation", "https://www.taroko.gov.tw/en/sglarticle/landform-%26-geology"],
+  yushanSunrise: ["Yushan National Park · views of sunrise and cloud from the high ridges (Chinese)", "https://www.ysnp.gov.tw/FAQ/C007000?ID=b0b6ba95-413e-411e-b730-1ec54454aa5d&PageIndex=5&PageType=1"],
+  yunlongTrail: ["Yushan National Park · Dongpu to Yunlong Waterfall", "https://www.ysnp.gov.tw/En/RecreationArea/1fbfec62-e8ce-4916-a902-a6c28c9dd33e?ID=2645d6e1-615f-4fee-8629-fbb3df188ebf&Tab=4"],
+  taoshanTrail: ["Taiwan Forest Recreation · Taoshan Waterfall approach", "https://recreation.forest.gov.tw/en/Trail/RT?tr_id=063"],
   jundaWorks: ["Nantou Branch · forest-road repairs and rockfall precautions (Chinese)", "https://nantou.forest.gov.tw/news/0078691"],
   northStages: ["Hike Smart Taiwan · Yushan Peaks stages and North Peak–Paiyun distance (Chinese)", "https://hike.taiwan.gov.tw/information_1.aspx?c_id=35"],
   northAccount: ["National Park Service · the Main–North junction and North Peak ridge (Chinese)", "https://www.taiwan.nps.gov.tw/home/zh-tw/topic/18319.html"],
@@ -110,30 +115,32 @@ export const sources = {
 
 // Every answer here is published in the visible FAQ and in its structured data.
 export const faqGroups = [
-  { id: "permits", title: "Choosing a route", questions: [
-    ["park-permits", "Do I need a permit to hike in Taiwan?", "It depends on the exact trail and how far you go. Yushan Main Peak requires both park entry and restricted mountain entry. Taroko lists Hehuan Main Peak and Mt. Shimen among the hikes that can be walked without an entry permit.", ["permits", "hehuan"]],
-    ["first-day-hike", "Which high-mountain day hike can I plan without a hut?", "Mt. Shimen in the Hehuan area is an out-and-back walk on steps above Provincial Highway 14A. The park gives about half an hour from the trail entrance to the summit. Add time for the return, rest and the walk from your parking or bus stop.", ["shimen"]],
-    ["zhuilu-open", "Can I hike Zhuilu Old Road in Taroko Gorge?", "Taroko National Park lists Zhuilu Old Road as closed after earthquake and typhoon damage in 2024. Leave it out of your itinerary until the park publishes a reopening for that trail. Check the separate road bulletin for access to other sites.", ["zhuilu", "taroko"]],
-    ["wuling", "Are Wuling Pass and Wuling Farm the same destination?", "They are different places. Wuling Pass (武嶺) is on Highway 14A in the Hehuan mountains. Wuling Farm (武陵農場) is in the Shei-Pa recreation area and is the approach for Xueshan. Use the Chinese name when checking a map or arranging transport.", ["main", "wuling"]]
+  { id: "permits", title: "Choosing a hike", questions: [
+    ["park-permits", "Do I need a permit to hike in Taiwan?", "It depends on the exact trail and how far you go. Yushan Main Peak requires both park entry and restricted mountain entry. Taroko lists Hehuan Main Peak and Mt. Shimen among the hikes that can be walked without an entry permit.", ["permits", "hehuan"], ["routes.html#permits","Compare permit requirements by route"]],
+    ["first-day-hike", "Which high-mountain day hike can I plan without a hut?", "Mt. Shimen in the Hehuan area is an out-and-back walk on steps above Provincial Highway 14A. The park gives about half an hour from the trail entrance to the summit. Add time for the return, rest and the walk from your parking or bus stop.", ["shimen"], ["hehuanshan-day-hikes.html#shimen","Find the Mt. Shimen trailhead"]],
+    ["wuling", "Are Wuling Pass and Wuling Farm the same destination?", "They are different places. Wuling Pass (武嶺) is on Highway 14A in the Hehuan mountains. Wuling Farm (武陵農場) is in the Shei-Pa recreation area and is the approach for Xueshan. Use the Chinese name when checking a map or arranging transport.", ["main", "wuling"], ["xueshan-main-east-peaks.html#route","Find the Xueshan trailhead at Wuling Farm"]]
   ]},
   { id: "foreign", title: "Yushan permits and Paiyun Lodge", questions: [
-    ["paiyun-booking", "How do I reserve Paiyun Lodge for Yushan Main Peak?", "Include Paiyun Lodge as your overnight stop in your Yushan park entry application. Check the draw calendar, then follow the payment and approval instructions in the permit portal. A space showing on the calendar alone does not give entry approval.", ["draw", "calendar"]],
-    ["advance", "When can international hikers apply for Paiyun Lodge?", "For the eligible two-day Yushan Main Peak itinerary, the advance scheme accepts applications from four months to 35 days before entry. It reserves 24 places per night from Sunday through Thursday, excluding Taiwan public holidays. The ordinary draw has its own schedule.", ["advance", "calendar"]],
-    ["paiyun-price", "How much does a night at Paiyun Lodge cost?", "The permit portal lists NT$480 per person per night for lodging. Plan food and sleeping equipment separately. The lodge is 8.5 km from the trail entrance on the Tataka approach.", ["lodge"]],
-    ["camp", "Can I camp beside Paiyun Lodge if a bed is unavailable?", "No. The official lodge rules prohibit camping around Paiyun Lodge. Check the waiting list or another date, or choose an itinerary with a designated campsite that you can reserve.", ["lodge", "draw"]],
-    ["one-day", "Can I use the Yushan one-day route as a substitute for a lodge permit?", "A one-day ascent has its own application category, criteria and quota. Check the park’s one-day route and permit requirements before selecting it. An unsuccessful overnight application does not transfer into that category.", ["day", "permits"]]
+    ["paiyun-booking", "How do I reserve Paiyun Lodge for Yushan Main Peak?", "Include Paiyun Lodge as your overnight stop in your Yushan park entry application. Check the draw calendar, then follow the payment and approval instructions in the permit portal. A space showing on the calendar alone does not give entry approval.", ["draw", "calendar"], ["yushan-permit-guide.html#permits","Yushan Main Peak application steps"]],
+    ["advance", "When can international hikers apply for Paiyun Lodge?", "For the eligible two-day Yushan Main Peak itinerary, the advance scheme accepts applications from four months to 35 days before entry. It reserves 24 places per night from Sunday through Thursday, excluding Taiwan public holidays. The ordinary draw has its own schedule.", ["advance", "calendar"], ["yushan-permit-guide.html#permits","Compare the Paiyun application windows"]],
+    ["paiyun-price", "How much does a night at Paiyun Lodge cost?", "The permit portal lists NT$480 per person per night for lodging. Plan food and sleeping equipment separately. The lodge is 8.5 km from the trail entrance on the Tataka approach.", ["lodge"], ["yushan-permit-guide.html#hut","Plan a night at Paiyun Lodge"]],
+    ["camp", "Can I camp beside Paiyun Lodge if a bed is unavailable?", "No. The official lodge rules prohibit camping around Paiyun Lodge. Check the waiting list or another date, or choose an itinerary with a designated campsite that you can reserve.", ["lodge", "draw"], ["yushan-permit-guide.html#hut","Check Paiyun lodging arrangements"]],
+    ["one-day", "Can I use the Yushan one-day route as a substitute for a lodge permit?", "A one-day ascent has its own application category, criteria and quota. Check the park’s one-day route and permit requirements before selecting it. An unsuccessful overnight application does not transfer into that category.", ["day", "permits"], ["yushan-front-peak.html#permits","See the Yushan Front Peak day route"]]
   ]},
-  { id: "planning", title: "Trail conditions and departure", questions: [
-    ["pingfeng-permit", "Which permit covers an overnight hike to Pingfeng from Dayuling?", "Select the Pingfeng Route in Taroko’s park entry system and request the cabin for your overnight stop. The park introduced this route on 28 April 2026 and accepts itineraries of one to three days. Check the current camping notice and bed calendar before choosing dates.", ["pingEntry", "tarokoBeds"]],
-    ["junda-approach", "Does Junda’s 7.2 km include the forest road?", "The 7.2 km is the return walk from the trailhead at forest-road km 32. Allow separate time for the drive, the police entry check and the road works on the approach. Nantou Branch posts the current controls.", ["jundaGuide", "jundaRoad"]],
-    ["road", "Does an open road mean the trails beside it are open?", "A road bulletin covers road travel. Trail closures can apply even when vehicles can pass through the area. Match your trail name and entrance to the park’s entry, then check the road used to reach it.", ["taroko", "roads"]],
+  { id: "route-permits", title: "Route permits and overnight stays", questions: [
+    ["pingfeng-permit", "Which permit covers an overnight hike to Pingfeng from Dayuling?", "Select the Pingfeng Route in Taroko’s park entry system and request the cabin for your overnight stop. The park introduced this route on 28 April 2026 and accepts itineraries of one to three days. Check the current camping notice and bed calendar before choosing dates.", ["pingEntry", "tarokoBeds"], ["pingfeng-mountain.html#permits","Check the Pingfeng route and cabin permit"]],
+    ["snow-hut", "Where can I check Xueshan trail and hut availability?", "Select the Xue Mountain trailhead and your dates in Shei-Pa’s route calendar. Then check the exact overnight site. Qika Cabin and the Sanliujiu temporary campground appear as separate listings. A campground allocation requires your own tent. Read the notes beside each listing before applying.", ["sheipa", "cabins", "trails"], ["xueshan-main-east-peaks.html#overnight","Compare Xueshan overnight stops"]],
+    ["qilai-entry", "Where does the permit-free Xiaoqilai walk end?", "The boundary is 1.4 km from the Qilai trailhead. Return from there if you are walking Xiaoqilai without a permit. Continuing toward Chenggong Cabin or either Qilai summit requires advance park approval.", ["hehuan", "tarokoPermits", "tarokoQuota"], ["qilai-main-north-peaks.html#approach","Find the Xiaoqilai permit boundary"]],
+    ["jiaming-permit", "Does a Jiaming Lake hut reservation cover mountain entry?", "For the lake itinerary, arrange a police mountain entry permit as well as a confirmed bed or designated campsite for each night. The Taitung Branch also has a separate registration process for a same-day return.", ["lakeRules", "lakeBooking", "lakeDay"], ["jiaming-lake-trail.html#permits","Plan Jiaming Lake entry and lodging"]],
+    ["daba-summit", "Where does the Dabajianshan hike end?", "The permitted route ends at the base of the Daba rock tower. Climbing the tower is prohibited. The mountain-trail kilometre markers start at Madala Creek, beyond the roughly 19 km Dalu East Forest Road approach from Guanwu.", ["dabaGuide", "dabaLimit", "dalu"], ["daba-base-via-guanwu.html#conditions","Find the permitted turnaround at Daba"]],
+    ["southern-three", "Do all three Southern Cross-Island Highway peaks have the same entry rules?", "All three require a police mountain entry permit. Kuhanuosin also requires a park entry permit. Taguan and Guanshanling are outside that park-entry requirement. Check the separate Highway 20 road controls for the date you will enter and leave.", ["permits", "southernPermits", "southernAccess"], ["kuhanuosin-mountain.html#permits","Compare the Kuhanuosin day and overnight permits"]],
+    ["tianchi-entry", "Does a Tianchi Lodge booking allow entry to Qilai South Peak?", "Register at the Yuntian Temple service station and use the forestry system for the lodge or designated campsite. An itinerary including Qilai South Peak also needs Taroko park entry approval. The lodge and Nanhua Mountain lie outside that park-entry boundary.", ["forestryEntry", "tianchiRules", "qilaiSouthPermit", "tarokoQuota"], ["qilai-south-nanhua.html#permits","Check the Qilai South and Nanhua applications"]]
+  ]},
+  { id: "planning", title: "Trail access, weather and emergencies", questions: [
+    ["zhuilu-open", "Can I hike Zhuilu Old Road in Taroko Gorge?", "Taroko National Park lists Zhuilu Old Road as closed after earthquake and typhoon damage in 2024. Leave it out of your itinerary until the park publishes a reopening for that trail. Check the separate road bulletin for access to other sites.", ["zhuilu", "taroko"], ["taroko-trail-closures.html#zhuilu","Read the Zhuilu access notice"]],
+    ["junda-approach", "Does Junda’s 7.2 km include the forest road?", "The 7.2 km is the return walk from the trailhead at forest-road km 32. Allow separate time for the drive, the police entry check and the road works on the approach. Nantou Branch posts the current controls.", ["jundaGuide", "jundaRoad"], ["junda-mountain.html#access","Check Junda Forest Road access"]],
+    ["road", "Does an open road mean the trails beside it are open?", "A road bulletin covers road travel. Trail closures can apply even when vehicles can pass through the area. Match your trail name and entrance to the park’s entry, then check the road used to reach it.", ["taroko", "roads"], ["taroko-trail-closures.html#bulletin","Read a trail and road bulletin"]],
     ["forecast", "Where do I check the forecast for a Taiwan summit?", "Use the Central Weather Administration’s mountaineering forecast. Select the mountain or nearby high-elevation location and the hours you expect to be there. Check the approach road separately before departure.", ["weather", "roads"]],
-    ["snow-hut", "Where can I check Xueshan trail and hut availability?", "Select the Xue Mountain trailhead and your dates in Shei-Pa’s route calendar. Then check the exact overnight site. Qika Cabin and the Sanliujiu temporary campground appear as separate listings. A campground allocation requires your own tent. Read the notes beside each listing before applying.", ["sheipa", "cabins", "trails"]],
-    ["qilai-entry", "Where does the permit-free Xiaoqilai walk end?", "The boundary is 1.4 km from the Qilai trailhead. Return from there if you are walking Xiaoqilai without a permit. Continuing toward Chenggong Cabin or either Qilai summit requires advance park approval.", ["hehuan", "tarokoPermits", "tarokoQuota"]],
-    ["jiaming-permit", "Does a Jiaming Lake hut reservation cover mountain entry?", "For the lake itinerary, arrange a police mountain entry permit as well as a confirmed bed or designated campsite for each night. The Taitung Branch also has a separate registration process for a same-day return.", ["lakeRules", "lakeBooking", "lakeDay"]],
-    ["daba-summit", "Where does the Dabajianshan hike end?", "The permitted route ends at the base of the Daba rock tower. Climbing the tower is prohibited. The mountain-trail kilometre markers start at Madala Creek, beyond the roughly 19 km Dalu East Forest Road approach from Guanwu.", ["dabaGuide", "dabaLimit", "dalu"]],
-    ["southern-three", "Do all three Southern Cross-Island Highway peaks have the same entry rules?", "All three require a police mountain entry permit. Kuhanuosin also requires a park entry permit. Taguan and Guanshanling are outside that park-entry requirement. Check the separate Highway 20 road controls for the date you will enter and leave.", ["permits", "southernPermits", "southernAccess"]],
-    ["tianchi-entry", "Does a Tianchi Lodge booking allow entry to Qilai South Peak?", "Register at the Yuntian Temple service station and use the forestry system for the lodge or designated campsite. An itinerary including Qilai South Peak also needs Taroko park entry approval. The lodge and Nanhua Mountain lie outside that park-entry boundary.", ["forestryEntry", "tianchiRules", "qilaiSouthPermit", "tarokoQuota"]],
     ["emergency", "What should I do if I lose the trail in Taiwan?", "Stop in a safe place and keep the group together. If you need rescue, call 119 where a signal is available. Give your coordinates, the trail name and the group’s condition. Stay at the safe location you reported and follow the dispatcher’s instructions. Before departure, save an offline map and share your route and expected return with someone off the mountain.", ["rescue"]]
   ]}
 ];
@@ -144,61 +151,61 @@ export const pages = {
     share: guide.image, published: trailEdition, modified: trailEdition
   }])),
   "index.html": {
-    name: "Home", type: "WebPage", title: "Hiking in Taiwan: High Mountain Routes, Permits & Huts", h1: "A field guide to Taiwan’s high mountains.",
-    label: "Taiwan Mountain Journal", lead: "Find a summit day from Tataka, a hut-to-hut route above Wuling Farm or a five-day journey into Nanhu’s cirques. Compare trailheads, official permits and access notices before choosing your route.",
+    name: "Home", type: "WebPage", title: "Hiking in Taiwan: High Mountain Routes, Permits & Huts", h1: "Hiking Taiwan’s high mountains",
+    label: "Taiwan Mountain Journal", lead: "Choose a day hike, compare overnight routes and check the permits, huts and road notices for your trail. English and Chinese place names help you match the guide to local signs.",
     description: "Explore Taiwan’s high-mountain hikes, from Hehuanshan and the southern highway peaks to Nanhu, Daba and Beidawu. Find official permits, mountain huts and access notices.", image: "chilai", share: "chilai", modified: trailEdition
   },
   "routes.html": {
-    name: "Route index", type: "CollectionPage", title: "Taiwan Hiking Route Index: Peaks, Huts and Permits", h1: "Taiwan hiking route index",
-    label: "Routes & access", lead: "Compare entry requirements before choosing a summit. Use the Chinese place names to match a trail sign, map or permit application.",
-    description: "Compare 26 Taiwan trail entries, from Yangtou and Junda day hikes to Pingfeng, Yushan North Peak and the Dajian ridge. Check trailheads, permits and access notices.", share: "chilai", modified: trailEdition
+    name: "Route index", type: "CollectionPage", title: "Taiwan Hiking Routes by Trailhead, Area and Trip Type", h1: "Find a hiking route in Taiwan",
+    label: "Routes & access", lead: "Find a day hike, plan an overnight stay or check an access notice. Each entry includes the trailhead, a planning note and official sources.",
+    description: `Compare ${routeIndex.length} Taiwan hiking routes and access entries. Search English or Chinese trail names, compare day and overnight hikes, and check official permits and closures.`, share: "chilai", modified: trailEdition
   },
   "yushan-permit-guide.html": {
-    name: "Yushan permit guide", type: "Article", title: "Yushan Main Peak Permits and Paiyun Lodge: A Two-Day Guide", h1: "How to plan Yushan Main Peak with a night at Paiyun Lodge",
+    name: "Yushan Main Peak", chineseName: "玉山主峰", type: "Article", title: "Yushan Main Peak Permits and Paiyun Lodge: A Two-Day Guide", h1: "How to plan Yushan Main Peak with a night at Paiyun Lodge",
     label: "Yushan National Park · 玉山", lead: "Apply for the Tataka route and request Paiyun Lodge in the same park entry application. The route also requires restricted mountain entry. Start with the dates your group can actually walk.",
     description: "Plan a two-day Yushan Main Peak hike from Tataka. Check the Paiyun Lodge fee, ordinary lottery, international advance window and both permit requirements.", image: "paiyun", share: "paiyun", sources: ["yushan", "peaks", "permits", "draw", "advance", "calendar", "lodge", "transport", "day", "trails", "weather"]
   },
   "hehuanshan-day-hikes.html": {
-    name: "Hehuanshan day hikes", type: "Article", title: "Four Hehuanshan Day Hikes from Highway 14A", h1: "Which Hehuanshan day hike fits your morning?",
+    name: "Hehuanshan day hikes", chineseName: "合歡山", type: "Article", title: "Four Hehuanshan Day Hikes from Highway 14A", h1: "Four Hehuanshan day hikes from Highway 14A",
     label: "Taroko National Park · 合歡山", lead: "Four trailheads share one mountain road. Shimen has a short stairway, Main Peak follows an old access road, East Peak climbs through bamboo and North Peak rises onto an exposed ridge.",
     description: "Compare Mt. Shimen and Hehuan Main, East and North peaks. Find their Highway 14A entrances, walking times, permit rules and fog or winter hazards.", image: "hehuan", share: "hehuan", modified: trailEdition,
     sources: ["main", "shimen", "hehuanEast", "eastLength", "hehuanNorth", "hehuanWest", "hehuanTimes", "tarokoPermits", "hehuan", "taroko", "roads", "weather", "altitude"]
   },
   "xueshan-main-east-peaks.html": {
-    name: "Xueshan Main and East Peaks", type: "Article", title: "Xueshan Main and East Peaks from Wuling Farm", h1: "Climbing Xueshan through the Black Forest",
+    name: "Xueshan Main and East Peaks", chineseName: "雪山主東峰", type: "Article", title: "Xueshan Main and East Peaks from Wuling Farm", h1: "Xueshan Main and East Peaks via the Black Forest",
     label: "Shei-Pa National Park · 雪山主東峰", lead: "East Peak opens a view across the ridge. Farther on, Taiwan firs close over the trail before it emerges into the rocky bowl beneath the 3,886 m Main Peak.",
     description: "Plan Xueshan’s Main and East Peaks from Wuling Farm. Check the 10.9 km one-way distance, Qika Cabin, the 369 campground and winter hazards.", image: "xueshan-forest", share: "xueshan-forest",
     published: trailEdition, modified: trailEdition, sources: ["eastXue", "xuePlants", "xueEntry", "xuePermits", "sheipa", "cabins", "apply", "xueSnow", "altitude", "trails", "weather", "roads"]
   },
   "qilai-main-north-peaks.html": {
-    name: "Qilai Main and North Peaks", type: "Article", title: "Qilai Main and North Peaks via Xiaoqilai", h1: "Where does the climb to Qilai begin?",
+    name: "Qilai Main and North Peaks", chineseName: "奇萊主北峰", type: "Article", title: "Qilai Main and North Peaks via Xiaoqilai", h1: "Qilai Main and North Peaks via Xiaoqilai",
     label: "Taroko National Park · 奇萊主北峰", lead: "The first stretch drops through bamboo and fir below Hehuanshan. Beyond Xiaoqilai, the route climbs back out of the valley toward two steep summits and an overnight stop that needs advance planning.",
     description: "Plan the Qilai Main and North Peaks route. Find the 1.4 km permit boundary, Qilai Cabin approach time, the park’s junction restriction and ridge hazards.", image: "chilai-north", share: "chilai-north",
     published: trailEdition, modified: trailEdition, sources: ["qilai", "xiaoqilai", "hehuan", "tarokoPermits", "qilaiHut", "tarokoQuota", "tarokoBeds", "apply", "taroko", "roads", "weather", "rescue"]
   },
   "jiaming-lake-trail.html": {
-    name: "Jiaming Lake National Trail", type: "Article", title: "Jiaming Lake National Trail from Xiangyang", h1: "Walking from Xiangyang to Jiaming Lake",
+    name: "Jiaming Lake National Trail", chineseName: "嘉明湖國家步道", type: "Article", title: "Jiaming Lake National Trail from Xiangyang", h1: "Walking from Xiangyang to Jiaming Lake",
     label: "Taitung · 嘉明湖國家步道", lead: "Above the forest, the ridge rolls across grassland before dropping towards a small blue lake. The lake sits 13 km from the trailhead, well beyond the mountain hut that shares its name.",
     description: "Plan the 13 km one-way hike to Jiaming Lake. Locate both huts, arrange police mountain entry and accommodation, and check water and road conditions.", image: "jiaming-lake", share: "jiaming-lake",
     published: trailEdition, modified: trailEdition, sources: ["jiaming", "lakeRules", "lakeBooking", "lakeDay", "lakeWater", "apply", "forestClosures", "roads", "weather"]
   },
   "taroko-trail-closures.html": {
-    name: "Taroko trail access", type: "Article", title: "Taroko Gorge Trail Closures: How to Check Zhuilu and Road Access", h1: "Which Taroko Gorge trails can you visit?",
+    name: "Taroko Gorge trail access", chineseName: "太魯閣峽谷", accessSection: "zhuilu", type: "Article", title: "Taroko Gorge Trail Closures: How to Check Zhuilu and Road Access", h1: "Taroko Gorge trail closures and access",
     label: "Hualien · 太魯閣", lead: "Start with the park’s status for the named trail. Taroko lists Zhuilu Old Road as closed following earthquake and typhoon damage. Other trails and the approach highway have separate notices.",
     description: "Check Zhuilu Old Road’s closure, read Taroko’s named trail and Highway 8 bulletins, and understand what a partial trail opening permits.", image: "taroko", share: "taroko", modified: trailEdition, sources: ["zhuilu", "taroko", "area", "roads", "main"]
   },
   "faq.html": {
-    name: "Hiking FAQ", type: "FAQPage", title: "Taiwan Hiking FAQ: Permits, Paiyun Lodge and Trail Conditions", h1: "Taiwan hiking questions, answered",
+    name: "Hiking FAQ", type: "FAQPage", title: "Taiwan Hiking FAQ: Permits, Paiyun Lodge and Trail Conditions", h1: "Taiwan hiking permits, huts and trail conditions",
     label: "Planning desk", lead: "Straight answers to the questions that change a trip, with the park or government page behind each one.",
     description: "Check Taiwan hiking permits, Jiaming Lake reservations, the Xiaoqilai boundary, Paiyun and Xueshan huts, mountain forecasts and how to call for help.", share: "paiyun", modified: trailEdition
   },
   "editorial-policy.html": {
-    name: "About the journal", type: "AboutPage", title: "About ABOVE 3,000 and Our Editorial Standards", h1: "About the journal",
+    name: "About the journal", type: "AboutPage", title: "About ABOVE 3,000 and Our Editorial Standards", h1: "About ABOVE 3,000",
     label: "Editorial standards", lead: "ABOVE 3,000 is an independent, noncommercial English-language guide to Taiwan’s mountains. We help readers find the right trail, the right permit and the authority responsible for each.",
     description: "How ABOVE 3,000 checks Taiwan hiking information, dates changing facts, labels generated imagery and accepts reader corrections.", share: "chilai", modified: trailEdition
   },
   "credits.html": {
-    name: "Image notes & sources", type: "CollectionPage", title: "AI Mountain Illustrations and Official Taiwan Hiking Sources", h1: "Image notes and official sources",
+    name: "Image notes & sources", type: "CollectionPage", title: "AI Mountain Illustrations and Official Taiwan Hiking Sources", h1: "AI mountain illustrations and official trail sources",
     label: "About the imagery", lead: "The journal’s landscapes are AI-generated illustrations inspired by Taiwan. Use the official park and highway sources below to check an actual trail, hut or access condition.",
     description: "Explore the journal’s AI-generated mountain scenes and find the official Taiwan park, forestry, permit, road and weather sources used in its hiking guides.", share: "hehuan", modified: trailEdition
   }
