@@ -8,7 +8,7 @@ if (filters) {
     buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.filter === value)));
     let count = 0;
     for (const row of rows) {
-      row.hidden = value !== "all" && row.dataset.route !== value;
+      row.hidden = value !== "all" && !row.dataset.route.split(" ").includes(value);
       if (!row.hidden) count++;
     }
     status.textContent = `${count} ${count === 1 ? "route" : "routes"}`;

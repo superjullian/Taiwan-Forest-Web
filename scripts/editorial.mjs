@@ -1,3 +1,5 @@
+import { mountainGuides } from "./mountain-guides.mjs";
+
 export const checked = "2026-11-29";
 const trailEdition = "2026-12-02";
 
@@ -47,7 +49,43 @@ export const sources = {
   rescue: ["National Park Service · getting lost and calling for help", "https://www.taiwan.nps.gov.tw/home/en-us/ThemedArticles/31601"],
   trails: ["Hike Smart Taiwan · current trail status", "https://hike.taiwan.gov.tw/en/open.aspx"],
   roads: ["Highway Bureau · provincial road conditions (Chinese)", "https://168.thb.gov.tw/"],
-  weather: ["Central Weather Administration · mountain forecasts", "https://www.cwa.gov.tw/V8/E/L/Mountain/Mountain.html"]
+  weather: ["Central Weather Administration · mountain forecasts", "https://www.cwa.gov.tw/V8/E/L/Mountain/Mountain.html"],
+  nanhuGuide: ["Taroko National Park · Nanhu cirques, cabins and winter conditions", "https://www.taroko.gov.tw/en/trailsAttractions/trail-list/173"],
+  nanhuGrade: ["National Park Service · Taroko route grading and round-trip distances (PDF, Chinese)", "https://www.nps.gov.tw/uploads/files/8cd15390119f30eef7378e91da18ac3b.pdf"],
+  nanhuApproach: ["Hike Smart Taiwan · select Taroko, then Nanhu, for approach details (Chinese)", "https://hike.taiwan.gov.tw/information_1.aspx"],
+  nanhuMap: ["Taroko National Park · Nanhu elevations and trail map (Chinese)", "https://www.taroko.gov.tw/ch/trailsAttractions/trail-list/58"],
+  nanhuStages: ["Taroko National Park · northern ridge stages and Five Crags (Chinese)", "https://www.taroko.gov.tw/ch/listicle/faq/350"],
+  forestryEntry: ["Nantou Branch · Yuntian Temple entrance and approach hazards (Chinese)", "https://www.forest.gov.tw/about/news/0077654"],
+  tianchiRules: ["Nantou Branch · Tianchi Lodge, signed distances and trailhead registration (Chinese)", "https://tconline.forest.gov.tw/ifa/index.php"],
+  tianchiNews: ["Nantou Branch · Tianchi Lodge and western trail notices (Chinese)", "https://tconline.forest.gov.tw/news/"],
+  renaiEntry: ["Hike Smart Taiwan · Ren’ai police entry rules and Qilai South park entry (Chinese)", "https://hike.taiwan.gov.tw/news_0_HISmain.aspx?id=4321"],
+  qilaiSouthPermit: ["Hike Smart Taiwan · park entry for Qilai South Peak (Chinese)", "https://hike.taiwan.gov.tw/news_7_1.aspx?ID=2782"],
+  sheiGrades: ["Shei-Pa National Park · route grades, distances and seasonal hazards (PDF, Chinese)", "https://hike.taiwan.gov.tw/nationpark/manasystem/news/files/news/c92c8752-ee10-4125-9b78-57b275da4304.pdf"],
+  dabaGuide: ["Hsinchu Branch · Daba trail, Zhongbaping and the rock base (Chinese)", "https://99online.forest.gov.tw/basic/?mode=detail&node=12"],
+  dabaLimit: ["National Park Service · Daba summit restriction and approach (Chinese)", "https://www.taiwan.nps.gov.tw/home/zh-tw/topic/32399"],
+  dalu: ["Forestry and Nature Conservation Agency · Dalu East Forest Road (Chinese)", "https://www.forest.gov.tw/0003290"],
+  wulingFour: ["National Park Service · Wuling Four Peaks and three-day itinerary (Chinese)", "https://www.taiwan.nps.gov.tw/home/zh-tw/topic/18664.html"],
+  zhijiaGuide: ["National Park Service · Zhijiayang’s two high points and valley approach (Chinese)", "https://www.taiwan.nps.gov.tw/home/zh-tw/trails/21230"],
+  frontSpur: ["Yushan National Park · Front Peak junction, terrain and summit (Chinese)", "https://www.ysnp.gov.tw/Trail/7fa5c242-df1a-4a8e-bcab-32dc55b1f7b6?ID=5c698c2c-b9ff-406c-bd80-242e6445d812&Tab=2"],
+  southernPeaks: ["Yushan National Park · Southern Cross-Island Highway trail distances", "https://www.ysnp.gov.tw/En/Trail/382f4797-1eb1-4746-a122-4e13a9e0c7e4"],
+  southernAccess: ["Yushan National Park · Southern Cross-Island Highway trailheads and road controls (Chinese)", "https://www.ysnp.gov.tw/Trail/382f4797-1eb1-4746-a122-4e13a9e0c7e4?Tab=4"],
+  southernSafety: ["Yushan National Park · water, terrain and precautions", "https://www.ysnp.gov.tw/En/Trail/382f4797-1eb1-4746-a122-4e13a9e0c7e4?Tab=5"],
+  southernPermits: ["Hike Smart Taiwan · southern peaks permit rules by summit (Chinese)", "https://hike.taiwan.gov.tw/news_7_1.aspx?ID=1029"],
+  southernHut: ["Yushan National Park · Kuhanuosin Cabin and water supply (Chinese)", "https://www.ysnp.gov.tw/Trail/382f4797-1eb1-4746-a122-4e13a9e0c7e4?ID=b7e29b9e-a9f3-4bff-b6c3-b8e2de6b63cd&Tab=3"],
+  yushanStatus: ["Yushan National Park · current trail closures (Chinese)", "https://www.ysnp.gov.tw/Trail/Status"],
+  beidawuGuide: ["Taiwan Forest Recreation · Beidawu trail markers and approach-road status (Chinese)", "https://recreation.forest.gov.tw/Trail/RT?tr_id=119&typ=1"],
+  beidawuHut: ["Pingtung Branch · Kuaigu Inn permits, equipment and trip times (Chinese)", "https://kgonline.forest.gov.tw/questions/"],
+  beidawuRoad: ["Pingtung Branch · landslide on the Beidawu approach road (Chinese)", "https://recreation.forest.gov.tw/News/News?id=20261110001"],
+  zhijiaMarkers: ["National Police Agency · published field account from Sijielan Creek, pp. 87–91 (PDF, Chinese)", "https://police.npa.gov.tw/ch/app/data/doc?detailNo=1045621374451716096&module=wg079&type=s#page=87"],
+  nenggaoMap: ["Nantou Branch · Nenggao western trail and summit branches (PDF, Chinese)", "https://recreation.forest.gov.tw/Files/RT/PDF/064.pdf"],
+  taguanGuide: ["National Park Service · Taguan summit and cliffs (Chinese)", "https://www.taiwan.nps.gov.tw/home/zh-tw/trails/21228.html"],
+  guanGuide: ["National Park Service · east-tunnel Guanshanling trail (Chinese)", "https://www.taiwan.nps.gov.tw/home/zh-tw/trails/21229.html"],
+  southernTerrain: ["National Park Service · terrain on the three southern peaks (Chinese)", "https://www.taiwan.nps.gov.tw/home/zh-tw/topic/18595.html"],
+  kuhanPlace: ["Yushan National Park · Kuhanuosin summit and vegetation (Chinese)", "https://www.ysnp.gov.tw/Trail/382f4797-1eb1-4746-a122-4e13a9e0c7e4?ID=5e3041d7-6553-481e-a96d-a1b777b2f09c&Tab=2"],
+  frontLength: ["Yushan National Park · Tataka to Front Peak distance (Chinese)", "https://www.ysnp.gov.tw/StaticPage/Trails"],
+  guanScenery: ["Yushan National Park · Guanshanling summit outlook (Chinese)", "https://www.ysnp.gov.tw/Trail/382f4797-1eb1-4746-a122-4e13a9e0c7e4?ID=a67b9149-afe3-43bf-ac1a-96311151770a&Tab=2"],
+  beidawuEn: ["Forestry and Nature Conservation Agency · Beidawu trail and Kuaigu Inn", "https://www.forest.gov.tw/en/0000333"],
+  beidawuBook: ["Pingtung Branch · Kuaigu Inn accommodation reservations", "https://kgonline-en.forest.gov.tw/"]
 };
 
 // Every answer here is published in the visible FAQ and in its structured data.
@@ -71,20 +109,27 @@ export const faqGroups = [
     ["snow-hut", "Where can I check Xueshan trail and hut availability?", "Select the Xue Mountain trailhead and your dates in Shei-Pa’s route calendar. Then check the exact overnight site. Qika Cabin and the Sanliujiu temporary campground appear as separate listings. A campground allocation requires your own tent. Read the notes beside each listing before applying.", ["sheipa", "cabins", "trails"]],
     ["qilai-entry", "Where does the permit-free Xiaoqilai walk end?", "The boundary is 1.4 km from the Qilai trailhead. Return from there if you are walking Xiaoqilai without a permit. Continuing toward Chenggong Cabin or either Qilai summit requires advance park approval.", ["hehuan", "tarokoPermits", "tarokoQuota"]],
     ["jiaming-permit", "Does a Jiaming Lake hut reservation cover mountain entry?", "For the lake itinerary, arrange a police mountain entry permit as well as a confirmed bed or designated campsite for each night. The Taitung Branch also has a separate registration process for a same-day return.", ["lakeRules", "lakeBooking", "lakeDay"]],
+    ["daba-summit", "Where does the Dabajianshan hike end?", "The permitted route ends at the base of the Daba rock tower. Climbing the tower is prohibited. The mountain-trail kilometre markers start at Madala Creek, beyond the roughly 19 km Dalu East Forest Road approach from Guanwu.", ["dabaGuide", "dabaLimit", "dalu"]],
+    ["southern-three", "Do all three Southern Cross-Island Highway peaks have the same entry rules?", "All three require a police mountain entry permit. Kuhanuosin also requires a park entry permit. Taguan and Guanshanling are outside that park-entry requirement. Check the separate Highway 20 road controls for the date you will enter and leave.", ["permits", "southernPermits", "southernAccess"]],
+    ["tianchi-entry", "Does a Tianchi Lodge booking allow entry to Qilai South Peak?", "Register at the Yuntian Temple service station and use the forestry system for the lodge or designated campsite. An itinerary including Qilai South Peak also needs Taroko park entry approval. The lodge and Nanhua Mountain lie outside that park-entry boundary.", ["forestryEntry", "tianchiRules", "qilaiSouthPermit", "tarokoQuota"]],
     ["emergency", "What should I do if I lose the trail in Taiwan?", "Stop in a safe place and keep the group together. If you need rescue, call 119 where a signal is available. Give your coordinates, the trail name and the group’s condition. Stay at the safe location you reported and follow the dispatcher’s instructions. Before departure, save an offline map and share your route and expected return with someone off the mountain.", ["rescue"]]
   ]}
 ];
 
 export const pages = {
+  ...Object.fromEntries(Object.entries(mountainGuides).map(([file, guide]) => [file, {
+    ...guide, type: "Article", label: guide.region + " · " + guide.chineseName,
+    share: guide.image, published: trailEdition, modified: trailEdition
+  }])),
   "index.html": {
     name: "Home", type: "WebPage", title: "Hiking in Taiwan: High Mountain Routes, Permits & Huts", h1: "A field guide to Taiwan’s high mountains.",
-    label: "Taiwan Mountain Journal", lead: "Choose a morning above the clouds on Hehuanshan, a climb through Xueshan’s fir forest or a walk to Jiaming Lake. Find the trailhead, the overnight stops and the permits for each trip.",
-    description: "Compare Taiwan’s high mountain hikes, from Hehuanshan day walks to Yushan, Xueshan, Qilai and Jiaming Lake. Find official permits, hut bookings and trail notices.", image: "chilai", share: "chilai", modified: trailEdition
+    label: "Taiwan Mountain Journal", lead: "Find a summit day from Tataka, a hut-to-hut route above Wuling Farm or a five-day journey into Nanhu’s cirques. Compare trailheads, official permits and access notices before choosing your route.",
+    description: "Explore Taiwan’s high-mountain hikes, from Hehuanshan and the southern highway peaks to Nanhu, Daba and Beidawu. Find official permits, mountain huts and access notices.", image: "chilai", share: "chilai", modified: trailEdition
   },
   "routes.html": {
     name: "Route index", type: "CollectionPage", title: "Taiwan Hiking Route Index: Peaks, Huts and Permits", h1: "Taiwan hiking route index",
     label: "Routes & access", lead: "Compare entry requirements before choosing a summit. Use the Chinese place names to match a trail sign, map or permit application.",
-    description: "Compare Hehuanshan day hikes, Yushan, Xueshan, Qilai and Jiaming Lake by trailhead, permit and overnight stop. Find Chinese trail names and official access notices.", share: "chilai", modified: trailEdition
+    description: "Compare 21 Taiwan trail entries, including the Wuling Four Peaks, Beidawu, Nanhu and Southern Cross-Island Highway mountains. Check trailheads, permits and road closures.", share: "chilai", modified: trailEdition
   },
   "yushan-permit-guide.html": {
     name: "Yushan permit guide", type: "Article", title: "Yushan Main Peak Permits and Paiyun Lodge: A Two-Day Guide", h1: "How to plan Yushan Main Peak with a night at Paiyun Lodge",

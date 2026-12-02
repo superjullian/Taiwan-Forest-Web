@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { pages, sources, checked, faqGroups } from "./editorial.mjs";
+import { mountainGuides, guideRegions } from "./mountain-guides.mjs";
 
 const root = new URL("../", import.meta.url);
 const output = new URL("dist/", root);
@@ -49,6 +50,27 @@ function credits() {
     ${p.sources ? `<p class="source-line">${p.sources.map(sourceLink).join(" · ")}</p>` : ""}
     <a class="original" href="${imagePath(id, 1280)}">View full image<span class="sr-only"> of ${esc(p.place)}</span> ↗</a></figcaption></figure>`).join("\n");
 }
+
+function mountainRows() {
+  return guideRegions.flatMap(region => region.files.map(file => {
+    const guide = mountainGuides[file];
+    return `<tr data-route="${guide.categories.join(" ")}"><th scope="row"><a href="/${file}">${esc(guide.name)}</a><small lang="zh-Hant">${esc(guide.chineseName)}</small></th>
+      <td>${esc(guide.indexNote)} ${guide.indexSources.map(sourceLink).join(" · ")}</td></tr>`;
+  })).join("\n");
+}
+
+function regionalGuides() {
+  return guideRegions.map(region => {
+    const links = region.files.map(file => {
+      const guide = mountainGuides[file];
+      const notice = guide.categories.includes("closure") ? `<p class="access-note">${esc(guide.indexNote)}</p>` : "";
+      return `<li><a href="/${file}">${esc(guide.name)} <span lang="zh-Hant">${esc(guide.chineseName)}</span></a>${notice}</li>`;
+    });
+    return `<section class="regional-group"><div class="card-photo">${image(region.image, "(min-width: 1000px) 300px, (min-width: 600px) 45vw, 92vw")}<span class="image-flag">AI illustration</span></div>
+      <h3>${esc(region.name)}</h3><ul>${links.join("")}</ul></section>`;
+  }).join("\n");
+}
+
 function renderBody(template) {
   return template.replace(/\{\{(\w+)(?::([\w-]+))?\}\}/g, (_, type, id) => {
     if (type === "source" && sources[id]) return sourceLink(id);
@@ -56,6 +78,8 @@ function renderBody(template) {
     if (type === "card" && photos[id]) return image(id, "(min-width: 1180px) 380px, (min-width: 640px) 31vw, 92vw") + '<span class="image-flag" aria-hidden="true">AI illustration</span>';
     if (type === "questions") return faqSection();
     if (type === "credits") return credits();
+    if (type === "mountainRows") return mountainRows();
+    if (type === "regionalGuides") return regionalGuides();
     throw new Error(`Unknown template field ${type}:${id}`);
   });
 }

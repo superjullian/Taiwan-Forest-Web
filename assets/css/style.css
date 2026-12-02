@@ -178,3 +178,18 @@ tbody th { font-weight: 650; }
 .image-flag { position: absolute; left: .6rem; bottom: .55rem; background: #13231cf0; color: #fff; padding: .2rem .45rem; border-radius: 2px; font: .64rem/1.4 var(--mono); }
 .credit-tile .image-label { margin: .65rem 0 .1rem; color: var(--rust); font: 600 .65rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
 .credit-tile .image-label + h3 { margin-top: .2rem; }
+
+.regional-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; }
+.regional-group .card-photo img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; }
+.regional-group h3 { margin: 1rem 0 .6rem; }
+.regional-group ul { margin: 0; padding: 0; list-style: none; }
+.regional-group li { padding: .5rem 0; border-top: 1px solid var(--rule); }
+.regional-group a { display: block; }
+.regional-group a span { display: block; color: var(--muted); font-size: .8rem; }
+.access-note { margin-top: .35rem; color: var(--rust); font-size: .85rem; }
+@media (max-width: 999px) {
+  .regional-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) {
+  .regional-grid { grid-template-columns: minmax(0, 1fr); }
+}
