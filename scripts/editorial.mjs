@@ -151,9 +151,9 @@ export const pages = {
     share: guide.image, published: trailEdition, modified: trailEdition
   }])),
   "index.html": {
-    name: "Home", type: "WebPage", title: "Hiking in Taiwan: High Mountain Routes, Permits & Huts", h1: "Hiking Taiwan’s high mountains",
-    label: "Taiwan Mountain Journal", lead: "Choose a day hike, compare overnight routes and check the permits, huts and road notices for your trail. English and Chinese place names help you match the guide to local signs.",
-    description: "Explore Taiwan’s high-mountain hikes, from Hehuanshan and the southern highway peaks to Nanhu, Daba and Beidawu. Find official permits, mountain huts and access notices.", image: "chilai", share: "chilai", modified: trailEdition
+    name: "Home", type: "WebPage", title: "Hiking in Taiwan: High Mountain Routes, Permits & Huts", h1: "Hiking Taiwan’s high mountains.",
+    label: "Taiwan Mountain Journal", lead: "Explore day hikes and overnight trails with practical guides to permits, mountain huts and access.",
+    description: "Explore Taiwan’s high-mountain hikes, from Hehuanshan and the southern highway peaks to Nanhu, Daba and Beidawu. Find official permits, mountain huts and access notices.", image: "qilai-sunrise", share: "qilai-sunrise", modified: "2026-12-12"
   },
   "routes.html": {
     name: "Route index", type: "CollectionPage", title: "Taiwan Hiking Routes by Trailhead, Area and Trip Type", h1: "Find a hiking route in Taiwan",
@@ -195,18 +195,18 @@ export const pages = {
     description: "Check Zhuilu Old Road’s closure, read Taroko’s named trail and Highway 8 bulletins, and understand what a partial trail opening permits.", image: "taroko", share: "taroko", modified: trailEdition, sources: ["zhuilu", "taroko", "area", "roads", "main"]
   },
   "faq.html": {
-    name: "Hiking FAQ", type: "FAQPage", title: "Taiwan Hiking FAQ: Permits, Paiyun Lodge and Trail Conditions", h1: "Taiwan hiking permits, huts and trail conditions",
-    label: "Planning desk", lead: "Straight answers to the questions that change a trip, with the park or government page behind each one.",
+    name: "Hiking FAQ", type: "FAQPage", title: "Taiwan Hiking FAQ: Permits, Paiyun Lodge and Trail Conditions", h1: "Taiwan hiking FAQ",
+    label: "Planning desk", lead: "Find the right permit, check hut bookings and prepare for trail or road closures.",
     description: "Check Taiwan hiking permits, Jiaming Lake reservations, the Xiaoqilai boundary, Paiyun and Xueshan huts, mountain forecasts and how to call for help.", share: "paiyun", modified: trailEdition
   },
   "editorial-policy.html": {
     name: "About the journal", type: "AboutPage", title: "About ABOVE 3,000 and Our Editorial Standards", h1: "About ABOVE 3,000",
     label: "Editorial standards", lead: "ABOVE 3,000 is an independent, noncommercial English-language guide to Taiwan’s mountains. We help readers find the right trail, the right permit and the authority responsible for each.",
-    description: "How ABOVE 3,000 checks Taiwan hiking information, dates changing facts, labels generated imagery and accepts reader corrections.", share: "chilai", modified: trailEdition
+    description: "How ABOVE 3,000 checks Taiwan hiking information, dates changing facts, labels generated imagery and accepts reader corrections.", share: "chilai", modified: "2026-12-12"
   },
   "credits.html": {
     name: "Image notes & sources", type: "CollectionPage", title: "AI Mountain Illustrations and Official Taiwan Hiking Sources", h1: "AI mountain illustrations and official trail sources",
     label: "About the imagery", lead: "The journal’s landscapes are AI-generated illustrations inspired by Taiwan. Use the official park and highway sources below to check an actual trail, hut or access condition.",
-    description: "Explore the journal’s AI-generated mountain scenes and find the official Taiwan park, forestry, permit, road and weather sources used in its hiking guides.", share: "hehuan", modified: trailEdition
+    description: "Explore the journal’s AI-generated mountain scenes and find the official Taiwan park, forestry, permit, road and weather sources used in its hiking guides.", share: "hehuan", modified: "2026-12-12"
   }
 };

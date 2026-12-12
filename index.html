@@ -1,38 +1,47 @@
-<section class="region shell" id="regional-routes" aria-labelledby="regional-title">
-  <div class="section-heading"><h2 id="regional-title">High-mountain routes by area</h2><a class="arrow-link" href="/routes.html#index">Compare all routes →</a></div>
-  <div class="regional-grid">{{regionalGuides}}</div>
-</section>
 <section class="region shell" id="routes" aria-labelledby="guides-title">
-  <div class="section-heading"><div><p class="eyebrow">Route guides</p><h2 id="guides-title">Featured hiking guides</h2></div><a class="arrow-link" href="/routes.html">Full route index →</a></div>
-  <div class="cards">
-    <article class="route-card"><div class="card-photo">{{card:xueshan-forest}}</div>
-      <div class="card-copy"><p class="eyebrow">Overnight · <span lang="zh-Hant">雪山</span></p><h3><a href="/xueshan-main-east-peaks.html">Xueshan Main and East Peaks</a></h3><p>Follow the eastern approach from Wuling Farm to the summit bowl. Check which nights call for a cabin bed or a tent.</p></div></article>
-    <article class="route-card"><div class="card-photo">{{card:hehuan}}</div>
-      <div class="card-copy"><p class="eyebrow">Day hikes · <span lang="zh-Hant">合歡山</span></p><h3><a href="/hehuanshan-day-hikes.html">Four Hehuanshan day hikes</a></h3><p>Compare Shimen’s short stairway with the Main, East and North Peak trails. Each starts at a different point on Highway 14A.</p></div></article>
-    <article class="route-card"><div class="card-photo">{{card:jiaming-lake}}</div>
-      <div class="card-copy"><p class="eyebrow">Overnight · <span lang="zh-Hant">嘉明湖</span></p><h3><a href="/jiaming-lake-trail.html">Jiaming Lake from Xiangyang</a></h3><p>Two huts break up the 13 km approach. Find the water sources and arrange the mountain entry permit for the lake.</p></div></article>
-    <article class="route-card"><div class="card-photo">{{card:paiyun}}</div>
-      <div class="card-copy"><p class="eyebrow">Overnight · 玉山</p><h3><a href="/yushan-permit-guide.html">Yushan via Paiyun Lodge</a></h3><p>Walk from Tataka, stay at the lodge and return via Main Peak. Start with the permit draw and the dates you can travel.</p></div></article>
-    <article class="route-card"><div class="card-photo">{{card:chilai-north}}</div>
-      <div class="card-copy"><p class="eyebrow">Overnight · <span lang="zh-Hant">奇萊</span></p><h3><a href="/qilai-main-north-peaks.html">Qilai Main and North Peaks</a></h3><p>Beyond Xiaoqilai, the path descends before climbing to the ridge. Locate the permit boundary and the approved way to the peaks.</p></div></article>
-    <article class="route-card"><div class="card-photo">{{card:taroko}}</div>
-      <div class="card-copy"><p class="eyebrow">Trail access · <span lang="zh-Hant">太魯閣</span></p><h3><a href="/taroko-trail-closures.html">Taroko Gorge trail closures</a></h3><p>Look up a named trail, a partial opening and the road that leads to it. The park currently lists Zhuilu Old Road as closed.</p></div></article>
+  <div class="section-heading">
+    <h2 id="guides-title">Featured routes</h2>
+    <a class="arrow-link" href="/routes.html">All {{routeCount}} routes {{icon:arrow}}</a>
+  </div>
+  <div class="cards">{{featured}}</div>
+</section>
+
+<section class="band" id="regional-routes" aria-labelledby="regional-title">
+  <div class="shell split-section">
+    <div>
+      <p class="eyebrow">Route index</p>
+      <h2 id="regional-title">Browse by area</h2>
+      <a class="arrow-link" href="/routes.html#index">Compare trailheads and permits {{icon:arrow}}</a>
+    </div>
+    <div class="regional-grid">{{regionalGuides}}</div>
   </div>
 </section>
-<section class="band" id="why-taiwan"><div class="shell split-section">
+
+<section class="region shell" id="notes" aria-labelledby="notes-title">
+  <div class="section-heading">
+    <h2 id="notes-title">Before you go</h2>
+    <a class="arrow-link" href="/routes.html?type=closure">Access notices {{icon:arrow}}</a>
+  </div>
+  <div class="checks" id="gear">
+    <div>{{icon:mountain}}<h3>Trail access</h3><p>Check the exact trail and open section. For Jiaming Lake, use the forestry notices.</p>{{source:trails}}{{source:forestClosures}}</div>
+    <div>{{icon:road}}<h3>Approach roads</h3><p>Match the highway number and section to your route. Check the last release time for your return.</p>{{source:roads}}</div>
+    <div>{{icon:weather}}<h3>Summit forecast</h3><p>Look up the elevation and hours you plan to walk, including the descent.</p>{{source:weather}}</div>
+  </div>
+</section>
+
+<section class="deep-band" id="why-taiwan"><div class="shell split-section">
   <div><p class="eyebrow">Permits in Taiwan</p><h2>Can you hike without a permit?</h2></div>
-  <div class="prose"><p>Yes, on specific trails. Taroko lists Hehuan Main Peak and Mt. Shimen as permit-free. Yushan Main Peak requires both park entry and restricted mountain entry. For an overnight Yushan trip, request a Paiyun Lodge bed in the park application.</p>
-  <p>Find the Chinese name and endpoint of your trail first. A route that starts at the same trailhead can enter a different permit zone farther along.</p>
+  <div class="prose"><p>Yes, on specific trails. Taroko lists <a href="/hehuanshan-day-hikes.html#main-peak">Hehuan Main Peak</a> and <a href="/hehuanshan-day-hikes.html#shimen">Mt. Shimen</a> as permit-free. <a href="/yushan-permit-guide.html">Yushan Main Peak</a> requires both park entry and restricted mountain entry.</p>
+  <p>Match the Chinese name and endpoint to the official map. A permit may apply farther along a trail that starts in an unrestricted area.</p>
   <p class="source-line">{{source:hehuan}} · {{source:permits}} · {{source:draw}}</p></div>
 </div></section>
-<section class="region shell" id="notes"><div class="section-heading"><div><p class="eyebrow">Before departure</p><h2>Three checks before leaving town</h2></div></div>
-  <div class="checks" id="gear">
-    <div><h3>Trail and entrance</h3><p>Look up your named trail and its open section. For Jiaming Lake, use the forestry closure notices.</p>{{source:trails}}<br>{{source:forestClosures}}</div>
-    <div><h3>Approach road</h3><p>Match the highway number and section to your route. Check for timed releases in both directions.</p>{{source:roads}}</div>
-    <div><h3>Summit forecast</h3><p>Select the mountain and the hours you expect to walk. A forecast for the city below covers a different elevation.</p>{{source:weather}}</div>
+
+<section id="faq"><div class="shell split-section">
+  <div><p class="eyebrow">Hiking FAQ</p><h2>Planning your first hike</h2></div>
+  <div class="question-links">
+    <a href="/faq.html#paiyun-price">What does a night at Paiyun Lodge cost? {{icon:arrow}}</a>
+    <a href="/faq.html#wuling">How do I tell Wuling Pass and Wuling Farm apart? {{icon:arrow}}</a>
+    <a href="/faq.html#snow-hut">Where can I check Xueshan hut availability? {{icon:arrow}}</a>
+    <a href="/faq.html">All hiking questions {{icon:arrow}}</a>
   </div>
-</section>
-<section class="deep-band" id="faq"><div class="shell split-section">
-  <div><p class="eyebrow">Hiking FAQ</p><h2>Questions before your first ascent</h2></div>
-  <div class="question-links"><a href="/faq.html#paiyun-price">What does a night at Paiyun Lodge cost? <span>↗</span></a><a href="/faq.html#wuling">How do I tell Wuling Pass and Wuling Farm apart? <span>↗</span></a><a href="/faq.html#snow-hut">Where can I check Xueshan trail and hut availability? <span>↗</span></a><a href="/faq.html">Read all hiking questions <span>→</span></a></div>
 </div></section>

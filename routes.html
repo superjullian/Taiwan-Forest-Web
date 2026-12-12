@@ -1,23 +1,41 @@
-<div class="shell reading-layout directory">
-  <nav class="on-this-page" aria-label="In the route index"><p>In the index</p><a href="#index">Compare routes</a><a href="#permits">Permit boundaries</a><a href="#huts">Huts and camping</a><a href="#peaks">Yushan peak elevations</a><a href="#running">Trail running</a></nav>
-  <div class="reading">
-    <section class="chapter" id="index"><h2>Compare routes and entry requirements</h2>
-      <p>Use the trailhead and Chinese place name to match each route to its permit or access notice.</p>
-      <div class="route-tools" data-route-tools hidden>
-        <div class="route-fields" role="search" aria-label="Find hiking routes">
-          <div class="route-field"><label for="route-search">Search routes</label>
-            <input id="route-search" type="search" placeholder="English or Chinese trail or trailhead" autocomplete="off" aria-controls="route-results">
-          </div>
-          <div class="route-field"><label for="route-area">Area</label>
-            <select id="route-area" aria-controls="route-results"><option value="">All areas</option>{{routeAreas}}</select>
-          </div>
-        </div>
-        <div class="filters" data-filters role="group" aria-label="Trip type or access"><button type="button" data-filter="all" aria-pressed="true">All routes</button><button type="button" data-filter="day" aria-pressed="false">Day hikes</button><button type="button" data-filter="overnight" aria-pressed="false">Overnight</button><button type="button" data-filter="closure" aria-pressed="false">Access notices</button></div>
-        <div class="route-feedback"><span data-count role="status" aria-live="polite" aria-atomic="true"></span><button type="button" class="reset-routes" data-reset hidden>Clear filters</button></div>
+<section class="shell route-directory" id="index" aria-labelledby="directory-heading">
+  <h2 id="directory-heading" class="sr-only">Compare routes and entry requirements</h2>
+  <div class="route-tools" data-route-tools hidden>
+    <div class="route-fields" role="search" aria-label="Find hiking routes">
+      <div class="route-field">
+        <label for="route-search">Route or trailhead</label>
+        <div class="input-frame">{{icon:search}}<input id="route-search" type="search" placeholder="English or Chinese name" autocomplete="off" aria-controls="route-results"></div>
       </div>
-      <ul class="route-results" id="route-results" role="list">{{routeRows}}</ul>
-      <p data-empty hidden>No routes match these filters. Try another spelling, choose a different area or clear the filters.</p>
-    </section>
+      <div class="route-field">
+        <label for="route-area">Area</label>
+        <div class="input-frame">{{icon:pin}}<select id="route-area" aria-controls="route-results"><option value="">All areas</option>{{routeAreas}}</select>{{icon:expand}}</div>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <div class="filters" data-filters role="group" aria-label="Trip type or access">
+        <button type="button" data-filter="all" aria-pressed="true">All routes</button>
+        <button type="button" data-filter="day" aria-pressed="false">{{icon:day}}Day hikes</button>
+        <button type="button" data-filter="overnight" aria-pressed="false">{{icon:overnight}}Overnight</button>
+        <button type="button" data-filter="closure" aria-pressed="false">{{icon:alert}}Access notices</button>
+      </div>
+      <button type="button" data-saved-only aria-pressed="false">{{icon:bookmark}}Saved only</button>
+    </div>
+    <div class="route-feedback">
+      <span data-count role="status" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" class="reset-routes" data-reset hidden>Clear filters</button>
+      <a href="#permits">Permit guide {{icon:down}}</a>
+    </div>
+  </div>
+  <ul class="route-results" id="route-results" role="list">{{routeRows}}</ul>
+  <div class="empty" data-empty hidden>
+    <h3>No matching routes</h3>
+    <p>Try a different mountain or trailhead, or broaden your search.</p>
+    <button class="button" type="button" data-browse-all>Show all routes {{icon:arrow}}</button>
+  </div>
+</section>
+<div class="shell reading-layout directory">
+  <nav class="on-this-page" aria-label="In the route index"><p>Planning a hike</p><a href="#index">Compare routes</a><a href="#permits">Permit boundaries</a><a href="#huts">Huts and camping</a><a href="#peaks">Yushan peak elevations</a><a href="#running">Trail running</a></nav>
+  <div class="reading">
     <section class="chapter" id="permits"><h2>Where does a permit start to apply?</h2>
       <p>A national park entry permit (<span lang="zh-Hant">入園許可</span>) covers a named route into a controlled park area. Restricted mountain entry (<span lang="zh-Hant">入山許可</span>) is a separate permission. Yushan’s official matrix lists the two in separate columns, even for walks in the same park.</p>
       <p>For example, it lists both permits for the Yushan Peaks route, only restricted mountain entry for Taguan Mountain, and neither for the Dongpu to Yunlong Waterfall section. Check the last point of your own itinerary.</p>

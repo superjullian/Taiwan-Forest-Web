@@ -1,7 +1,9 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { pages, sources, checked, faqGroups } from "./editorial.mjs";
 import { routeGroups, routeIndex } from "./route-index.mjs";
+import { icon } from "./icons.mjs";
 
 const root = new URL("../", import.meta.url);
 const output = new URL("dist/", root);
@@ -27,15 +29,32 @@ const sourceLink = key => `<a href="${esc(sources[key][1])}">${esc(sources[key][
 const imagePath = (id, size) => `/assets/images/ai-${id}-${size}.webp`;
 
 function logoImage(size) {
-  return `<img class="brand-mark" src="${logoPath}" width="${size}" height="${size}" alt="" decoding="async">`;
+  return `<img class="brand-mark" src="/assets/brand/favicon-96.png" width="${size}" height="${size}" alt="" decoding="async">`;
 }
 
 function image(id, sizes, priority = false) {
   return `<img src="${imagePath(id, 640)}" srcset="${imagePath(id, 640)} 640w, ${imagePath(id, 1280)} 1280w" sizes="${sizes}" width="1280" height="800" alt="${esc(photos[id].alt)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
+
+// Optimized derivatives are optional so new guides can use the original WebP pair.
+function thumbnail(id) {
+  const src = "/assets/images/thumbs/ai-" + id + ".webp";
+  if (!existsSync(new URL("." + src, root))) return image(id, "164px");
+  return `<img src="${src}" width="320" height="200" alt="${esc(photos[id].alt)}" loading="lazy" decoding="async">`;
+}
+
+function responsiveImage(id, sizes, priority = false) {
+  const src = "/assets/images/ai-" + id + "-896.avif";
+  const fallback = image(id, sizes, priority);
+  const media = priority ? ' media="(max-width: 800px)"' : "";
+  return existsSync(new URL("." + src, root))
+    ? `<picture><source type="image/avif"${media} srcset="${src}">${fallback}</picture>`
+    : fallback;
+}
+
 function figure(id, isHero = false) {
   const sizes = isHero ? "(min-width: 1300px) 690px, (min-width: 820px) 53vw, 100vw" : "(min-width: 960px) 744px, 94vw";
-  return `<figure class="${isHero ? "cover-photo" : "inline-photo"}">${image(id, sizes, isHero)}
+  return `<figure class="${isHero ? "cover-photo" : "inline-photo"}">${responsiveImage(id, sizes, isHero)}
     <figcaption><b>AI illustration</b> · ${esc(photos[id].caption)} <a href="/credits.html#photo-${id}">Image notes</a></figcaption></figure>`;
 }
 function faqSection() {
@@ -47,7 +66,7 @@ function faqSection() {
 }
 function credits() {
   return Object.entries(photos).map(([id, p]) => `<figure class="credit-tile" id="photo-${id}">
-    ${image(id, "(min-width: 760px) 305px, 90vw")}
+    ${responsiveImage(id, "(min-width: 760px) 305px, 90vw")}
     <figcaption><p class="image-label">AI illustration</p><h3>${esc(p.place)}</h3><p>${esc(p.caption)}</p>
     ${p.sources ? `<p class="source-line">${p.sources.map(sourceLink).join(" · ")}</p>` : ""}
     <a class="original" href="${imagePath(id, 1280)}">View full image<span class="sr-only"> of ${esc(p.place)}</span> ↗</a></figcaption></figure>`).join("\n");
@@ -57,36 +76,85 @@ function routeUrl(route) {
   return route.official ? sources[route.official][1] : "/" + route.key;
 }
 
+function saveButton(route, showText = false) {
+  const name = esc(route.name);
+  const label = showText ? `<span>Save</span><span class="sr-only"> ${name}</span>` : "";
+  const accessibleName = showText ? "" : ` aria-label="Save ${name}"`;
+  return `<button type="button" class="save-button${showText ? " with-label" : ""}" hidden data-save="${esc(route.key)}" aria-pressed="false"${accessibleName}>${icon("bookmark")}${label}</button>`;
+}
+
+function tripLabel(route) {
+  const day = route.categories.includes("day");
+  const overnight = route.categories.includes("overnight");
+  const type = day && overnight ? "Day or overnight" : day ? "Day hike" : "Overnight";
+  const label = day || overnight ? `<span>${icon(day ? "day" : "overnight")}${type}</span>` : "";
+  const warning = route.categories.includes("closure") ? `<span class="route-notice">${icon("alert")}Access notice</span>` : "";
+  return `<div class="route-kind">${label}${warning}</div>`;
+}
+
 function routeRows() {
   return routeIndex.map(route => {
     const [startName, startChinese] = route.trailhead.split(" · ");
-    const trip = [route.categories.includes("day") && "Day hike", route.categories.includes("overnight") && "Overnight"].filter(Boolean).join(" or ");
-    const notice = route.categories.includes("closure") ? '<span class="route-notice">Access notice</span>' : "";
-    const linkLabel = route.official ? '<span class="agency-label">Official guide ↗</span>' : "";
+    const guide = pages[route.key.split("#")[0]];
+    const photo = guide ? `<div class="result-image">${thumbnail(guide.image)}<span>AI illustration</span></div>` : "";
     const references = route.indexSources.map(key => `<li>${sourceLink(key)}</li>`).join("");
-    return `<li class="route-result" data-route="${route.categories.join(" ")}" data-area="${esc(route.area)}" data-aliases="${esc(route.aliases)}">
-      <div class="route-identity"><h3><a href="${esc(routeUrl(route))}">${esc(route.name)} <span lang="zh-Hant">${esc(route.chineseName)}</span></a></h3>${linkLabel}
-        <p class="trailhead">${esc(startName)} <span lang="zh-Hant">${esc(startChinese)}</span></p>
-      </div><div class="route-planning"><div class="route-kind">${trip ? `<span>${esc(trip)}</span>` : ""}${notice}</div><p>${esc(route.indexNote)}</p>
-        <details class="route-sources"><summary>Official sources<span class="sr-only"> for ${esc(route.name)}</span></summary><ul>${references}</ul></details>
-      </div></li>`;
+    return `<li class="route-result${guide ? "" : " agency-result"}" data-route="${route.categories.join(" ")}" data-key="${esc(route.key)}" data-area="${esc(route.area)}" data-aliases="${esc(route.aliases)}">
+      ${photo}
+      <div class="route-identity">
+        ${tripLabel(route)}
+        <h3><a href="${esc(routeUrl(route))}">${esc(route.name)}${route.official ? icon("external") : ""} <span lang="zh-Hant">${esc(route.chineseName)}</span></a></h3>
+        <p class="trailhead">${icon("pin")}<span><span class="sr-only">Approach </span>${esc(startName)} <span lang="zh-Hant">${esc(startChinese)}</span></span></p>
+        ${route.official ? '<span class="agency-label">Official guide</span>' : ""}
+      </div>
+      <div class="route-planning"><p>${esc(route.indexNote)}</p>
+        <details class="route-sources"><summary>Official sources<span class="sr-only"> for ${esc(route.name)}</span>${icon("expand")}</summary><ul>${references}</ul></details>
+      </div>
+      ${saveButton(route)}
+    </li>`;
+  }).join("\n");
+}
+
+function featuredRoutes() {
+  const picks = [
+    ["hehuanshan-day-hikes.html#main-peak", "Taroko National Park"],
+    ["jiaming-lake-trail.html", "Taitung"],
+    ["yushan-north-peak.html", "Yushan National Park"]
+  ];
+  return picks.map(([key, area]) => {
+    const route = routeIndex.find(item => item.key === key);
+    const guide = pages[key.split("#")[0]];
+    return `<article class="route-card">
+      <div class="card-photo">${responsiveImage(guide.image, "(min-width: 1250px) 400px, (min-width: 801px) 30vw, 90vw")}
+        <span class="image-flag">AI illustration</span>
+      </div>
+      <div class="card-copy">
+        <div class="card-meta">${tripLabel(route)}<span>${area}</span></div>
+        <h3><a href="${esc(routeUrl(route))}">${esc(route.name)} ${icon("arrow")}</a></h3>
+        <p lang="zh-Hant">${esc(route.chineseName)}</p>
+      </div>
+      ${saveButton(route)}
+    </article>`;
   }).join("\n");
 }
 
 function regionalGuides() {
   return routeGroups.map(group => {
-    const guides = new Map();
-    for (const route of routeIndex.filter(route => route.area === group.id && !route.official)) {
-      const file = route.key.split("#")[0];
-      if (!guides.has(file)) guides.set(file, route);
-    }
-    const links = Array.from(guides, ([file, route]) => {
-      const page = pages[file];
-      const notice = route.categories.includes("closure") ? `<p class="access-note">${esc(route.indexNote)}</p>` : "";
-      return `<li><a href="/${file}">${esc(page.name)} <span lang="zh-Hant">${esc(page.chineseName)}</span></a>${notice}</li>`;
+    const routes = routeIndex.filter(route => route.area === group.id);
+    const links = routes.map(route => {
+      const notice = route.categories.includes("closure")
+        ? `<span class="access-note">${icon("alert")}${esc(route.indexNote)}</span>` : "";
+      const external = route.official ? `<span class="agency-label">Official guide ${icon("external")}</span>` : "";
+      return `<li><a href="${esc(routeUrl(route))}">${esc(route.name)} <span lang="zh-Hant">${esc(route.chineseName)}</span>${external}</a>${notice}</li>`;
     });
-    return `<section class="regional-group"><div class="card-photo">${image(group.image, "(min-width: 1000px) 300px, (min-width: 600px) 45vw, 92vw")}<span class="image-flag">AI illustration</span></div>
-      <h3>${esc(group.name)}</h3><ul>${links.join("")}</ul></section>`;
+    return `<details class="regional-group">
+      <summary>
+        <span class="region-photo">${thumbnail(group.image)}<span>AI illustration</span></span>
+        <span class="region-name">${esc(group.name)}</span><span class="region-count">${routes.length} routes</span>${icon("expand")}
+      </summary>
+      <div class="regional-content"><ul>${links.join("")}</ul>
+        <a class="arrow-link" href="/routes.html?area=${group.id}#index">Compare all ${routes.length} routes ${icon("arrow")}</a>
+      </div>
+    </details>`;
   }).join("\n");
 }
 
@@ -94,7 +162,13 @@ function renderBody(template) {
   return template.replace(/\{\{(\w+)(?::([\w-]+))?\}\}/g, (_, type, id) => {
     if (type === "source" && sources[id]) return sourceLink(id);
     if (type === "figure" && photos[id]) return figure(id);
-    if (type === "card" && photos[id]) return image(id, "(min-width: 1180px) 380px, (min-width: 640px) 31vw, 92vw") + '<span class="image-flag" aria-hidden="true">AI illustration</span>';
+    if (type === "icon") return icon(id);
+    if (type === "featured") return featuredRoutes();
+    if (type === "routeCount") return String(routeIndex.length);
+    if (type === "savePeak") {
+      const entry = routeIndex.find(route => route.key === "hehuanshan-day-hikes.html#" + id);
+      return saveButton(entry, true);
+    }
     if (type === "questions") return faqSection();
     if (type === "faqNav") return faqGroups.map(group => `<a href="#${esc(group.id)}">${esc(group.title)}</a>`).join("");
     if (type === "credits") return credits();
@@ -150,30 +224,116 @@ function graph(file, p, canonical) {
 }
 
 const nav = [["routes.html", "Routes"], ["faq.html", "Hiking FAQ"], ["editorial-policy.html", "About"]];
+
+function header(file) {
+  const links = nav.map(([href, label]) => `<a href="/${href}"${href === file ? ' aria-current="page"' : ""}>${label}</a>`);
+  return `<header class="bar"><div class="shell bar-inner">
+    <a class="wordmark" href="/">${logoImage(58)}<span>${brand}</span><span class="sr-only">Home</span></a>
+    <nav id="primary-nav" aria-label="Primary">${links.join("")}
+      <a class="bulletin-link" href="${esc(sources.trails[1])}">Trail status ${icon("external")}</a>
+    </nav>
+    <a class="saved-link" href="/routes.html?saved=1" hidden>${icon("bookmark")}Saved<span data-saved-count hidden></span></a>
+    <button type="button" class="menu-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu" hidden>${icon("menu")}${icon("close")}</button>
+  </div></header>`;
+}
+
+function homeMast(page) {
+  const scenes = [
+    [page.image, "Qilai Ridge", "奇萊山", "qilai-main-north-peaks.html"],
+    ["daba-base", "Dabajianshan", "大霸尖山", "daba-base-via-guanwu.html"],
+    ["nanhu-cirque", "Nanhu Cirque", "南湖圈谷", "nanhu-main-peak.html"]
+  ];
+  const options = routeIndex.map(route => ({
+    name: route.name, chinese: route.chineseName, start: route.trailhead,
+    aliases: route.aliases, url: routeUrl(route)
+  }));
+  return `<div class="home-mast">
+    <div class="landscapes">${scenes.map(([id], i) => i === 0
+      ? `<picture><source media="(min-width: 820px)" srcset="/assets/images/ai-qilai-sunrise-panorama.webp"><source type="image/avif" srcset="/assets/images/ai-qilai-sunrise-1280.avif">${image(id, "100vw", true)}</picture>`
+      : `<picture hidden>${image(id, "100vw")}</picture>`).join("")}</div>
+    <div class="shell home-mast-inner">
+      <div class="home-copy">
+        <p class="kicker">${esc(page.label)}</p>
+        <h1>${esc(page.h1).replace("high mountains.", "<em>high mountains.</em>")}</h1>
+        <p class="lead">${esc(page.lead)}</p>
+        <form class="finder" role="search" action="/routes.html" method="get" hidden>
+          <div class="search-box">${icon("search")}
+            <label for="home-query" class="sr-only">Search hiking routes in English or Chinese</label>
+            <input id="home-query" name="q" type="search" aria-autocomplete="list" aria-controls="suggestions" role="combobox" aria-expanded="false" placeholder="Search trails" autocomplete="off">
+            <button type="submit" aria-label="Search routes">${icon("arrow")}</button>
+          </div>
+          <div class="suggestion-panel" hidden>
+            <ul id="suggestions" role="listbox" aria-label="Matching routes"></ul>
+            <p role="status" hidden>No matching routes. Try a different mountain or trailhead.</p>
+            <button class="more-results" type="submit" hidden></button>
+          </div>
+        </form>
+        <script type="application/json" id="search-data">${JSON.stringify(options).replaceAll("<", "\\u003c")}</script>
+        <noscript><a class="button" href="/routes.html">Browse all routes ${icon("arrow")}</a></noscript>
+        <nav class="popular" aria-label="Browse by trip">
+          <a href="/routes.html?type=day">${icon("day")}Day hikes</a>
+          <a href="/routes.html?type=overnight">${icon("overnight")}Overnight</a>
+          <a href="/routes.html?type=closure">${icon("alert")}Access notices</a>
+        </nav>
+      </div>
+      <div class="scene-tools">
+        <div aria-live="polite" aria-atomic="true">${scenes.map(([id, name, zh, file], i) =>
+          `<div class="scene-info"${i ? " hidden" : ""}>
+            <a href="/${file}">${icon("pin")}${esc(name)} <span lang="zh-Hant">${zh}</span></a>
+            <a href="/credits.html#photo-${id}">AI illustration</a>
+          </div>`).join("")}</div>
+        <div class="scene-switch" hidden>
+          <button type="button" aria-label="Previous landscape">${icon("previous")}</button>
+          <button type="button" aria-label="Next landscape">${icon("next")}</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function pageMast(file, page) {
+  const article = page.type === "Article";
+  const date = page.modified || checked;
+  const label = page.label.split(" · ").map(part => /[\p{Script=Han}]/u.test(part) ? `<span lang="zh-Hant">${esc(part)}</span>` : esc(part)).join(" · ");
+  const crumbs = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${icon("next")}${article ? `<a href="/routes.html">Route index</a>${icon("next")}` : ""}<span aria-current="page">${esc(page.name)}</span></nav>`;
+  const dateLabel = article ? '<a href="/editorial-policy.html">ABOVE 3,000 editorial</a> · Sources checked'
+    : file === "routes.html" ? "Route notes checked" : "Updated";
+  const review = `<p class="review">${dateLabel} <time datetime="${date}">${humanDate(date)}</time></p>`;
+  const route = routeIndex.find(item => item.key === file);
+  let actions = "";
+  if (article) {
+    const jump = page.accessSection
+      ? `<a class="button attention" href="#${esc(page.accessSection)}">${icon("alert")}Access notice</a>`
+      : `<a class="button" href="#guide-contents">In this guide ${icon("down")}</a>`;
+    actions = `<div class="mast-actions">${jump}${route ? saveButton(route, true) : ""}</div>`;
+  }
+  if (file === "credits.html") actions = `<div class="mast-actions"><a class="arrow-link" href="#sources">Official planning sources ${icon("down")}</a></div>`;
+  return `<div class="mast-band"><div class="shell">${crumbs}
+    <div class="mast ${article ? "mast-with-photo" : "mast-text"}">
+      <div class="mast-copy">${file === "routes.html" ? "" : `<p class="kicker">${label}</p>`}
+        <h1>${esc(page.h1)}</h1>${file === "routes.html" ? "" : `<p class="lead">${esc(page.lead)}</p>`}
+        ${actions}${review}
+      </div>
+      ${page.image ? figure(page.image, true) : ""}
+    </div>
+  </div></div>`;
+}
+
 function renderPage(file, page, body) {
   const home = file === "index.html";
   const article = page.type === "Article";
   const canonical = origin + pathFor(file);
   const title = `${page.title} | ${brand}`;
-  const heroClass = page.image ? "mast mast-with-photo" : "mast mast-text";
-  const date = page.modified || checked;
-  const byline = `<p class="review">${article ? '<a href="/editorial-policy.html">ABOVE 3,000 editorial</a><span aria-hidden="true"> · </span>Sources checked' : "Updated"} <time datetime="${date}">${humanDate(date)}</time></p>`;
-  const crumbs = home ? "" : `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>${article ? '<a href="/routes.html">Route index</a><span aria-hidden="true">/</span>' : ""}<span aria-current="page">${esc(page.name)}</span></nav>`;
   const shareUrl = `${origin}/assets/images/ai-${page.share}-share.jpg`;
-  const label = page.label.split(" · ").map(part => /[\p{Script=Han}]/u.test(part) ? `<span lang="zh-Hant">${esc(part)}</span>` : esc(part)).join(" · ");
-  let actions = "";
-  if (home) actions = '<div class="mast-actions"><a class="button" href="/routes.html#index">Find a hiking route <span aria-hidden="true">→</span></a><a href="#notes">Check trail and road conditions</a></div>';
-  if (file === "routes.html") actions = '<div class="mast-actions"><a class="button" href="#index">Browse routes <span aria-hidden="true">↓</span></a></div>';
-  if (file === "credits.html") actions = '<div class="mast-actions"><a href="#sources">Official planning sources ↓</a><a href="#imagery">Mountain illustrations ↓</a></div>';
-  if (article) {
-    const access = page.accessSection ? `<a class="notice-link" href="#${esc(page.accessSection)}">Check the access notice</a>` : "";
-    actions = `<div class="mast-actions"><a href="#guide-contents">In this guide <span aria-hidden="true">↓</span></a>${access}</div>`;
-  }
+  const pageClass = home ? "home" : article ? "guide" : file.slice(0, -5);
+  const content = renderBody(body);
   return `<!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title><meta name="description" content="${esc(page.description)}">
   <meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#13231c">
+  <link rel="preload" href="/assets/fonts/stix-two-text-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/dm-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="canonical" href="${esc(canonical)}"><link rel="stylesheet" href="/assets/css/style.css">
   <link rel="icon" href="/assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/assets/brand/favicon-96.png" type="image/png" sizes="96x96">
@@ -184,24 +344,20 @@ function renderPage(file, page, body) {
   <meta property="og:image" content="${esc(shareUrl)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(photos[page.share].alt)}">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(page.description)}"><meta name="twitter:image" content="${esc(shareUrl)}"><meta name="twitter:image:alt" content="${esc(photos[page.share].alt)}">
   <script type="application/ld+json">${graph(file, page, canonical)}</script>
-  ${["routes.html", "faq.html"].includes(file) ? '<script defer src="/assets/js/main.js"></script>' : ""}
-</head><body id="top">
+  <script defer src="/assets/js/main.js"></script>
+</head><body id="top" class="${pageClass}">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="bar"><div class="shell bar-inner">
-  <a class="wordmark" href="/">
-    ${logoImage(52)}<span class="wordmark-type"><b>${brand}</b><small>Taiwan Mountain Journal</small></span><span class="sr-only">Home</span>
-  </a>
-  <nav aria-label="Primary">${nav.map(([href,label]) => `<a href="/${href}"${href===file?' aria-current="page"':""}>${label}</a>`).join("")}
-    <a class="bulletin-link" href="${sources.trails[1]}">Trail status ↗</a></nav>
-</div></header>
-<main id="main"><div class="mast-band"><div class="shell">${crumbs}
-  <div class="${heroClass}"><div class="mast-copy"><p class="eyebrow">${label}</p>
-    <h1>${esc(page.h1)}</h1><p class="lead">${esc(page.lead)}</p>
-    ${actions}
-    ${byline}</div>${page.image ? figure(page.image, true) : ""}</div>
-</div></div>${article ? `<div id="guide-contents" tabindex="-1">${renderBody(body)}</div>` : renderBody(body)}</main>
-<footer class="footer"><div class="shell foot-inner"><div><a class="foot-name" href="/">${logoImage(38)}${brand}</a><p>An independent, noncommercial Taiwan mountain journal.</p></div>
-  <nav aria-label="Footer"><a href="/routes.html">Route index</a><a href="/faq.html">Hiking FAQ</a><a href="/editorial-policy.html">Editorial standards</a><a href="/credits.html">Image notes &amp; sources</a></nav></div></footer>
+${header(file)}
+<main id="main">
+  ${home ? homeMast(page) : pageMast(file, page)}
+  ${article ? `<div id="guide-contents" tabindex="-1">${content}</div>` : content}
+</main>
+<footer class="footer"><div class="shell foot-inner">
+  <div><a class="wordmark" href="/">${logoImage(50)}<span>${brand}</span></a><p>An independent Taiwan mountain journal.</p></div>
+  <nav aria-label="Footer"><a href="/routes.html">Route index</a><a href="/faq.html">Hiking FAQ</a><a href="/editorial-policy.html">Editorial standards</a><a href="/credits.html">Image notes &amp; sources</a></nav>
+  <a class="to-top" href="#top" aria-label="Back to top">${icon("down")}</a>
+</div></footer>
+<p class="toast" role="status" aria-live="polite"></p>
 </body></html>\n`;
 }
 

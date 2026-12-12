@@ -1,6 +1,16 @@
 {
   "generator": "OpenAI ImageGen",
   "images": {
+    "qilai-sunrise": {
+      "place": "Sunrise on the Qilai ridge",
+      "alt": "AI-generated illustration. Morning light catches a rocky ridge above clouds in the Qilai mountains, with a narrow path through the grass.",
+      "caption": "The steep ridges of Qilai and the arrow bamboo above the forest inspired this sunrise panorama.",
+      "sources": [
+        "qilai",
+        "xiaoqilai"
+      ],
+      "prompt": "An original photo-realistic, sublime but believable mountain landscape for a full-bleed hiking magazine homepage. Very wide horizontal PANORAMA, 2.3:1 frame. A documentary fine-art landscape as if photographed at first light from high on the Qilai ridgeline (奇萊山), Taroko National Park in Taiwan’s Central Mountain Range in early autumn. Compose specifically for a very wide horizontal crop. A dramatic sharply folded rock-and-grass ridge leads the eye diagonally from the LOWER RIGHT toward a beautiful distinct triangular, dark slate Qilai North Peak with sharply dipping beds and cliffs in the RIGHT THIRD around x=72%, y=32%, a pale glowing bank of mist hugging the middle mountains and falling dramatically into a deep folded valley below. A small worn earthy hiking footpath runs through low tawny alpine arrow bamboo and grassy windblown slopes on the bright RIGHT foreground shoulder, with very accurate tiny irregular stony outcroppings. The first lateral sunrise grazes the edge of the peak, illuminating the rusty-gold and mossy olive-green ridgeline in raking light. Strong atmosphere of distant pale blue ranges receding in fine layers, a cool indigo and blue-grey valley in the left half with a natural subdued dark foreground, a subtle muted apricot-to-pale blue sky with streaks of thin cloud. Soft cloud wafting up through deep gullies as in the real humid mountains of Taiwan. Keep the LEFT HALF darkish simple muted blue-green layered mountain silhouettes fading into haze, lacking dominant subject, and all the visual drama on the middle RIGHT and right edge. Broad sky on top, NO visible sun disk. Breathtaking, restrained, natural, authentic outdoor photography with a high-end editorial palette, slight film texture, no orange color cast, no tropical jungle, no snow, no European alps, no towers, no fences, no signs, no waymarkers, no people, no type, NO text, no artwork border, no overlays. One continuous beautiful natural scene."
+    },
     "yushan-north-face": {
       "place": "The north face of the Yushan massif",
       "alt": "AI-generated illustration. A layered grey rock face rises above a cloud-filled valley, with stones and a wind-pruned shrub in the foreground.",
