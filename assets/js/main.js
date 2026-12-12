@@ -125,7 +125,10 @@ function finder(form) {
     }
   });
   document.addEventListener("click", event => { if (!form.contains(event.target)) close(); });
-  window.addEventListener("pageshow", close);
+  // Initial pageshow can arrive after someone has started typing on a slow connection.
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) close();
+  });
   form.hidden = false;
 }
 
