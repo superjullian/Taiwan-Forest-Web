@@ -1,6 +1,6 @@
 // Review dates belong to the facts below, independently of a page edit or deployment.
 export const humanDate = (iso, locale = "en-US") =>
-  new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso));
+  new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "Asia/Taipei" }).format(new Date(iso));
 
 export const permitMatrixReviewed = "2026-12-13";
 

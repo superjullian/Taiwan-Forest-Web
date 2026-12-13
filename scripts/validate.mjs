@@ -14,6 +14,17 @@ function date(value, name) {
     new Date(value).toISOString().slice(0, 10) === value && value <= today, name);
 }
 
+// A calendar date is sufficient when no time is documented. For timestamped
+// editorial releases, keep Taiwan local days consistent with the visible dates.
+function publicationDate(value, name) {
+  required(value, name);
+  date(value.slice(0, 10), name);
+  if (value.length !== 10) {
+    assert(/^T([01]\d|2[0-3]):[0-5]\d:[0-5]\d\+08:00$/.test(value.slice(10)) &&
+      Date.parse(value) <= Date.now(), name);
+  }
+}
+
 function unique(values, label) {
   const seen = new Set();
   for (const value of values) {
@@ -45,11 +56,12 @@ export function validateCatalog({ pages, photos, sources, routeIndex, routeGroup
     required(p.headingParts?.join("") ?? p.h1, file + ".heading");
     assert(p.title !== p.description && Object.hasOwn(photos, p.share), file + " metadata");
     if (p.lang === "zh-Hant-TW") required(p.shareAlt, file + ".shareAlt");
-    date(p.modified, file + ".modified");
+    publicationDate(p.modified, file + ".modified");
     if (p.image || p.type === "Article" || file === "index.html") assert(Object.hasOwn(photos, p.image), file + " image");
     if (p.type === "Article") {
-      date(p.published, file + ".published");
-      assert(p.published <= p.modified, file + " publication date");
+      publicationDate(p.published, file + ".published");
+      const length = Math.min(p.published.length, p.modified.length);
+      assert(p.published.slice(0, length) <= p.modified.slice(0, length), file + " publication date");
       assert(routeIndex.some(r => r.key.split("#")[0] === file), file + " missing from directory");
     }
     if (p.type === "Article" || file === "routes.html") date(p.reviewed, file + ".reviewed");

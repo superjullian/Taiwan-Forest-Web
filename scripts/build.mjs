@@ -256,7 +256,9 @@ function photoNode(id) {
     "@type": "ImageObject", "@id": origin + "/credits.html#photo-" + id, name: photo.place, caption: photo.caption,
     url, contentUrl: url, width: pixels(1280), height: pixels(800),
     description: photo.alt, creator: { "@id": origin + "/#publisher" },
-    creditText: `AI illustration created with ${generator} for ${brand}`
+    creditText: `AI illustration created with ${generator} for ${brand}`,
+    license: origin + "/usage-policy.html",
+    acquireLicensePage: origin + "/usage-policy.html#contact"
   };
 }
 
@@ -343,9 +345,10 @@ function pageMast(file, page) {
   if (article) {
     const { published, modified, reviewed } = page;
     const checked = esc(page.reviewLabel || "sources checked");
-    dates = `<a href="/editorial-policy.html">${brand}</a> · Published${reviewed === published ? " and " + checked : ""} ${time(published)}`;
-    if (modified !== published) dates += `<br>Updated${reviewed === modified ? " and " + checked : ""} ${time(modified)}`;
-    if (reviewed !== published && reviewed !== modified) dates += ` · ${checked} ${time(reviewed)}`;
+    const firstDay = published.slice(0, 10), lastDay = modified.slice(0, 10);
+    dates = `<a href="/editorial-policy.html">${brand}</a> · Published${reviewed === firstDay ? " and " + checked : ""} ${time(published)}`;
+    if (lastDay !== firstDay) dates += `<br>Updated${reviewed === lastDay ? " and " + checked : ""} ${time(modified)}`;
+    if (reviewed !== firstDay && reviewed !== lastDay) dates += ` · ${checked} ${time(reviewed)}`;
   } else if (file === "routes.html") {
     dates += ` · Route notes checked ${time(page.reviewed)} unless dated separately. Confirm access before departure.`;
   }
@@ -424,7 +427,7 @@ for (const [file, page] of Object.entries(pages)) {
 }
 const entries = Object.entries(pages).map(([file, p]) => {
   const photo = p.image ? `<image:image><image:loc>${esc(origin + imagePath(p.image, 1280))}</image:loc></image:image>` : "";
-  return `  <url><loc>${esc(origin + pathFor(file))}</loc><lastmod>${p.modified}</lastmod>${photo}</url>`;
+  return `  <url><loc>${esc(origin + pathFor(file))}</loc><lastmod>${p.modified.slice(0, 10)}</lastmod>${photo}</url>`;
 });
 const sitemap = await readFile(new URL("sitemap.xml", root), "utf8");
 const legacy = await readFile(new URL("article.html", root), "utf8");

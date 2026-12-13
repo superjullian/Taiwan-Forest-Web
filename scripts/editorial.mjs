@@ -163,37 +163,37 @@ export const pages = {
     name: "Yushan Main Peak", chineseName: "玉山主峰", type: "Article", title: "Yushan Main Peak Permits and Paiyun Lodge: A Two-Day Guide", h1: "How to plan Yushan Main Peak with a night at Paiyun Lodge",
     label: "Yushan National Park · 玉山", lead: "Apply for the Tataka route and request Paiyun Lodge in the same park entry application. The route also requires restricted mountain entry. Start with the dates your group can actually walk.",
     description: "Plan a two-day Yushan Main Peak hike from Tataka. Check the Paiyun Lodge fee, ordinary lottery, international advance window and both permit requirements.", image: "paiyun", share: "paiyun",
-    published: "2026-11-29", modified: "2026-12-13", reviewed: "2026-12-13"
+    published: "2026-11-29T15:53:31+08:00", modified: "2026-12-13T23:32:08+08:00", reviewed: "2026-12-13"
   },
   "hehuanshan-day-hikes.html": {
     name: "Hehuanshan day hikes", chineseName: "合歡山", type: "Article", title: "Four Hehuanshan Day Hikes from Highway 14A", h1: "Four Hehuanshan day hikes from Highway 14A",
     label: "Taroko National Park · 合歡山", lead: "Four trailheads share one mountain road. Shimen has a short stairway, Main Peak follows an old access road, East Peak climbs through bamboo and North Peak rises onto an exposed ridge.",
     description: "Compare Mt. Shimen and Hehuan Main, East and North peaks. Find their Highway 14A entrances, walking times, permit rules and fog or winter hazards.", image: "hehuan", share: "hehuan",
-    published: "2026-11-29", modified: "2026-12-02", reviewed: "2026-12-02"
+    published: "2026-11-29T15:53:31+08:00", modified: "2026-12-02T07:24:53+08:00", reviewed: "2026-12-02"
   },
   "xueshan-main-east-peaks.html": {
     name: "Xueshan Main and East Peaks", chineseName: "雪山主東峰", type: "Article", title: "Xueshan Main and East Peaks from Wuling Farm", h1: "Xueshan Main and East Peaks via the Black Forest",
     label: "Shei-Pa National Park · 雪山主東峰", lead: "East Peak opens a view across the ridge. Farther on, Taiwan firs close over the trail before it emerges into the rocky bowl beneath the 3,886 m Main Peak.",
     description: "Plan Xueshan’s Main and East Peaks from Wuling Farm. Check the 10.9 km one-way distance, Qika Cabin, the 369 campground and winter hazards.", image: "xueshan-forest", share: "xueshan-forest",
-    published: "2026-12-02", modified: "2026-12-02", reviewed: "2026-12-02"
+    published: "2026-12-02T07:24:53+08:00", modified: "2026-12-02T07:24:53+08:00", reviewed: "2026-12-02"
   },
   "qilai-main-north-peaks.html": {
     name: "Qilai Main and North Peaks", chineseName: "奇萊主北峰", type: "Article", title: "Qilai Main and North Peaks via Xiaoqilai", h1: "Qilai Main and North Peaks via Xiaoqilai",
     label: "Taroko National Park · 奇萊主北峰", lead: "The first stretch drops through bamboo and fir below Hehuanshan. Beyond Xiaoqilai, the route climbs back out of the valley toward two steep summits and an overnight stop that needs advance planning.",
     description: "Plan the Qilai Main and North Peaks route. Find the 1.4 km permit boundary, Qilai Cabin approach time, the park’s junction restriction and ridge hazards.", image: "chilai-north", share: "chilai-north",
-    published: "2026-12-02", modified: "2026-12-02", reviewed: "2026-12-02"
+    published: "2026-12-02T07:24:53+08:00", modified: "2026-12-02T07:24:53+08:00", reviewed: "2026-12-02"
   },
   "jiaming-lake-trail.html": {
     name: "Jiaming Lake National Trail", chineseName: "嘉明湖國家步道", type: "Article", title: "Jiaming Lake National Trail from Xiangyang", h1: "Walking from Xiangyang to Jiaming Lake",
     label: "Taitung · 嘉明湖國家步道", lead: "Above the forest, the ridge rolls across grassland before dropping towards a small blue lake. The lake sits 13 km from the trailhead, well beyond the mountain hut that shares its name.",
     description: "Plan the 13 km one-way hike to Jiaming Lake. Locate both huts, arrange police mountain entry and accommodation, and check water and road conditions.", image: "jiaming-lake", share: "jiaming-lake",
-    published: "2026-12-02", modified: "2026-12-02", reviewed: "2026-12-02"
+    published: "2026-12-02T07:24:53+08:00", modified: "2026-12-02T07:24:53+08:00", reviewed: "2026-12-02"
   },
   "taroko-trail-closures.html": {
     name: "Taroko Gorge trail access", chineseName: "太魯閣峽谷", accessSection: "zhuilu", type: "Article", title: "Taroko Gorge Trail Closures: How to Check Zhuilu and Road Access", h1: "Taroko Gorge trail closures and access",
     label: "Hualien · 太魯閣", lead: access.zhuilu.summary,
     description: `Taroko listed Zhuilu Old Road as closed on ${humanDate(access.zhuilu.reviewed)}. Find the trail notice, distinguish partial openings and check Highway 8 separately.`, image: "taroko", share: "taroko", reviewLabel: "trail notices checked",
-    published: "2026-11-29", modified: "2026-12-13", reviewed: "2026-12-13"
+    published: "2026-11-29T15:53:31+08:00", modified: "2026-12-13T23:32:08+08:00", reviewed: "2026-12-13"
   },
   "faq.html": {
     name: "Hiking FAQ", type: "FAQPage", title: "Taiwan Hiking FAQ: Permits, Paiyun Lodge and Trail Conditions", h1: "Taiwan hiking FAQ",
@@ -214,6 +214,6 @@ export const pages = {
   "credits.html": {
     name: "Image notes & sources", type: "CollectionPage", title: "AI Mountain Illustrations and Official Taiwan Hiking Sources", h1: "AI mountain illustrations and official trail sources",
     label: "About the imagery", lead: "The journal’s landscapes are AI-generated illustrations inspired by Taiwan. Use the official park and highway sources below to check an actual trail, hut or access condition.",
-    description: "Explore the journal’s AI-generated mountain scenes and find the official Taiwan park, forestry, permit, road and weather sources used in its hiking guides.", share: "hehuan", modified: "2026-12-12"
+    description: "Explore the journal’s AI-generated mountain scenes and find the official Taiwan park, forestry, permit, road and weather sources used in its hiking guides.", share: "hehuan", modified: "2026-12-13"
   }
 };

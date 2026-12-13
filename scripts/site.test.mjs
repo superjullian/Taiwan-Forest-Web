@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import { pages, faqGroups, sources } from "./editorial.mjs";
 import { routeGroups, routeIndex } from "./route-index.mjs";
 import { validateCatalog } from "./validate.mjs";
+import { humanDate } from "./facts.mjs";
 
 const src = new URL("../", import.meta.url);
 const root = mkdtempSync(join(tmpdir(), "forest-tests-"));
@@ -39,7 +40,7 @@ test("production links, dates, metadata and public inventory", () => {
   for (const [file, page] of Object.entries(pages)) {
     const html = read(file);
     const canonical = origin + (file === "index.html" ? "/" : "/" + file);
-    assert(sitemap.includes(`<loc>${canonical}</loc><lastmod>${page.modified}</lastmod>`), file);
+    assert(sitemap.includes(`<loc>${canonical}</loc><lastmod>${page.modified.slice(0, 10)}</lastmod>`), file);
     assert(!html.includes("noindex"));
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])["@graph"];
     const node = graph.find(n => n["@id"] === canonical + "#webpage");
@@ -52,9 +53,15 @@ test("production links, dates, metadata and public inventory", () => {
       assert.equal(article.datePublished, page.published);
       assert.equal(article.dateModified, page.modified);
       assert.equal(node.lastReviewed, page.reviewed);
-      for (const date of [page.published, page.modified, page.reviewed]) assert(html.includes(`datetime="${date}"`));
+      assert(html.includes(`datetime="${page.published}">${humanDate(page.published)}</time>`));
+      for (const date of [page.modified, page.reviewed]) assert(html.includes(`datetime="${date.slice(0, 10)}`));
       assert.equal(graph.find(n => n["@id"] === article.image["@id"]).contentUrl,
         origin + "/assets/images/ai-" + page.image + "-1280.webp");
+    }
+    for (const image of [...graph, ...(node.hasPart ?? [])].filter(i => i["@type"] === "ImageObject")) {
+      assert.equal(image.license, origin + "/usage-policy.html");
+      assert.equal(image.acquireLicensePage, image.license + "#contact");
+      assert(read("usage-policy.html").includes('id="contact"'));
     }
     if (file === "routes.html") {
       const list = graph.find(n => n["@type"] === "ItemList");
@@ -77,6 +84,13 @@ Allow: /
 Sitemap: ${origin}/sitemap.xml`);
 });
 
+test("early morning releases keep the Taipei calendar day and support date-only entries", () => {
+  assert.equal(humanDate("2026-12-02T07:24:53+08:00"), "December 2, 2026");
+  const copy = structuredClone(pages);
+  Object.assign(copy["yushan-permit-guide.html"], { published: "2026-11-29", modified: "2026-12-13" });
+  validateCatalog({ pages: copy, sources, photos, routeGroups, routeIndex, faqGroups });
+});
+
 test("previews are noindex and never use the build hostname as canonical", () => {
   const result = build({ VERCEL_ENV: "preview", SITE_URL: "https://staging.vercel.app" });
   assert.equal(result.status, 0, result.stderr);
@@ -96,6 +110,9 @@ test("incorrect production origin stops the build", () => {
 for (const [name, fields] of [
   ["empty title", { title: " " }], ["duplicate description", { description: pages["index.html"].description }],
   ["preview", { preview: true }], ["draft", { status: "draft" }], ["impossible date", { modified: "2026-02-30" }],
+  ["unknown timezone", { published: "2026-11-29T12:00:00" }],
+  ["invalid time", { published: "2026-11-29T25:00:00+08:00" }],
+  ["update before publication", { modified: "2026-11-29T09:00:00+08:00" }],
   ["missing source date", { reviewed: undefined }], ["missing artwork", { share: "missing" }]
 ]) {
   test("rejects " + name, () => {
