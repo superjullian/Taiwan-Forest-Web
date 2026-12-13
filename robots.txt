@@ -1,3 +1,7 @@
+User-agent: GPTBot
+User-agent: ClaudeBot
+Disallow: /
+
 User-agent: *
 Allow: /
 
