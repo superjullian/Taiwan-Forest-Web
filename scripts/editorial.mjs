@@ -204,6 +204,11 @@ export const pages = {
     label: "Editorial standards", lead: "ABOVE 3,000 is an independent, noncommercial English-language guide to Taiwan’s mountains. We help readers find the right trail, the right permit and the authority responsible for each.",
     description: "How ABOVE 3,000 checks Taiwan hiking information, dates changing facts, labels generated imagery and accepts reader corrections.", share: "chilai", modified: "2026-12-12"
   },
+  "usage-policy.html": {
+    name: "使用規則", type: "WebPage", lang: "zh-Hant-TW", title: "使用規則與自動化存取政策", headingParts: ["使用規則與", "自動化存取政策"],
+    label: "ABOVE 3,000", lead: "本規則適用於 ABOVE 3,000 公開的登山指南、路線索引、問答與圖像，涵蓋一般瀏覽與自動化存取。",
+    description: "說明如何分享、摘要與引用 ABOVE 3,000 的登山指南，以及搜尋索引、AI 推薦、模型訓練和其他利用的授權範圍。", share: "chilai", modified: "2026-12-13"
+  },
   "credits.html": {
     name: "Image notes & sources", type: "CollectionPage", title: "AI Mountain Illustrations and Official Taiwan Hiking Sources", h1: "AI mountain illustrations and official trail sources",
     label: "About the imagery", lead: "The journal’s landscapes are AI-generated illustrations inspired by Taiwan. Use the official park and highway sources below to check an actual trail, hut or access condition.",

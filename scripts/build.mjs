@@ -24,7 +24,7 @@ const logoSize = 256;
 const { generator, images: photos } = JSON.parse(await readFile(new URL("scripts/photos.json", root), "utf8"));
 const esc = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const pathFor = file => file === "index.html" ? "/" : `/${file}`;
-const humanDate = iso => new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso));
+const humanDate = (iso, locale = "en-GB") => new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso));
 const sourceLink = key => `<a href="${esc(sources[key][1])}">${esc(sources[key][0])}</a>`;
 const imagePath = (id, size) => `/assets/images/ai-${id}-${size}.webp`;
 
@@ -184,7 +184,7 @@ function graph(file, p, canonical) {
     "@type": "Organization", "@id": origin + "/#publisher", name: brand, url: origin + "/editorial-policy.html",
     logo: { "@type": "ImageObject", url: origin + logoPath, width: logoSize, height: logoSize },
   };
-  const page = { "@type": p.type === "Article" ? "WebPage" : p.type, "@id": canonical + "#webpage", url: canonical, name: p.title, description: p.description, inLanguage: "en",
+  const page = { "@type": p.type === "Article" ? "WebPage" : p.type, "@id": canonical + "#webpage", url: canonical, name: p.title, description: p.description, inLanguage: p.lang || "en",
     isPartOf: { "@id": site["@id"] }, publisher: { "@id": org["@id"] }, dateModified: p.modified || checked };
   const nodes = [site, org, page];
   if (file !== "index.html") {
@@ -294,11 +294,14 @@ function homeMast(page) {
 function pageMast(file, page) {
   const article = page.type === "Article";
   const date = page.modified || checked;
+  const heading = page.headingParts
+    ? page.headingParts.map(part => `<span style="display:inline-block">${esc(part)}</span>`).join("")
+    : esc(page.h1);
   const label = page.label.split(" · ").map(part => /[\p{Script=Han}]/u.test(part) ? `<span lang="zh-Hant">${esc(part)}</span>` : esc(part)).join(" · ");
   const crumbs = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${icon("next")}${article ? `<a href="/routes.html">Route index</a>${icon("next")}` : ""}<span aria-current="page">${esc(page.name)}</span></nav>`;
   const dateLabel = article ? '<a href="/editorial-policy.html">ABOVE 3,000 editorial</a> · Sources checked'
-    : file === "routes.html" ? "Route notes checked" : "Updated";
-  const review = `<p class="review">${dateLabel} <time datetime="${date}">${humanDate(date)}</time></p>`;
+    : file === "routes.html" ? "Route notes checked" : page.lang === "zh-Hant-TW" ? "更新日期" : "Updated";
+  const review = `<p class="review">${dateLabel} <time datetime="${date}">${humanDate(date, page.lang)}</time></p>`;
   const route = routeIndex.find(item => item.key === file);
   let actions = "";
   if (article) {
@@ -311,7 +314,7 @@ function pageMast(file, page) {
   return `<div class="mast-band"><div class="shell">${crumbs}
     <div class="mast ${article ? "mast-with-photo" : "mast-text"}">
       <div class="mast-copy">${file === "routes.html" ? "" : `<p class="kicker">${label}</p>`}
-        <h1>${esc(page.h1)}</h1>${file === "routes.html" ? "" : `<p class="lead">${esc(page.lead)}</p>`}
+        <h1>${heading}</h1>${file === "routes.html" ? "" : `<p class="lead">${esc(page.lead)}</p>`}
         ${actions}${review}
       </div>
       ${page.image ? figure(page.image, true) : ""}
@@ -328,7 +331,7 @@ function renderPage(file, page, body) {
   const pageClass = home ? "home" : article ? "guide" : file.slice(0, -5);
   const content = renderBody(body);
   return `<!doctype html>
-<html lang="en"><head>
+<html lang="${esc(page.lang || "en")}"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title><meta name="description" content="${esc(page.description)}">
   <meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#13231c">
@@ -338,23 +341,23 @@ function renderPage(file, page, body) {
   <link rel="icon" href="/assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/assets/brand/favicon-96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" sizes="180x180">
-  <meta property="og:type" content="${article ? "article" : "website"}"><meta property="og:locale" content="en_US">
+  <meta property="og:type" content="${article ? "article" : "website"}"><meta property="og:locale" content="${page.lang === "zh-Hant-TW" ? "zh_TW" : "en_US"}">
   <meta property="og:site_name" content="${esc(siteName)}"><meta property="og:url" content="${esc(canonical)}">
   <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(page.description)}">
   <meta property="og:image" content="${esc(shareUrl)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(photos[page.share].alt)}">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(page.description)}"><meta name="twitter:image" content="${esc(shareUrl)}"><meta name="twitter:image:alt" content="${esc(photos[page.share].alt)}">
   <script type="application/ld+json">${graph(file, page, canonical)}</script>
   <script defer src="/assets/js/main.js"></script>
-</head><body id="top" class="${pageClass}">
+</head><body id="top" class="${pageClass}"${page.lang ? ' lang="en"' : ""}>
 <a class="skip-link" href="#main">Skip to content</a>
 ${header(file)}
-<main id="main">
+<main id="main"${page.lang ? ` lang="${esc(page.lang)}"` : ""}>
   ${home ? homeMast(page) : pageMast(file, page)}
   ${article ? `<div id="guide-contents" tabindex="-1">${content}</div>` : content}
 </main>
 <footer class="footer"><div class="shell foot-inner">
   <div><a class="wordmark" href="/">${logoImage(50)}<span>${brand}</span></a><p>An independent Taiwan mountain journal.</p></div>
-  <nav aria-label="Footer"><a href="/routes.html">Route index</a><a href="/faq.html">Hiking FAQ</a><a href="/editorial-policy.html">Editorial standards</a><a href="/credits.html">Image notes &amp; sources</a></nav>
+  <nav aria-label="Footer"><a href="/routes.html">Route index</a><a href="/faq.html">Hiking FAQ</a><a href="/editorial-policy.html">Editorial standards</a><a href="/credits.html">Image notes &amp; sources</a><a href="/usage-policy.html" lang="zh-Hant">使用規則</a></nav>
   <a class="to-top" href="#top" aria-label="Back to top">${icon("down")}</a>
 </div></footer>
 <p class="toast" role="status" aria-live="polite"></p>
