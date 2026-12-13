@@ -1,0 +1,117 @@
+// Run with node --test scripts/site.test.mjs. Each build uses a disposable copy.
+import test, { before, after } from "node:test";
+import assert from "node:assert/strict";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { pages, faqGroups, sources } from "./editorial.mjs";
+import { routeGroups, routeIndex } from "./route-index.mjs";
+import { validateCatalog } from "./validate.mjs";
+
+const src = new URL("../", import.meta.url);
+const root = mkdtempSync(join(tmpdir(), "forest-tests-"));
+const origin = "https://taiwan-forest.com";
+const read = file => readFileSync(join(root, "dist", file), "utf8");
+const photos = JSON.parse(readFileSync(new URL("scripts/photos.json", src))).images;
+function build(env) {
+  return spawnSync(process.execPath, ["scripts/build.mjs"], {
+    cwd: root, encoding: "utf8", env: { VERCEL: "1", VERCEL_ENV: "production", ...env }
+  });
+}
+before(() => {
+  for (const file of [...Object.keys(pages), "assets", "scripts", "robots.txt", "sitemap.xml", "article.html", "vercel.json"]) {
+    cpSync(new URL(file, src), join(root, file), { recursive: true });
+  }
+  writeFileSync(join(root, "draft.html"), "Unpublished notes");
+  writeFileSync(join(root, "assets/images/draft.jpg"), "Unpublished illustration");
+});
+after(() => rmSync(root, { recursive: true, force: true }));
+
+test("production links, dates, metadata and public inventory", () => {
+  const result = build({ VERCEL_PROJECT_PRODUCTION_URL: "alias.vercel.app" });
+  assert.equal(result.status, 0, result.stderr);
+  const sitemap = read("sitemap.xml");
+  assert.equal(sitemap.match(/<loc>/g).length, Object.keys(pages).length);
+  assert(!existsSync(join(root, "dist/draft.html")));
+  assert(!existsSync(join(root, "dist/assets/images/draft.jpg")));
+  assert(!existsSync(join(root, "dist/scripts")));
+  for (const [file, page] of Object.entries(pages)) {
+    const html = read(file);
+    const canonical = origin + (file === "index.html" ? "/" : "/" + file);
+    assert(sitemap.includes(`<loc>${canonical}</loc><lastmod>${page.modified}</lastmod>`), file);
+    assert(!html.includes("noindex"));
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])["@graph"];
+    const node = graph.find(n => n["@id"] === canonical + "#webpage");
+    assert.equal(node.inLanguage, page.lang || "en");
+    assert.equal(node.dateModified, page.modified);
+    assert.equal(node.description, page.description);
+    if (page.type === "Article") {
+      const article = graph.find(n => n["@type"] === "Article");
+      assert.equal(article.headline, page.h1);
+      assert.equal(article.datePublished, page.published);
+      assert.equal(article.dateModified, page.modified);
+      assert.equal(node.lastReviewed, page.reviewed);
+      for (const date of [page.published, page.modified, page.reviewed]) assert(html.includes(`datetime="${date}"`));
+      assert.equal(graph.find(n => n["@id"] === article.image["@id"]).contentUrl,
+        origin + "/assets/images/ai-" + page.image + "-1280.webp");
+    }
+    if (file === "routes.html") {
+      const list = graph.find(n => n["@type"] === "ItemList");
+      assert.equal(list.numberOfItems, routeIndex.length);
+      assert.equal(list.itemListElement.length, list.numberOfItems);
+    }
+    if (file === "faq.html") {
+      assert.deepEqual(node.mainEntity.map(q => q.acceptedAnswer.text), faqGroups.flatMap(g => g.questions.map(q => q[2])));
+    }
+  }
+  assert(read("404.html").includes("noindex"));
+  assert(!read("404.html").includes('rel="canonical"'));
+  assert.equal(read("robots.txt").trim(), `User-agent: GPTBot
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: ${origin}/sitemap.xml`);
+});
+
+test("previews are noindex and never use the build hostname as canonical", () => {
+  const result = build({ VERCEL_ENV: "preview", SITE_URL: "https://staging.vercel.app" });
+  assert.equal(result.status, 0, result.stderr);
+  for (const file of Object.keys(pages)) {
+    assert.match(read(file), /name="robots" content="noindex/);
+    assert(read(file).includes('rel="canonical" href="' + origin));
+  }
+  assert(!read("sitemap.xml").includes("staging"));
+});
+
+test("incorrect production origin stops the build", () => {
+  const result = build({ SITE_URL: "https://example.com/" });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /Unexpected production SITE_URL/);
+});
+
+for (const [name, fields] of [
+  ["empty title", { title: " " }], ["duplicate description", { description: pages["index.html"].description }],
+  ["preview", { preview: true }], ["draft", { status: "draft" }], ["impossible date", { modified: "2026-02-30" }],
+  ["missing source date", { reviewed: undefined }], ["missing artwork", { share: "missing" }]
+]) {
+  test("rejects " + name, () => {
+    const copy = structuredClone(pages);
+    Object.assign(copy["yushan-permit-guide.html"], fields);
+    assert.throws(() => validateCatalog({ pages: copy, sources, photos, routeGroups, routeIndex, faqGroups }));
+  });
+}
+
+test("a broken internal link stops publication without replacing previous output", () => {
+  assert.equal(build({}).status, 0);
+  const previous = read("index.html");
+  const file = join(root, "index.html");
+  writeFileSync(file, readFileSync(file, "utf8") + '<a href="/routes.html#missing-id">Broken</a>');
+  const result = build({});
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /missing fragment/);
+  assert.equal(read("index.html"), previous);
+});

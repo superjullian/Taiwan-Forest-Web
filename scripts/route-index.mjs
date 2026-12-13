@@ -1,4 +1,5 @@
 import { mountainGuides } from "./mountain-guides.mjs";
+import { access, notice } from "./facts.mjs";
 
 // Some routes share a guide or lead directly to the agency that manages them.
 const otherRoutes = {
@@ -25,7 +26,7 @@ const otherRoutes = {
   "yushan-permit-guide.html": {
     name: "Yushan Main Peak", chineseName: "玉山主峰", categories: ["overnight"],
     indexNote: "3,952 m. The two-day Tataka approach requires park and mountain entry. Request Paiyun Lodge on the park application.",
-    indexSources: ["permits"]
+    indexSources: ["peaks", "permits", "draw"]
   },
   "yunlong-waterfall": {
     name: "Yunlong Waterfall", chineseName: "雲龍瀑布", categories: ["day"], official: "yunlongTrail",
@@ -54,8 +55,8 @@ const otherRoutes = {
   },
   "taroko-trail-closures.html": {
     name: "Zhuilu Old Road", chineseName: "錐麓古道", categories: ["closure"],
-    indexNote: "Closed in the park notice reviewed on 2 December 2026. Check the trail-specific bulletin before including it in a future trip.",
-    indexSources: ["zhuilu"]
+    indexNote: notice("zhuilu"),
+    indexSources: access.zhuilu.refs
   }
 };
 

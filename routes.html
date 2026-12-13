@@ -38,12 +38,23 @@
   <div class="reading">
     <section class="chapter" id="permits"><h2>Where does a permit start to apply?</h2>
       <p>A national park entry permit (<span lang="zh-Hant">入園許可</span>) covers a named route into a controlled park area. Restricted mountain entry (<span lang="zh-Hant">入山許可</span>) is a separate permission. Yushan’s official matrix lists the two in separate columns, even for walks in the same park.</p>
-      <p>For example, it lists both permits for the Yushan Peaks route, only restricted mountain entry for Taguan Mountain, and neither for the Dongpu to Yunlong Waterfall section. Check the last point of your own itinerary.</p>
+      <div class="table-scroll">
+        <table class="permit-matrix">
+          <caption>Yushan National Park entry requirements by endpoint, checked {{permitMatrixDate}}</caption>
+          <thead><tr><th scope="col">Route or section</th><th scope="col">Park entry</th><th scope="col">Mountain entry</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="/yushan-permit-guide.html#permits">Tataka to Yushan Main Peak</a></th><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row"><a href="/taguan-mountain.html#permits">Taguan Mountain</a></th><td>No</td><td>Yes</td></tr>
+            <tr><th scope="row"><a href="{{sourceUrl:yunlongTrail}}">Dongpu to Yunlong Waterfall</a></th><td>No</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Check your farthest point. Continuing beyond Yunlong Waterfall toward Jiasin takes you into a section that requires both permits. Road closures and overnight reservations are separate checks.</p>
       <p class="source-line">{{source:permits}} · {{source:apply}}</p>
     </section>
     <section class="chapter" id="huts"><h2>How do huts and campsites work?</h2>
       <p id="camping">For Yushan’s Tataka route, the Paiyun Lodge request is part of the park application. On the Shei-Pa system, look up the route quota and your overnight stop for matching dates. A number on a bed calendar is only one part of a trip approval.</p>
-      <p>At Paiyun the listed fee is NT$480 per person per night, and camping around the lodge is prohibited. For any other hut or campground, use its own entry to check facilities, fees and permitted tent sites.</p>
+      <p>The <a href="/yushan-permit-guide.html#hut">Paiyun Lodge fee</a> was {{paiyunFee}} when checked on {{paiyunDate}}. Camping around the lodge is prohibited. For any other hut or campground, use its own entry to check facilities, fees and permitted tent sites.</p>
       <p class="source-line">{{source:lodge}} · {{source:draw}} · {{source:cabins}}</p>
       {{figure:xueshan}}
     </section>

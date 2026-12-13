@@ -4,7 +4,30 @@
   "installCommand": "",
   "buildCommand": "node scripts/build.mjs",
   "outputDirectory": "dist",
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/routes.html",
+      "has": [{ "type": "query", "key": "q" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/routes.html",
+      "has": [{ "type": "query", "key": "saved" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/assets/fonts/(.*).woff2",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, must-revalidate" }]
+    }
+  ],
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "taiwan-forest-web.vercel.app" }],
+      "destination": "https://taiwan-forest.com/:path*",
+      "permanent": true
+    },
     {
       "source": "/index.html",
       "destination": "/",

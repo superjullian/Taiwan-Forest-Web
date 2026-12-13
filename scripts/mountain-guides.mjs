@@ -1,3 +1,5 @@
+import { access, notice } from "./facts.mjs";
+
 // Each entry has a matching HTML article at the site root.
 export const mountainGuides = {
   "yushan-north-peak.html": {
@@ -7,7 +9,7 @@ export const mountainGuides = {
     description: "Plan the Tataka return to Yushan North Peak via Paiyun Lodge. Find the two walking distances, the approved overnight stop and the exposed crossing above the lodge.",
     image: "yushan-north-face", categories: ["overnight"],
     indexNote: "8.5 km from Tataka Saddle to Paiyun Lodge, then 4.8 km each way between the lodge and North Peak. Include the summit and overnight stop in your application.", indexSources: ["lodge","northStages"],
-    sources: ["lodge","northStages","northAccount","peaks","transport","permits","draw","apply","northSafety","yushanStatus","weather"]
+    published: "2026-12-02", modified: "2026-12-02", reviewed: "2026-12-02"
   },
   "junda-mountain.html": {
     name: "Junda Mountain", chineseName: "郡大山", accessSection: "access", region: "Nantou · Forestry and Nature Conservation Agency",
@@ -15,8 +17,8 @@ export const mountainGuides = {
     lead: "The hike begins well above the valley, beyond a long forest-road approach. Roots and mud give way to a ridge of arrow bamboo, scattered pines and a succession of summits.",
     description: "Separate Junda’s 7.2 km walking route from the long forest-road approach. Check the Nantou road works, police entry permit and return through the control point.",
     image: "junda-bamboo", categories: ["day","closure"],
-    indexNote: "The hike is 7.2 km return from road km 32. Works at forest-road km 8–12 and 19–34 affect vehicle access. Check Nantou Branch’s notice for both journeys.", indexSources: ["jundaGuide","jundaRoad"],
-    sources: ["jundaGuide","jundaRoad","peaks","jundaPolice","jundaWorks","weather"]
+    indexNote: "The hike is 7.2 km round trip from road km 32. " + notice("junda"), indexSources: ["jundaGuide", ...access.junda.refs],
+    published: "2026-12-02", modified: "2026-12-13", reviewed: "2026-12-02"
   },
   "yangtou-mountain.html": {
     name: "Yangtou Mountain via Ci’en", chineseName: "羊頭山", region: "Taroko National Park",
@@ -25,7 +27,7 @@ export const mountainGuides = {
     description: "Plan the 8.2 km return from Ci’en to Yangtou. Locate the correct Highway 8 trailhead, check the Taroko single-day permit and leave time for the road controls.",
     image: "yangtou-crest", categories: ["day"],
     indexNote: "8.2 km return from Ci’en, with about 1,000 m of elevation difference. Choose the single-day Yangtou permit and match the road controls to your return time.", indexSources: ["tarokoRoutes","yangCien","tarokoQuota"],
-    sources: ["yangStages","tarokoRoutes","yangLocal","tarokoQuota","apply","yangCien","highway8Dec","roads","taroko","weather"]
+    published: "2026-12-02", modified: "2026-12-02", reviewed: "2026-12-02"
   },
   "pingfeng-mountain.html": {
     name: "Pingfeng Mountain via Dayuling", chineseName: "屏風山", region: "Taroko National Park",
@@ -34,7 +36,7 @@ export const mountainGuides = {
     description: "Find the Highway 8 km 111.2 entrance to Pingfeng, the 2026 park permit, the cabin and the river bypass. Plan the climb back to the highway on the return.",
     image: "pingfeng-valley", categories: ["overnight"],
     indexNote: "About 18 km return from Highway 8 km 111.2. Select the Pingfeng park route and request the cabin for an overnight stay. Use the marked river bypass.", indexSources: ["tarokoRoutes","pingEntrance","pingEntry","pingTerrain"],
-    sources: ["pingEntrance","tarokoRoutes","pingTerrain","pingUpper","pingEntry","xiulinPolice","tarokoBeds","apply","pingReopen","taroko","highway8Dec","weather"]
+    published: "2026-12-02", modified: "2026-12-13", reviewed: "2026-12-02"
   },
   "dajian-xiaojian.html": {
     name: "Dajian and Xiaojian via Youpolan", chineseName: "大小劍", region: "Shei-Pa National Park",
@@ -43,7 +45,7 @@ export const mountainGuides = {
     description: "Plan Shei-Pa’s four-day, 30.2 km Dajian and Xiaojian itinerary. Compare Youpolan Hut and Campground, the Songmao approach and the long return over Jiayang.",
     image: "dajian-meadow", categories: ["overnight"],
     indexNote: "Shei-Pa’s four-day Songmao return is 30.2 km. Book Youpolan and allow for the repeated climbs between Jiayang and Xiaojian.", indexSources: ["sheiGrades","dajianHut","cabins"],
-    sources: ["sheiGrades","dajianRidge","dajianHut","sheipa","cabins","xuePermits","apply","trails","weather"]
+    published: "2026-12-02", modified: "2026-12-02", reviewed: "2026-12-02"
   },
   "nanhu-main-peak.html": {
     name: "Nanhu Main Peak", chineseName: "南湖大山", region: "Taroko National Park",
@@ -52,7 +54,7 @@ export const mountainGuides = {
     description: "Plan the Nanhu Main Peak return from Siyuan Pass. Compare the 45.88 km park itinerary, both entry permits, the two cabin stops and the descent into the cirque.",
     image: "nanhu-cirque", categories: ["overnight"],
     indexNote: "The park’s five-day Siyuan Pass itinerary covers 45.88 km out and back. Arrange both park and police mountain entry.", indexSources: ["nanhuGrade","tarokoQuota"],
-    sources: ["nanhuGrade","nanhuMap","nanhuStages","nanhuApproach","tarokoQuota","tarokoBeds","apply","nanhuGuide","taroko","weather","roads"]
+    published: "2026-12-02", modified: "2026-12-02", reviewed: "2026-12-02"
   },
   "qilai-south-nanhua.html": {
     name: "Qilai South Peak and Nanhua", chineseName: "奇萊南峰、南華山", region: "Nantou · Tianchi Lodge",
@@ -61,7 +63,7 @@ export const mountainGuides = {
     description: "Find the new Yuntian Temple entrance, Tianchi Lodge at the 13.1 km marker, Qilai South’s park permit and the separate arrangements for Nanhua.",
     image: "qilai-south-meadows", categories: ["overnight"],
     indexNote: "Start at Yuntian Temple. Tianchi Lodge and the two summit branches have different registration and park entry requirements.", indexSources: ["forestryEntry","qilaiSouthPermit"],
-    sources: ["forestryEntry","tianchiRules","nenggaoMap","qilaiSouthPermit","renaiEntry","tarokoQuota","tianchiNews","forestClosures","weather"]
+    published: "2026-12-02", modified: "2026-12-02", reviewed: "2026-12-02"
   },
   "daba-base-via-guanwu.html": {
     name: "Dabajianshan Base via Guanwu", chineseName: "大霸尖山霸基", region: "Shei-Pa National Park",
@@ -70,7 +72,7 @@ export const mountainGuides = {
     description: "Plan the Guanwu–Daba base route using the Dalu East Forest Road, Madala Creek and Jiujiu Cabin. Check distance markers, road controls and the summit prohibition.",
     image: "daba-base", categories: ["overnight"],
     indexNote: "The roughly 19 km forest-road approach comes before the climb to Jiujiu Cabin. The permitted endpoint is the base of the Daba tower.", indexSources: ["dabaGuide","dabaLimit"],
-    sources: ["dalu","dabaGuide","dabaLimit","xuePermits","sheipa","cabins","xueEntry","trails","weather"]
+    published: "2026-12-02", modified: "2026-12-02", reviewed: "2026-12-02"
   },
   "wuling-four-peaks.html": {
     name: "Wuling Four Peaks", chineseName: "武陵四秀", region: "Shei-Pa National Park",
@@ -79,7 +81,7 @@ export const mountainGuides = {
     description: "Plan the 28.2 km four-peak route between the Chiyou and Taoshan trailheads. Find the published three-day stages, hut applications and Pintian’s steep notch.",
     image: "wuling-four", categories: ["overnight"],
     indexNote: "28.2 km between the Chiyou and Taoshan trailheads. The park’s three-day example uses Xinda Hut and Taoshan Hut.", indexSources: ["sheiGrades","wulingFour"],
-    sources: ["wulingFour","sheiGrades","cabins","sheipa","wuling","xuePermits","trails","weather"]
+    published: "2026-12-02", modified: "2026-12-02", reviewed: "2026-12-02"
   },
   "yushan-front-peak.html": {
     name: "Yushan Front Peak", chineseName: "玉山前峰", region: "Yushan National Park",
@@ -88,7 +90,7 @@ export const mountainGuides = {
     description: "Trace the 7 km Tataka return to Yushan Front Peak, including the 2.7 km junction, the boulder climb and the separate Front Peak day-hike permit category.",
     image: "yushan-front-rocks", categories: ["day"],
     indexNote: "About 7 km return from Tataka Saddle. Choose the Front Peak day-hike category and arrange park and restricted mountain entry.", indexSources: ["yushan","day"],
-    sources: ["yushan","frontSpur","peaks","transport","frontLength","day","permits","apply","yushanStatus","weather"]
+    published: "2026-12-02", modified: "2026-12-02", reviewed: "2026-12-02"
   },
   "taguan-mountain.html": {
     name: "Taguan Mountain", chineseName: "塔關山", region: "Yushan National Park · Southern Cross-Island Highway",
@@ -97,7 +99,7 @@ export const mountainGuides = {
     description: "Find the Taguan trailhead near Kuaigu, the 2.2 km one-way ascent, police mountain permit and Highway 20 access checks.",
     image: "taguan-ridge", categories: ["day"],
     indexNote: "2.2 km each way from the signed roadside trailhead near Kuaigu. Police mountain entry required.", indexSources: ["taguanGuide","permits"],
-    sources: ["taguanGuide","southernPeaks","southernAccess","permits","southernPermits","apply","southernSafety","roads","weather"]
+    published: "2026-12-02", modified: "2026-12-02", reviewed: "2026-12-02"
   },
   "guanshanling-mountain.html": {
     name: "Guanshanling Mountain", chineseName: "關山嶺山", region: "Yushan National Park · Southern Cross-Island Highway",
@@ -106,7 +108,7 @@ export const mountainGuides = {
     description: "Plan the 1.5 km one-way Guanshanling climb from the east side of Daguan Mountain Tunnel. Check police entry, the steep first 500 metres and the road opening.",
     image: "guanshanling-slope", categories: ["day"],
     indexNote: "1.5 km each way from the east side of Daguan Mountain Tunnel. Loose gravel slows the first 500 m. Police mountain entry required.", indexSources: ["guanGuide","permits"],
-    sources: ["guanGuide","southernTerrain","southernAccess","peaks","permits","southernPermits","apply","southernSafety","roads","weather"]
+    published: "2026-12-02", modified: "2026-12-02", reviewed: "2026-12-02"
   },
   "kuhanuosin-mountain.html": {
     name: "Kuhanuosin Mountain", chineseName: "庫哈諾辛山", region: "Yushan National Park · Southern Cross-Island Highway",
@@ -115,7 +117,7 @@ export const mountainGuides = {
     description: "Plan the 3.5 km one-way climb to Kuhanuosin from Jinjing Bridge. Check both permits, water at the trailhead and overnight options on Highway 20.",
     image: "kuhanuosin-woods", categories: ["day","overnight"],
     indexNote: "3.5 km one way from Jinjing Bridge. Both permits are required. Choose the day route or request the designated cabin or campsite.", indexSources: ["southernPeaks","southernPermits"],
-    sources: ["southernPeaks","kuhanPlace","southernHut","southernAccess","southernPermits","permits","day","yushanStatus","roads","weather"]
+    published: "2026-12-02", modified: "2026-12-02", reviewed: "2026-12-02"
   },
   "zhijiayang-dashan.html": {
     name: "Zhijiayang Dashan", chineseName: "志佳陽大山", region: "Shei-Pa National Park",
@@ -124,15 +126,15 @@ export const mountainGuides = {
     description: "Plan a Huanshan return via Piaodan. Distinguish the Zhijiayang benchmark and the 3,345 m high point, check the overnight site and allow for the creek approach.",
     image: "zhijiayang-grass", categories: ["overnight"],
     indexNote: "Out and back from the Huanshan side via Piaodan. The 3,289 m survey marker stands on a lower shoulder than the 3,345 m high point.", indexSources: ["zhijiaGuide","sheiGrades"],
-    sources: ["zhijiaGuide","sheiGrades","zhijiaMarkers","sheipa","cabins","xuePermits","xueEntry","trails","weather","roads"]
+    published: "2026-12-02", modified: "2026-12-02", reviewed: "2026-12-02"
   },
   "beidawu-mountain.html": {
     name: "Beidawu Mountain", chineseName: "北大武山", accessSection: "road", region: "Pingtung · Forestry and Nature Conservation Agency",
     title: "Beidawu Mountain via Kuaigu Inn and the Taiwu Trailheads", h1: "Beidawu Mountain via Kuaigu Inn",
-    lead: "Access notice checked 2 December 2026. A landslide closed the road from Dawu Mountain Gate to the new trailhead. The Forestry Agency expects controls through 7 January 2027. Check the latest notice before travelling.",
+    lead: notice("beidawu"),
     description: "Check the Beidawu approach-road closure, 11.8 km summit route, Kuaigu Inn booking and police mountain entry. Distinguish the new and old Taiwu trailheads.",
     image: "beidawu-hemlock", categories: ["overnight","closure"],
-    indexNote: "Approach road closed after a landslide. The Forestry Agency expects controls through 7 January 2027. Verify access before travelling.", indexSources: ["beidawuGuide","beidawuRoad"],
-    sources: ["beidawuGuide","beidawuRoad","forestClosures","beidawuHut","beidawuEn","apply","weather","beidawuBook"]
+    indexNote: notice("beidawu"), indexSources: access.beidawu.refs,
+    published: "2026-12-02", modified: "2026-12-13", reviewed: "2026-12-02"
   }
 };

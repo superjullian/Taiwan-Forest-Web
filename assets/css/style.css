@@ -502,6 +502,13 @@ caption { text-align: left; color: var(--muted); font-size: .93rem; margin-botto
 td, th { border-bottom: 1px solid var(--line); padding: .9rem .7rem; }
 thead th { background: var(--mist); font-weight: 650; }
 tbody th { font-weight: 550; }
+.permit-matrix th:first-child { width: 48%; }
+.permit-matrix :is(th, td):not(:first-child) { text-align: center; }
+@media (max-width: 480px) {
+  .permit-matrix { font-size: .925rem; }
+  .permit-matrix :is(th, td) { padding: .75rem .3rem; }
+  .permit-matrix th:first-child { width: 42%; }
+}
 .question { border-block-start: 1px solid var(--line); }
 .question summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; line-height: 1.4; font-weight: 610; }
 .question summary::after { content: ""; width: 1rem; height: 1rem; flex: none; background: linear-gradient(currentColor,currentColor) center/100% 2px no-repeat, linear-gradient(currentColor,currentColor) center/2px 100% no-repeat; }
@@ -643,6 +650,9 @@ tbody th { font-weight: 550; }
   .section-heading h2 { font-size: clamp(1.85rem, 7.85vw, 2.25rem); }
   .section-heading .arrow-link { font-size: .85rem; gap: .35rem; }
   .section-heading .arrow-link svg { width: 18px; }
+  /* Keep the route count on the same row while the display font loads. */
+  #routes .section-heading { flex-wrap: nowrap; }
+  #guides-title { font-size: clamp(1.5rem, 7.3vw, 2.25rem); }
   #routes { padding-top: 2.25rem; }
   .credit-grid { grid-template-columns: minmax(0, 1fr); }
   .card-photo img { aspect-ratio: 1.55; }

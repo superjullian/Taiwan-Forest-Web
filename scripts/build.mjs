@@ -1,30 +1,32 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { pages, sources, checked, faqGroups } from "./editorial.mjs";
+import { pages, sources, faqGroups } from "./editorial.mjs";
 import { routeGroups, routeIndex } from "./route-index.mjs";
 import { icon } from "./icons.mjs";
+import { access, humanDate, notice, paiyun, permitMatrixReviewed } from "./facts.mjs";
+import { validateCatalog, validateOutput } from "./validate.mjs";
 
 const root = new URL("../", import.meta.url);
 const output = new URL("dist/", root);
-const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const siteUrl = process.env.SITE_URL || (productionHost && `https://${productionHost}`);
-if (process.env.VERCEL && !siteUrl) throw new Error("Configure the site origin before building.");
-const originUrl = new URL(siteUrl || "http://localhost:8080");
-const local = !process.env.VERCEL && ["localhost", "127.0.0.1", "[::1]"].includes(originUrl.hostname);
-if ((originUrl.protocol !== "https:" && !(local && originUrl.protocol === "http:")) ||
-    originUrl.pathname !== "/" || originUrl.search || originUrl.hash || originUrl.username || originUrl.password) {
-  throw new Error("SITE_URL must be the HTTPS origin of the website.");
+// Production identity never comes from the request, a preview alias or a developer's port.
+const origin = "https://taiwan-forest.com";
+if (process.env.VERCEL && !process.env.VERCEL_ENV) {
+  throw new Error("Missing VERCEL_ENV. Verify the deployment target before publishing.");
 }
-const origin = originUrl.origin;
+const preview = process.env.VERCEL_ENV
+  ? process.env.VERCEL_ENV !== "production"
+  : process.env.SITE_URL?.replace(/\/$/, "") !== origin;
+if (!preview && process.env.SITE_URL && process.env.SITE_URL.replace(/\/$/, "") !== origin) {
+  throw new Error("Unexpected production SITE_URL. Check the project and canonical domain.");
+}
 const brand = "ABOVE 3,000";
 const siteName = "ABOVE 3,000 — Taiwan Mountain Journal";
 const logoPath = "/assets/brand/above-3000.png";
-const logoSize = 256;
+const pixels = value => ({ "@type": "QuantitativeValue", value, unitText: "px" });
 const { generator, images: photos } = JSON.parse(await readFile(new URL("scripts/photos.json", root), "utf8"));
 const esc = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const pathFor = file => file === "index.html" ? "/" : `/${file}`;
-const humanDate = (iso, locale = "en-GB") => new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso));
 const sourceLink = key => `<a href="${esc(sources[key][1])}">${esc(sources[key][0])}</a>`;
 const imagePath = (id, size) => `/assets/images/ai-${id}-${size}.webp`;
 
@@ -33,7 +35,7 @@ function logoImage(size) {
 }
 
 function image(id, sizes, priority = false) {
-  return `<img src="${imagePath(id, 640)}" srcset="${imagePath(id, 640)} 640w, ${imagePath(id, 1280)} 1280w" sizes="${sizes}" width="1280" height="800" alt="${esc(photos[id].alt)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  return `<img src="${imagePath(id, 640)}" srcset="${imagePath(id, 640)} 640w, ${imagePath(id, 1280)} 1280w" sizes="${sizes}" width="1280" height="800" alt="${esc(photos[id].alt)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy" fetchpriority="low"'} decoding="async">`;
 }
 
 // Optimized derivatives are optional so new guides can use the original WebP pair.
@@ -43,18 +45,19 @@ function thumbnail(id) {
   return `<img src="${src}" width="320" height="200" alt="${esc(photos[id].alt)}" loading="lazy" decoding="async">`;
 }
 
-function responsiveImage(id, sizes, priority = false) {
-  const src = "/assets/images/ai-" + id + "-896.avif";
+function responsiveImage(id, sizes, priority = false, cover = false) {
+  const src = [896, 1280].map(width => `/assets/images/ai-${id}-${width}.avif`)
+    .find(path => existsSync(new URL("." + path, root)));
   const fallback = image(id, sizes, priority);
-  const media = priority ? ' media="(max-width: 800px)"' : "";
-  return existsSync(new URL("." + src, root))
+  const media = cover ? ' media="(max-width: 800px), (max-resolution: 1.25dppx)"' : "";
+  return src
     ? `<picture><source type="image/avif"${media} srcset="${src}">${fallback}</picture>`
     : fallback;
 }
 
 function figure(id, isHero = false) {
   const sizes = isHero ? "(min-width: 1300px) 690px, (min-width: 820px) 53vw, 100vw" : "(min-width: 960px) 744px, 94vw";
-  return `<figure class="${isHero ? "cover-photo" : "inline-photo"}">${responsiveImage(id, sizes, isHero)}
+  return `<figure class="${isHero ? "cover-photo" : "inline-photo"}">${responsiveImage(id, sizes, isHero, isHero)}
     <figcaption><b>AI illustration</b> · ${esc(photos[id].caption)} <a href="/credits.html#photo-${id}">Image notes</a></figcaption></figure>`;
 }
 function faqSection() {
@@ -120,11 +123,11 @@ function featuredRoutes() {
     ["jiaming-lake-trail.html", "Taitung"],
     ["yushan-north-peak.html", "Yushan National Park"]
   ];
-  return picks.map(([key, area]) => {
+  return picks.map(([key, area], index) => {
     const route = routeIndex.find(item => item.key === key);
     const guide = pages[key.split("#")[0]];
     return `<article class="route-card">
-      <div class="card-photo">${responsiveImage(guide.image, "(min-width: 1250px) 400px, (min-width: 801px) 30vw, 90vw")}
+      <div class="card-photo">${responsiveImage(guide.image, "(min-width: 1250px) 400px, (min-width: 801px) 30vw, 90vw", index === 0)}
         <span class="image-flag">AI illustration</span>
       </div>
       <div class="card-copy">
@@ -158,10 +161,19 @@ function regionalGuides() {
   }).join("\n");
 }
 
-function renderBody(template) {
+function renderBody(template, citations) {
   return template.replace(/\{\{(\w+)(?::([\w-]+))?\}\}/g, (_, type, id) => {
-    if (type === "source" && sources[id]) return sourceLink(id);
+    if ((type === "source" || type === "sourceUrl") && Object.hasOwn(sources, id)) {
+      citations.add(sources[id][1]);
+      return type === "source" ? sourceLink(id) : esc(sources[id][1]);
+    }
     if (type === "figure" && photos[id]) return figure(id);
+    if (type === "notice" && Object.hasOwn(access, id)) return esc(notice(id));
+    if (type === "reviewDate" && Object.hasOwn(access, id)) return humanDate(access[id].reviewed);
+    if (type === "paiyunFee") return esc(paiyun.fee);
+    if (type === "permitMatrixDate") return humanDate(permitMatrixReviewed);
+    if (type === "paiyunDate") return humanDate(paiyun.reviewed);
+    if (type === "paiyunAdvance") return esc(paiyun.advance);
     if (type === "icon") return icon(id);
     if (type === "featured") return featuredRoutes();
     if (type === "routeCount") return String(routeIndex.length);
@@ -178,25 +190,43 @@ function renderBody(template) {
     throw new Error(`Unknown template field ${type}:${id}`);
   });
 }
-function graph(file, p, canonical) {
+function breadcrumbs(file, page) {
+  if (file === "index.html") return [];
+  const zh = page.lang === "zh-Hant-TW";
+  return [
+    { name: zh ? "首頁" : "Home", item: "/" },
+    ...(page.type === "Article" ? [{ name: "Route index", item: "/routes.html" }] : []),
+    { name: page.name, item: pathFor(file) }
+  ];
+}
+
+function graph(file, p, canonical, citations) {
   const site = { "@type": "WebSite", "@id": origin + "/#website", name: siteName, alternateName: brand, url: origin + "/", inLanguage: "en", publisher: { "@id": origin + "/#publisher" } };
   const org = {
     "@type": "Organization", "@id": origin + "/#publisher", name: brand, url: origin + "/editorial-policy.html",
-    logo: { "@type": "ImageObject", url: origin + logoPath, width: logoSize, height: logoSize },
+    logo: origin + logoPath,
   };
   const page = { "@type": p.type === "Article" ? "WebPage" : p.type, "@id": canonical + "#webpage", url: canonical, name: p.title, description: p.description, inLanguage: p.lang || "en",
-    isPartOf: { "@id": site["@id"] }, publisher: { "@id": org["@id"] }, dateModified: p.modified || checked };
+    isPartOf: { "@id": site["@id"] }, publisher: { "@id": org["@id"] }, dateModified: p.modified };
   const nodes = [site, org, page];
-  if (file !== "index.html") {
-    const crumbs = [{ name: "Home", item: origin + "/" }, { name: p.name, item: canonical }];
-    if (p.type === "Article") crumbs.splice(1, 0, { name: "Route index", item: origin + "/routes.html" });
+  if (file === "editorial-policy.html") page.about = { "@id": org["@id"] };
+  if (p.image) {
+    page.primaryImageOfPage = { "@id": origin + "/credits.html#photo-" + p.image };
+    nodes.push(photoNode(p.image));
+  }
+  const crumbs = breadcrumbs(file, p);
+  if (crumbs.length) {
     page.breadcrumb = { "@id": canonical + "#breadcrumbs" };
-    nodes.push({ "@type": "BreadcrumbList", ...page.breadcrumb, itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, ...c })) });
+    nodes.push({ "@type": "BreadcrumbList", ...page.breadcrumb, itemListElement: crumbs.map(({ name, item }, i) =>
+      ({ "@type": "ListItem", position: i + 1, name, item: origin + item })) });
   }
   if (p.type === "Article") {
+    page.datePublished = p.published;
+    page.lastReviewed = p.reviewed;
     page.mainEntity = { "@id": canonical + "#article" };
-    nodes.push({ "@type": "Article", ...page.mainEntity, headline: p.h1, description: p.description, inLanguage: "en", mainEntityOfPage: { "@id": page["@id"] }, image: origin + "/assets/images/ai-" + p.share + "-share.jpg", author: { "@id": org["@id"] }, publisher: { "@id": org["@id"] },
-      datePublished: (p.published || checked) + "T00:00:00+08:00", dateModified: (p.modified || checked) + "T00:00:00+08:00", citation: p.sources.map(key => sources[key][1]) });
+    nodes.push({ "@type": "Article", ...page.mainEntity, url: canonical, headline: p.h1, description: p.description, inLanguage: page.inLanguage,
+      mainEntityOfPage: { "@id": page["@id"] }, image: page.primaryImageOfPage, author: { "@id": org["@id"] }, publisher: { "@id": org["@id"] },
+      datePublished: p.published, dateModified: p.modified, citation: [...citations] });
   }
   if (file === "routes.html") {
     page.mainEntity = { "@id": canonical + "#route-results" };
@@ -209,25 +239,32 @@ function graph(file, p, canonical) {
       }))
     });
   }
-  if (p.type === "FAQPage") page.mainEntity = faqGroups.flatMap(g => g.questions.map(([id, q, a]) => ({
-    "@type": "Question", "@id": canonical + "#" + id, name: q, acceptedAnswer: { "@type": "Answer", text: a }
+  if (p.type === "FAQPage") page.mainEntity = faqGroups.flatMap(g => g.questions.map(([id, q, a, refs]) => ({
+    "@type": "Question", "@id": canonical + "#" + id, name: q,
+    acceptedAnswer: { "@type": "Answer", text: a, citation: refs.map(key => sources[key][1]) }
   })));
   if (file === "credits.html") {
-    page.hasPart = Object.entries(photos).map(([id, photo]) => ({
-      "@type": "ImageObject", "@id": canonical + "#photo-" + id, name: photo.place, caption: photo.caption,
-      contentUrl: origin + imagePath(id, 1280), width: 1280, height: 800,
-      description: photo.alt, creator: { "@id": org["@id"] },
-      creditText: `AI illustration created with ${generator} for ${brand}`
-    }));
+    page.hasPart = Object.keys(photos).map(photoNode);
   }
   return JSON.stringify({ "@context": "https://schema.org", "@graph": nodes }).replaceAll("<", "\\u003c");
+}
+
+function photoNode(id) {
+  const photo = photos[id];
+  const url = origin + imagePath(id, 1280);
+  return {
+    "@type": "ImageObject", "@id": origin + "/credits.html#photo-" + id, name: photo.place, caption: photo.caption,
+    url, contentUrl: url, width: pixels(1280), height: pixels(800),
+    description: photo.alt, creator: { "@id": origin + "/#publisher" },
+    creditText: `AI illustration created with ${generator} for ${brand}`
+  };
 }
 
 const nav = [["routes.html", "Routes"], ["faq.html", "Hiking FAQ"], ["editorial-policy.html", "About"]];
 
 function header(file) {
   const links = nav.map(([href, label]) => `<a href="/${href}"${href === file ? ' aria-current="page"' : ""}>${label}</a>`);
-  return `<header class="bar"><div class="shell bar-inner">
+  return `<header lang="en" class="bar"><div class="shell bar-inner">
     <a class="wordmark" href="/">${logoImage(58)}<span>${brand}</span><span class="sr-only">Home</span></a>
     <nav id="primary-nav" aria-label="Primary">${links.join("")}
       <a class="bulletin-link" href="${esc(sources.trails[1])}">Trail status ${icon("external")}</a>
@@ -293,15 +330,26 @@ function homeMast(page) {
 
 function pageMast(file, page) {
   const article = page.type === "Article";
-  const date = page.modified || checked;
   const heading = page.headingParts
     ? page.headingParts.map(part => `<span style="display:inline-block">${esc(part)}</span>`).join("")
     : esc(page.h1);
   const label = page.label.split(" · ").map(part => /[\p{Script=Han}]/u.test(part) ? `<span lang="zh-Hant">${esc(part)}</span>` : esc(part)).join(" · ");
-  const crumbs = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${icon("next")}${article ? `<a href="/routes.html">Route index</a>${icon("next")}` : ""}<span aria-current="page">${esc(page.name)}</span></nav>`;
-  const dateLabel = article ? '<a href="/editorial-policy.html">ABOVE 3,000 editorial</a> · Sources checked'
-    : file === "routes.html" ? "Route notes checked" : page.lang === "zh-Hant-TW" ? "更新日期" : "Updated";
-  const review = `<p class="review">${dateLabel} <time datetime="${date}">${humanDate(date, page.lang)}</time></p>`;
+  const zh = page.lang === "zh-Hant-TW";
+  const trail = breadcrumbs(file, page).map(({ name, item }) => item === pathFor(file)
+    ? `<span aria-current="page">${esc(name)}</span>` : `<a href="${item}">${esc(name)}</a>`);
+  const crumbs = `<nav class="crumbs" aria-label="${zh ? "導覽路徑" : "Breadcrumb"}">${trail.join(icon("next"))}</nav>`;
+  const time = iso => `<time datetime="${iso}">${humanDate(iso, page.lang)}</time>`;
+  let dates = `${zh ? "更新日期" : "Updated"} ${time(page.modified)}`;
+  if (article) {
+    const { published, modified, reviewed } = page;
+    const checked = esc(page.reviewLabel || "sources checked");
+    dates = `<a href="/editorial-policy.html">${brand}</a> · Published${reviewed === published ? " and " + checked : ""} ${time(published)}`;
+    if (modified !== published) dates += `<br>Updated${reviewed === modified ? " and " + checked : ""} ${time(modified)}`;
+    if (reviewed !== published && reviewed !== modified) dates += ` · ${checked} ${time(reviewed)}`;
+  } else if (file === "routes.html") {
+    dates += ` · Route notes checked ${time(page.reviewed)} unless dated separately. Confirm access before departure.`;
+  }
+  const review = `<p class="review">${dates}</p>`;
   const route = routeIndex.find(item => item.key === file);
   let actions = "";
   if (article) {
@@ -328,57 +376,89 @@ function renderPage(file, page, body) {
   const canonical = origin + pathFor(file);
   const title = `${page.title} | ${brand}`;
   const shareUrl = `${origin}/assets/images/ai-${page.share}-share.jpg`;
+  const shareAlt = page.shareAlt || photos[page.share]?.alt;
   const pageClass = home ? "home" : article ? "guide" : file.slice(0, -5);
-  const content = renderBody(body);
+  const citations = new Set();
+  const content = renderBody(body, citations);
+  const unavailable = file === "404.html";
   return `<!doctype html>
 <html lang="${esc(page.lang || "en")}"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title><meta name="description" content="${esc(page.description)}">
-  <meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#13231c">
+  <meta name="robots" content="${preview || unavailable ? "noindex,follow" : "max-image-preview:large"}"><meta name="theme-color" content="#13231c">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script defer fetchpriority="high" src="/assets/js/main.js"></script>
   <link rel="preload" href="/assets/fonts/stix-two-text-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/dm-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="canonical" href="${esc(canonical)}"><link rel="stylesheet" href="/assets/css/style.css">
   <link rel="icon" href="/assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/assets/brand/favicon-96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" sizes="180x180">
+  ${unavailable ? "" : `<link rel="canonical" href="${esc(canonical)}">
   <meta property="og:type" content="${article ? "article" : "website"}"><meta property="og:locale" content="${page.lang === "zh-Hant-TW" ? "zh_TW" : "en_US"}">
   <meta property="og:site_name" content="${esc(siteName)}"><meta property="og:url" content="${esc(canonical)}">
   <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(page.description)}">
-  <meta property="og:image" content="${esc(shareUrl)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(photos[page.share].alt)}">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(page.description)}"><meta name="twitter:image" content="${esc(shareUrl)}"><meta name="twitter:image:alt" content="${esc(photos[page.share].alt)}">
-  <script type="application/ld+json">${graph(file, page, canonical)}</script>
-  <script defer src="/assets/js/main.js"></script>
-</head><body id="top" class="${pageClass}"${page.lang ? ' lang="en"' : ""}>
-<a class="skip-link" href="#main">Skip to content</a>
+  <meta property="og:image" content="${esc(shareUrl)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(shareAlt)}">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(page.description)}"><meta name="twitter:image" content="${esc(shareUrl)}"><meta name="twitter:image:alt" content="${esc(shareAlt)}">
+  <script type="application/ld+json">${graph(file, page, canonical, citations)}</script>`}
+</head><body id="top" class="${pageClass}">
+<a class="skip-link" href="#main">${page.lang === "zh-Hant-TW" ? "跳至主要內容" : "Skip to content"}</a>
 ${header(file)}
-<main id="main"${page.lang ? ` lang="${esc(page.lang)}"` : ""}>
-  ${home ? homeMast(page) : pageMast(file, page)}
+<main id="main">
+  ${unavailable ? "" : home ? homeMast(page) : pageMast(file, page)}
   ${article ? `<div id="guide-contents" tabindex="-1">${content}</div>` : content}
 </main>
-<footer class="footer"><div class="shell foot-inner">
+<footer class="footer" lang="en"><div class="shell foot-inner">
   <div><a class="wordmark" href="/">${logoImage(50)}<span>${brand}</span></a><p>An independent Taiwan mountain journal.</p></div>
   <nav aria-label="Footer"><a href="/routes.html">Route index</a><a href="/faq.html">Hiking FAQ</a><a href="/editorial-policy.html">Editorial standards</a><a href="/credits.html">Image notes &amp; sources</a><a href="/usage-policy.html" lang="zh-Hant">使用規則</a></nav>
   <a class="to-top" href="#top" aria-label="Back to top">${icon("down")}</a>
 </div></footer>
-<p class="toast" role="status" aria-live="polite"></p>
+<p class="toast" lang="en" role="status" aria-live="polite"></p>
 </body></html>\n`;
+}
+
+validateCatalog({ pages, sources, faqGroups, routeIndex, routeGroups, photos });
+const documents = new Map();
+for (const [file, page] of Object.entries(pages)) {
+  const body = await readFile(new URL(file, root), "utf8");
+  documents.set(pathFor(file), renderPage(file, page, body));
+}
+const entries = Object.entries(pages).map(([file, p]) => {
+  const photo = p.image ? `<image:image><image:loc>${esc(origin + imagePath(p.image, 1280))}</image:loc></image:image>` : "";
+  return `  <url><loc>${esc(origin + pathFor(file))}</loc><lastmod>${p.modified}</lastmod>${photo}</url>`;
+});
+const sitemap = await readFile(new URL("sitemap.xml", root), "utf8");
+const legacy = await readFile(new URL("article.html", root), "utf8");
+documents.set("/404.html", renderPage("404.html", {
+  title: "Page not found", description: "Find a Taiwan hiking route, look up permits or return to the journal."
+}, `<div class="shell mast mast-text">
+  <p class="kicker">Error 404</p><h1>Page not found</h1>
+  <p class="lead">Try the English or Chinese trail name in the route index, or browse questions about permits and mountain huts.</p>
+  <div class="mast-actions"><a class="button" href="/routes.html">Find a route ${icon("arrow")}</a><a href="/faq.html">Hiking FAQ</a></div>
+</div>`));
+const robots = await readFile(new URL("robots.txt", root), "utf8");
+const { redirects } = JSON.parse(await readFile(new URL("vercel.json", root), "utf8"));
+const exists = path => existsSync(new URL("." + path, root));
+const assets = validateOutput({ documents, origin, preview, redirects, exists });
+// Keep local drafts and exports out of the public tree. Include the logo and
+// font licenses even when they are only referenced from JSON-LD or CSS.
+assets.add(logoPath);
+assets.add("/assets/fonts/dm-sans-LICENSE.txt");
+assets.add("/assets/fonts/stix-two-text-LICENSE.txt");
+const css = await readFile(new URL("assets/css/style.css", root), "utf8");
+for (const match of css.matchAll(/url\(["']?(\/assets\/[^"')]+)["']?\)/g)) {
+  assets.add(new URL(match[1], origin).pathname);
+}
+for (const path of assets) {
+  if (!path.startsWith("/assets/") || !exists(path)) throw new Error(`Missing asset: ${path}`);
 }
 
 await rm(output, { recursive: true, force: true });
 await mkdir(output);
-for (const [file, page] of Object.entries(pages)) {
-  const body = await readFile(new URL(file, root), "utf8");
-  await writeFile(new URL(file, output), renderPage(file, page, body));
+for (const [path, html] of documents) {
+  await writeFile(new URL(path === "/" ? "index.html" : path.slice(1), output), html);
 }
-const entries = Object.entries(pages).map(([file, p]) => {
-  const photo = p.image ? `<image:image><image:loc>${esc(origin + imagePath(p.image, 1280))}</image:loc></image:image>` : "";
-  return `  <url><loc>${esc(origin + pathFor(file))}</loc><lastmod>${p.modified || checked}</lastmod>${photo}</url>`;
-});
-const sitemap = await readFile(new URL("sitemap.xml", root), "utf8");
 await writeFile(new URL("sitemap.xml", output), sitemap.replace("{{ENTRIES}}", entries.join("\n")));
-const legacy = await readFile(new URL("article.html", root), "utf8");
 await writeFile(new URL("article.html", output), legacy.replaceAll("{{SITE_ORIGIN}}", origin));
-const robots = await readFile(new URL("robots.txt", root), "utf8");
 await writeFile(new URL("robots.txt", output), robots.replaceAll("{{SITE_ORIGIN}}", origin));
-await cp(new URL("assets/", root), new URL("assets/", output), { recursive: true });
-console.log(`Built ${Object.keys(pages).length} pages for ${origin} in ${fileURLToPath(output)}`);
+for (const path of assets) await cp(new URL("." + path, root), new URL("." + path, output));
+console.log(`Built ${Object.keys(pages).length} pages for ${origin} (${preview ? "noindex" : "production"}) in ${fileURLToPath(output)}`);

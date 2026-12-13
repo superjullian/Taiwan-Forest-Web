@@ -217,7 +217,32 @@ for (const button of saveButtons) {
   });
 }
 
+// The public directory describes the complete list. Never serialize a search
+// term or someone's saved subset into structured data.
+function directoryMetadata() {
+  const script = one('script[type="application/ld+json"]');
+  const skip = () => {};
+  if (!script) return skip;
+  const full = script.textContent;
+  let data;
+  try {
+    data = JSON.parse(full);
+  } catch {
+    return skip;
+  }
+  if (!Array.isArray(data?.["@graph"])) return skip;
+  data["@graph"] = data["@graph"].filter(node => node["@type"] !== "ItemList");
+  const page = data["@graph"].find(node => node["@type"] === "CollectionPage");
+  if (page) delete page.mainEntity;
+  const limited = JSON.stringify(data).replaceAll("<", "\\u003c");
+  return filtered => {
+    const value = filtered ? limited : full;
+    if (script.textContent !== value) script.textContent = value;
+  };
+}
+
 function directory(tools) {
+  const updateMetadata = directoryMetadata();
   const search = one("#route-search");
   const area = one("#route-area");
   const buttons = all("[data-filter]", tools);
@@ -254,6 +279,7 @@ function directory(tools) {
         : "Try another mountain or trailhead, or clear your filters.";
     }
     reset.hidden = !search.value && !area.value && type === "all" && !bookmarks;
+    updateMetadata(!reset.hidden);
   }
 
   function update() {
