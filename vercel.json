@@ -92,7 +92,7 @@
       "permanent": true
     },
     {
-      "source": "/:path(.+)/",
+      "source": "/:path(.+\\.[a-z0-9]+)/",
       "destination": "https://taiwan-forest.com/:path",
       "permanent": true
     },
@@ -119,10 +119,12 @@
       "permanent": true
     }
   ],
-  "rewrites": [
+  "routes": [
     {
-      "source": "/404.html",
-      "destination": "/404"
+      "src": "^/404\\.html/?$",
+      "status": 404,
+      "dest": "/404.html",
+      "headers": { "X-Robots-Tag": "noindex, follow" }
     }
   ]
 }
