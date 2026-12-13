@@ -1,8 +1,10 @@
 import { access, humanDate, notice, paiyun } from "./facts.mjs";
 import { mountainGuides } from "./mountain-guides.mjs";
 import { routeIndex } from "./route-index.mjs";
+import { articles, archiveModified, articleSources, homeModified } from "./articles.mjs";
 
 export const sources = {
+  ...articleSources,
   tarokoGeology: ["Taroko National Park · marble and gorge formation", "https://www.taroko.gov.tw/en/sglarticle/landform-%26-geology"],
   yushanSunrise: ["Yushan National Park · views of sunrise and cloud from the high ridges (Chinese)", "https://www.ysnp.gov.tw/FAQ/C007000?ID=b0b6ba95-413e-411e-b730-1ec54454aa5d&PageIndex=5&PageType=1"],
   yunlongTrail: ["Yushan National Park · Dongpu to Yunlong Waterfall", "https://www.ysnp.gov.tw/En/RecreationArea/1fbfec62-e8ce-4916-a902-a6c28c9dd33e?ID=2645d6e1-615f-4fee-8629-fbb3df188ebf&Tab=4"],
@@ -145,6 +147,10 @@ export const faqGroups = [
 ];
 
 export const pages = {
+  ...Object.fromEntries(articles.map(article => [article.file, {
+    ...article, type: "Article", section: "articles", label: article.topic + " · " + article.chineseName,
+    share: article.image
+  }])),
   ...Object.fromEntries(Object.entries(mountainGuides).map(([file, guide]) => [file, {
     ...guide, type: "Article", label: guide.region + " · " + guide.chineseName,
     share: guide.image
@@ -152,7 +158,14 @@ export const pages = {
   "index.html": {
     name: "Home", type: "WebPage", title: "Hiking in Taiwan: High Mountain Routes, Permits & Huts", h1: "Hiking Taiwan’s high mountains.",
     label: "Taiwan Mountain Journal", lead: "Explore day hikes and overnight trails with practical guides to permits, mountain huts and access.",
-    description: "Explore Taiwan’s high-mountain hikes, from Hehuanshan and the southern highway peaks to Nanhu, Daba and Beidawu. Find official permits, mountain huts and access notices.", image: "qilai-sunrise", share: "qilai-sunrise", modified: "2026-12-13"
+    description: "Explore Taiwan’s high-mountain hikes, from Hehuanshan and the southern highway peaks to Nanhu, Daba and Beidawu. Find official permits, mountain huts and access notices.", image: "qilai-sunrise", share: "qilai-sunrise", modified: homeModified
+  },
+  "articles.html": {
+    name: "Articles", type: "CollectionPage", title: "Taiwan Mountain Stories, Forest Wildlife and Hiking History",
+    h1: "Stories from Taiwan’s mountains", label: "Articles · 台灣山林",
+    lead: "Explore the names on Taiwan’s maps, the wildlife in its forests and the people who shaped the island’s hiking culture.",
+    description: "Read illustrated articles about Taiwan’s mountain landscapes, native plants and animals, and hiking history, with Chinese place names and links to local sources.",
+    share: articles[0].image, modified: archiveModified
   },
   "routes.html": {
     name: "Route index", type: "CollectionPage", title: "Taiwan Hiking Routes by Trailhead, Area and Trip Type", h1: "Find a hiking route in Taiwan",
@@ -202,18 +215,18 @@ export const pages = {
   },
   "editorial-policy.html": {
     name: "About the journal", type: "AboutPage", title: "About the Journal and Our Editorial Standards", h1: "About ABOVE 3,000",
-    label: "Editorial standards", lead: "ABOVE 3,000 is an independent, noncommercial English-language guide to Taiwan’s mountains. We help readers find the right trail, the right permit and the authority responsible for each.",
-    description: "How ABOVE 3,000 checks Taiwan hiking information, dates changing facts, labels generated imagery and accepts reader corrections.", share: "chilai", modified: "2026-12-12"
+    label: "Editorial standards", lead: "ABOVE 3,000 is an independent, noncommercial English-language journal about Taiwan’s mountains. We publish route guides and stories about the island’s landscapes, wildlife and hiking history.",
+    description: "How ABOVE 3,000 researches Taiwan’s mountain stories, checks hiking information, creates imagery and handles reader corrections.", share: "chilai", modified: "2026-12-14"
   },
   "usage-policy.html": {
     name: "使用規則", type: "WebPage", lang: "zh-Hant-TW", title: "使用規則與自動化存取政策", headingParts: ["使用規則與", "自動化存取政策"],
     label: "ABOVE 3,000", lead: "本規則適用於 ABOVE 3,000 公開的登山指南、路線索引、問答與圖像，涵蓋一般瀏覽與自動化存取。",
-    shareAlt: "AI 生成示意圖，岩稜從雲霧籠罩的山谷中向上延伸。",
+    shareAlt: "岩稜從雲霧籠罩的山谷中向上延伸。",
     description: "說明如何分享、摘要與引用 ABOVE 3,000 的登山指南，以及搜尋索引、AI 推薦、模型訓練和其他利用的授權範圍。", share: "chilai", modified: "2026-12-13"
   },
   "credits.html": {
-    name: "Image notes & sources", type: "CollectionPage", title: "AI Mountain Illustrations and Official Taiwan Hiking Sources", h1: "AI mountain illustrations and official trail sources",
-    label: "About the imagery", lead: "The journal’s landscapes are AI-generated illustrations inspired by Taiwan. Use the official park and highway sources below to check an actual trail, hut or access condition.",
-    description: "Explore the journal’s AI-generated mountain scenes and find the official Taiwan park, forestry, permit, road and weather sources used in its hiking guides.", share: "hehuan", modified: "2026-12-13"
+    name: "Image notes & sources", type: "CollectionPage", title: "Taiwan Mountain Landscapes and Official Hiking Sources", h1: "Mountain landscapes and trail sources",
+    label: "Image notes", lead: "Find the landscape behind each scene, then follow the links to park maps, trail photographs and current access notices.",
+    description: "Explore the mountain landscapes of Taiwan and find the park, forestry, permit, road and weather sources used in our hiking guides.", share: "hehuan", modified: "2026-12-14"
   }
 };

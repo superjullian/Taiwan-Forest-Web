@@ -3,7 +3,7 @@
   "images": {
     "qilai-sunrise": {
       "place": "Sunrise on the Qilai ridge",
-      "alt": "AI-generated illustration. Morning light catches a rocky ridge above clouds in the Qilai mountains, with a narrow path through the grass.",
+      "alt": "Morning light catches a rocky ridge above clouds in the Qilai mountains, with a narrow path through the grass.",
       "caption": "The steep ridges of Qilai and the arrow bamboo above the forest inspired this sunrise panorama.",
       "sources": [
         "qilai",
@@ -13,8 +13,8 @@
     },
     "yushan-north-face": {
       "place": "The north face of the Yushan massif",
-      "alt": "AI-generated illustration. A layered grey rock face rises above a cloud-filled valley, with stones and a wind-pruned shrub in the foreground.",
-      "caption": "The view back toward the Main Peak from Yushan’s northern ridge inspired this study of the rock face.",
+      "alt": "A layered grey rock face rises above a cloud-filled valley, with stones and a wind-pruned shrub in the foreground.",
+      "caption": "The north face of Yushan Main Peak rises above the clouds beyond the northern ridge.",
       "prompt": "Create a completely original realistic AI landscape illustration for an English-language Taiwan mountain field guide. One horizontal 3:2 editorial landscape frame, photographic realism, naturally uneven geology and vegetation specific to subtropical Taiwan, ordinary weather, unforced color, realistic size of foliage and hill forms. Compose the subject in the central portion for a closer 16:10 and social preview crop. No writing, maps, graphic borders, people, logos, signs, arrows, huts, flags or trail blazes. No imaginary infrastructure, Alps, tropical palms or snow. This is a habitat illustration, not a route diagram. From a quiet shoulder high on the Yushan North Peak ridge, look south toward the close steep grey rocky north face of Taiwan's Jade Mountain massif. A broad asymmetrical triangular summit, layered and fractured grey-brown sedimentary ribs with pale scree gullies, a little low wind-pruned juniper among rocky foreground, cloud wisps resting in the deep valleys. Clear cool early light, horizon high, no distant overseas alps or knife-like spires.",
       "sources": [
         "northAccount",
@@ -23,7 +23,7 @@
     },
     "junda-bamboo": {
       "place": "The Junda ridge",
-      "alt": "AI-generated illustration. A tawny bamboo ridge with scattered pines runs beside a darker forest edge, with distant blue ridges beneath small clouds.",
+      "alt": "A tawny bamboo ridge with scattered pines runs beside a darker forest edge, with distant blue ridges beneath small clouds.",
       "caption": "The Forestry Agency describes open bamboo and pines on one side of Junda’s ridge and denser forest on the other.",
       "prompt": "Create a completely original realistic AI landscape illustration for an English-language Taiwan mountain field guide. One horizontal 3:2 editorial landscape frame, photographic realism, naturally uneven geology and vegetation specific to subtropical Taiwan, ordinary weather, unforced color, realistic size of foliage and hill forms. Compose the subject in the central portion for a closer 16:10 and social preview crop. No writing, maps, graphic borders, people, logos, signs, arrows, huts, flags or trail blazes. No imaginary infrastructure, Alps, tropical palms or snow. This is a habitat illustration, not a route diagram. On Junda Mountain in Nantou County at about 3,200 m, stand on a rolling sunlit ridge with a slope of straw-green Taiwan arrow bamboo, scattered short wind-shaped pines and a darker forest edge. An uneven summit shoulder continues through the center of the picture; layers of forested mountains far below, scattered cumulus in a pale-blue sky. Midmorning in Taiwan, textured natural vegetation; the key subject is the contrast between the bamboo slope and the denser woods.",
       "sources": [
@@ -32,8 +32,8 @@
     },
     "yangtou-crest": {
       "place": "The Yangtou ridge above Ci’en",
-      "alt": "AI-generated illustration. Bamboo and conifers frame a steep wooded outcrop above a misty mountain valley.",
-      "caption": "The wooded, mist-prone slopes above Ci’en inspired this close view of the ridge.",
+      "alt": "Bamboo and conifers frame a steep wooded outcrop above a misty mountain valley.",
+      "caption": "Above Ci’en, bamboo and conifers line the rocky crest of Yangtou Mountain.",
       "prompt": "Create a completely original realistic AI landscape illustration for an English-language Taiwan mountain field guide. One horizontal 3:2 editorial landscape frame, photographic realism, naturally uneven geology and vegetation specific to subtropical Taiwan, ordinary weather, unforced color, realistic size of foliage and hill forms. Compose the subject in the central portion for a closer 16:10 and social preview crop. No writing, maps, graphic borders, people, logos, signs, arrows, huts, flags or trail blazes. No imaginary infrastructure, Alps, tropical palms or snow. This is a habitat illustration, not a route diagram. At the upper ridge on the approach to Yangtou Mountain above Ci'en in Taroko, Taiwan, foreground of subdued fern-green and yellow-green arrow bamboo and dark conifers along the steep rising shoulder, a compact wooded crag of grey fractured metamorphic rock in middle distance, densely overlapping Central Range ridges beyond. Humid clear interval in drifting orographic fog; intimate compressed view across the ridge and the gorge beyond, not a fantastical horn or stylized sheep head.",
       "sources": [
         "yangLocal",
@@ -42,7 +42,7 @@
     },
     "pingfeng-valley": {
       "place": "The Tacijili valley below Pingfeng",
-      "alt": "AI-generated illustration. A narrow stream flows between moss-covered boulders below steep forested slopes and low cloud.",
+      "alt": "A narrow stream flows between moss-covered boulders below steep forested slopes and low cloud.",
       "caption": "This scene depicts the forested river valley on the Pingfeng approach. The park marks the designated bypass in the field.",
       "prompt": "Create a completely original realistic AI landscape illustration for an English-language Taiwan mountain field guide. One horizontal 3:2 editorial landscape frame, photographic realism, naturally uneven geology and vegetation specific to subtropical Taiwan, ordinary weather, unforced color, realistic size of foliage and hill forms. Compose the subject in the central portion for a closer 16:10 and social preview crop. No writing, maps, graphic borders, people, logos, signs, arrows, huts, flags or trail blazes. No imaginary infrastructure, Alps, tropical palms or snow. This is a habitat illustration, not a route diagram. Focus on the character of the high Tacijili mountain stream valley below Mount Pingfeng at Dayuling, Taiwan. View along a narrow cold stream bending among large rounded grey boulders, damp moss and river-smoothed rock; steep, dark forested slopes on both sides and drifting mist high in the valley. Temperate Taiwanese broadleaf trees and scattered conifers, softly filtered daylight. Photograph-like but entirely original. No path across the water, bridges, ropes or stepping-stone route.",
       "sources": [
@@ -52,7 +52,7 @@
     },
     "dajian-meadow": {
       "place": "The Youpolan meadow",
-      "alt": "AI-generated illustration. An undulating bamboo meadow meets a stand of dark conifers, with a succession of blue ridges on the horizon.",
+      "alt": "An undulating bamboo meadow meets a stand of dark conifers, with a succession of blue ridges on the horizon.",
       "caption": "The grassy opening around Youpolan, between the Songmao climb and the summit outings, inspired this scene.",
       "prompt": "Create a completely original realistic AI landscape illustration for an English-language Taiwan mountain field guide. One horizontal 3:2 editorial landscape frame, photographic realism, naturally uneven geology and vegetation specific to subtropical Taiwan, ordinary weather, unforced color, realistic size of foliage and hill forms. Compose the subject in the central portion for a closer 16:10 and social preview crop. No writing, maps, graphic borders, people, logos, signs, arrows, huts, flags or trail blazes. No imaginary infrastructure, Alps, tropical palms or snow. This is a habitat illustration, not a route diagram. A tranquil opening in the high Youpolan (油婆蘭) meadows along Taiwan's Dajian and Xiaojian itinerary in the Xueshan Range. A broad gently rolling saddle covered in patchy tawny green arrow bamboo near the edge of dark Taiwanese hemlock and fir, rounded forested peaks receding in soft blue layers beyond; diffuse high-altitude afternoon light under a patch of broken cloud. Low eye-level view from the grassy shoulder, no tents, pools, cabins or people. Restrained slate, olive and ochre.",
       "sources": [
@@ -62,7 +62,7 @@
     },
     "nanhu-cirque": {
       "place": "Nanhu’s upper cirque",
-      "alt": "AI-generated illustration. A broad, dry mountain basin has a stony floor, sloping walls and patches of low alpine vegetation.",
+      "alt": "A broad, dry mountain basin has a stony floor, sloping walls and patches of low alpine vegetation.",
       "caption": "The broad upper cirque between the ridges of Nanhu inspired this basin study.",
       "prompt": "Create one original photorealistic landscape illustration for Taiwan mountain journal ABOVE 3,000, an uninterrupted wide horizontal 3:2 frame for 16:10 and 1.91:1 editorial crops. Compose the important subject in the middle two thirds. Natural Taiwanese landforms, field-photography perspective and plausible vegetation. No text, map, signs, summit markers, figures, huts, buildings, power lines, watermark, simulated grain or invented trail directions. The broad dry upper glacial cirque of Nanhu Dashan, northern Central Range, viewed obliquely from the side of the basin in soft morning light. A U-shaped amphitheatre of muted gray sedimentary scree and rock ribs, low russet grass and dwarf alpine shrubs, a high rounded austere ridgeline. Sparse vegetation on the floor. No standing lake, snow or glacier. Very little sky.",
       "sources": [
@@ -72,8 +72,8 @@
     },
     "daba-base": {
       "place": "Dabajianshan’s rock tower",
-      "alt": "AI-generated illustration. A blunt, horizontally layered rock tower rises above a wooded green ridge under broken cloud.",
-      "caption": "The sandstone and conglomerate tower above the Daba trail, seen here as an illustration from the Zhongbaping side.",
+      "alt": "A blunt, horizontally layered rock tower rises above a wooded green ridge under broken cloud.",
+      "caption": "Daba’s sandstone and conglomerate tower rises above the trail on the Zhongbaping side.",
       "prompt": "Create one original photorealistic landscape illustration for Taiwan mountain journal ABOVE 3,000, an uninterrupted wide horizontal 3:2 frame for 16:10 and 1.91:1 editorial crops. Compose the important subject in the middle two thirds. Natural Taiwanese landforms, field-photography perspective and plausible vegetation. No text, map, signs, summit markers, figures, huts, buildings, power lines, watermark, simulated grain or invented trail directions. Dabajianshan (大霸尖山) seen in summer from the Zhongbaping side in Shei-Pa, Taiwan. Its main landmark is a massive solitary blunt and nearly flat-topped barrel-shaped tower of horizontally banded gray-brown sandstone and conglomerate, vertical sides, set on a much broader green alpine shoulder. Low mountain bamboo, stunted conifers in the foreground, neighboring ridges fade into haze. Frame the landform at middle distance with space around it, sober scale, no sharp European spire or rock climbers.",
       "sources": [
         "dabaGuide",
@@ -82,7 +82,7 @@
     },
     "beidawu-hemlock": {
       "place": "Beidawu hemlock forest",
-      "alt": "AI-generated illustration. Mossy trunks and spreading hemlock branches on a steep slope fade into mountain mist.",
+      "alt": "Mossy trunks and spreading hemlock branches on a steep slope fade into mountain mist.",
       "caption": "Taiwan hemlocks on the upper Beidawu trail inspired this forest scene.",
       "prompt": "Create one original photorealistic landscape illustration for Taiwan mountain journal ABOVE 3,000, an uninterrupted wide horizontal 3:2 frame for 16:10 and 1.91:1 editorial crops. Compose the important subject in the middle two thirds. Natural Taiwanese landforms, field-photography perspective and plausible vegetation. No text, map, signs, summit markers, figures, huts, buildings, power lines, watermark, simulated grain or invented trail directions. Looking upward across the steep damp forest high on Taiwan's Beidawu Mountain in Pingtung. Taiwan hemlock Tsuga chinensis var. formosana: lofty gray fissured trunks, feathery foliage, layered branching silhouettes, occasional moss on roots and dark rock, soft blue-green mountain mist. Close immersive ecological portrait with a little shaded forest floor. No giant redwood, broadleaf rainforest canopy, snow, or lake.",
       "sources": [
@@ -91,7 +91,7 @@
     },
     "zhijiayang-grass": {
       "place": "Zhijiayang’s grassy shoulder",
-      "alt": "AI-generated illustration. A rounded shoulder of golden-green grass rises above forested slopes, with cloud gathering along the hills.",
+      "alt": "A rounded shoulder of golden-green grass rises above forested slopes, with cloud gathering along the hills.",
       "caption": "A study of the open grassy slopes near the high point of Zhijiayang Dashan.",
       "prompt": "Create one original photorealistic landscape illustration for Taiwan mountain journal ABOVE 3,000, an uninterrupted wide horizontal 3:2 frame for 16:10 and 1.91:1 editorial crops. Compose the important subject in the middle two thirds. Natural Taiwanese landforms, field-photography perspective and plausible vegetation. No text, map, signs, summit markers, figures, huts, buildings, power lines, watermark, simulated grain or invented trail directions. Summit country of Zhijiayang Dashan above Huanshan in Taiwan. A gently rolling open grassy shoulder covered with fine tawny green dwarf arrow bamboo above forested folds, southeast ridge, curved near ridge drawing the eye to the distant Xueshan range. Realistically modest, unmarked high point. Bright diffuse daylight with clouds moving through distance. No cliffs, no water, no standing marker.",
       "sources": [
@@ -100,7 +100,7 @@
     },
     "wuling-four": {
       "place": "Pintian’s folded ridge",
-      "alt": "AI-generated illustration. Inclined bands of gray rock stand out across a steep slope beyond dark evergreen foliage.",
+      "alt": "Inclined bands of gray rock stand out across a steep slope beyond dark evergreen foliage.",
       "caption": "Folded layers on Pintian Mountain inspired this view of the Wuling ridge.",
       "prompt": "Create one original photorealistic landscape illustration for Taiwan mountain journal ABOVE 3,000, an uninterrupted wide horizontal 3:2 frame for 16:10 and 1.91:1 editorial crops. Compose the important subject in the middle two thirds. Natural Taiwanese landforms, field-photography perspective and plausible vegetation. No text, map, signs, summit markers, figures, huts, buildings, power lines, watermark, simulated grain or invented trail directions. A mountainside view of Mount Pintian in Shei-Pa's Wuling Four Peaks. Look across Taiwan firs and mountain bamboo toward a broad craggy gray ridge with striking closely spaced inclined, visibly folded layered-rock ribs. Layers echo down the flank of the ridge. Natural sidelight on the stone, distant mist, close dark evergreen framing one lower corner. No giant vertical towers, no snow.",
       "sources": [
@@ -109,7 +109,7 @@
     },
     "qilai-south-meadows": {
       "place": "Qilai South and Nanhua grassland",
-      "alt": "AI-generated illustration. Early light picks out a curving grass-covered crest above layers of darker mountains.",
+      "alt": "Early light picks out a curving grass-covered crest above layers of darker mountains.",
       "caption": "The open country above Tianchi Lodge inspired this view of the southern Qilai slopes.",
       "prompt": "Create one original photorealistic landscape illustration for Taiwan mountain journal ABOVE 3,000, an uninterrupted wide horizontal 3:2 frame for 16:10 and 1.91:1 editorial crops. Compose the important subject in the middle two thirds. Natural Taiwanese landforms, field-photography perspective and plausible vegetation. No text, map, signs, summit markers, figures, huts, buildings, power lines, watermark, simulated grain or invented trail directions. The soft grass-covered crest near Qilai South Peak and Nanhua Mountain above Tianchi Lodge in Taiwan, seen from a grassy shoulder, fine dense tawny and green mountain arrow bamboo, overlapping rolling high ridges and a light band of distant cloud. Low-angle early daylight picks out the curved crest. Keep the landscape unmarked and free of trees on the skyline. No lakes, no alpine horns or building.",
       "sources": [
@@ -119,7 +119,7 @@
     },
     "yushan-front-rocks": {
       "place": "Yushan Front Peak’s rocky spur",
-      "alt": "AI-generated illustration. Rough gray boulders run upslope between dense bamboo and small mountain evergreens.",
+      "alt": "Rough gray boulders run upslope between dense bamboo and small mountain evergreens.",
       "caption": "A close view inspired by the rock and bamboo along the spur to Yushan Front Peak.",
       "prompt": "Create one original photorealistic landscape illustration for Taiwan mountain journal ABOVE 3,000, an uninterrupted wide horizontal 3:2 frame for 16:10 and 1.91:1 editorial crops. Compose the important subject in the middle two thirds. Natural Taiwanese landforms, field-photography perspective and plausible vegetation. No text, map, signs, summit markers, figures, huts, buildings, power lines, watermark, simulated grain or invented trail directions. The steep boulder field on the short branch to Yushan Front Peak (玉山前峰) from the Tataka side of Yushan National Park. Angled close view upslope in soft shade. Weathered irregular gray angular stones of mixed sizes, modest stunted conifers and dense dwarf bamboo closely bordering the stone slope. Little sky visible. Show the texture of the loose stones, a plausible Taiwanese forest edge, no summit sign, stairs, people or trail markings.",
       "sources": [
@@ -129,7 +129,7 @@
     },
     "taguan-ridge": {
       "place": "The Guan escarpment from the Taguan side",
-      "alt": "AI-generated illustration. Pale rock faces and forested gullies cut through a serrated mountain wall beyond a green shoulder.",
+      "alt": "Pale rock faces and forested gullies cut through a serrated mountain wall beyond a green shoulder.",
       "caption": "The steep Guan escarpment visible near Taguan inspired this ridge study.",
       "prompt": "Create one original photorealistic landscape illustration for Taiwan mountain journal ABOVE 3,000, an uninterrupted wide horizontal 3:2 frame for 16:10 and 1.91:1 editorial crops. Compose the important subject in the middle two thirds. Natural Taiwanese landforms, field-photography perspective and plausible vegetation. No text, map, signs, summit markers, figures, huts, buildings, power lines, watermark, simulated grain or invented trail directions. A view over the rugged southern Central Range from the high shoulder near Taguan Mountain, close to Guan Mountain's great escarpment. Frame a distant steep serrated gray mountain wall falling into forested gullies, with natural mountain shrubs at the lower edge, late morning sun glancing across exposed rock and cool shadow in gullies. Work on real Taiwanese mountain scale without a razor-spired skyline, exaggerated sheer drops or snow.",
       "sources": [
@@ -139,7 +139,7 @@
     },
     "guanshanling-slope": {
       "place": "Across the pass from Guanshanling",
-      "alt": "AI-generated illustration. An exposed pale mountainside rises beyond a stony grassy slope and dark forest.",
+      "alt": "An exposed pale mountainside rises beyond a stony grassy slope and dark forest.",
       "caption": "An impression of the eroded face of Xiangyang Mountain across from Guanshanling.",
       "prompt": "Create one original photorealistic landscape illustration for Taiwan mountain journal ABOVE 3,000, an uninterrupted wide horizontal 3:2 frame for 16:10 and 1.91:1 editorial crops. Compose the important subject in the middle two thirds. Natural Taiwanese landforms, field-photography perspective and plausible vegetation. No text, map, signs, summit markers, figures, huts, buildings, power lines, watermark, simulated grain or invented trail directions. A view from the high shoulder of Guanshanling Mountain on Taiwan's southern cross-island pass toward the distinctive eroded southern face of Xiangyang Mountain in the distance. Pale, steep, exposed bands and gullies beneath a dark vegetated ridge, layered ridges, near grassy mountain slope and some dark weathered stones. Cool midday, soft broken cloud, realistic Central Range geology. Natural land only, no road, tunnel, transmitter or towers.",
       "sources": [
@@ -149,7 +149,7 @@
     },
     "kuhanuosin-woods": {
       "place": "Kuhanuosin woodland and silvergrass",
-      "alt": "AI-generated illustration. Slanting light catches tall grasses at the edge of a dark wood on a broad mountain shoulder.",
+      "alt": "Slanting light catches tall grasses at the edge of a dark wood on a broad mountain shoulder.",
       "caption": "The woodland and silvergrass of Kuhanuosin’s east–west ridge inspired this scene.",
       "prompt": "Create one original photorealistic landscape illustration for Taiwan mountain journal ABOVE 3,000, an uninterrupted wide horizontal 3:2 frame for 16:10 and 1.91:1 editorial crops. Compose the important subject in the middle two thirds. Natural Taiwanese landforms, field-photography perspective and plausible vegetation. No text, map, signs, summit markers, figures, huts, buildings, power lines, watermark, simulated grain or invented trail directions. The mountainous approach to Kuhanuosin Mountain from Jinjing Bridge in Yushan National Park, Taiwan. Green old montane woodland opening into patches of silvergrass along a gentle east-west shoulder, soft side light picking out individual blades against dark forest, outer southern Central Range slopes behind. Moderate broad-backed summit profile in the distance, no cliffs or rocks resembling the Alps. No cabin or signage.",
       "sources": [
@@ -158,70 +158,70 @@
     },
     "xueshan-forest": {
       "place": "Xueshan’s Black Forest",
-      "alt": "AI-generated illustration. Filtered daylight falls between closely spaced fir trunks on a mossy, rocky slope.",
+      "alt": "Filtered daylight falls between closely spaced fir trunks on a mossy, rocky slope.",
       "caption": "A Taiwan fir stand inspired by the Black Forest on Xueshan’s eastern approach.",
       "prompt": "An original wide landscape-oriented photographic-style field-journal illustration of Taiwan’s Xueshan Black Forest (黑森林) in Shei-Pa National Park. From within a subalpine Taiwan fir stand, predominantly mature Abies kawakamii, tall straight gray-brown trunks and dark green spires, spare lower branches, patches of green moss amid brown fallen needles and angular gray rocks on a gently inclined forest floor. Low morning light filters sideways through a little cool mist. Delicate natural texture, believable spacing and locally plausible ecology. Frame through nearby trunks into the depth of the stand; no giant redwoods, tropical tree ferns, European crags, fantasy sunbeams, buildings, hikers, markings, readable text, maps, watermarks or trail directions. One uninterrupted 3:2 horizontal frame with the most important shapes within the middle for 16:10 or 1.91:1 cropping, restrained natural color, professional Taiwanese mountain journal.",
       "sources": ["xuePlants","eastXue"]
     },
     "jiaming-lake": {
       "place": "Jiaming Lake grassland",
-      "alt": "AI-generated illustration. A small oval blue lake sits in a hollow of grassy slopes beneath low clouds.",
+      "alt": "A small oval blue lake sits in a hollow of grassy slopes beneath low clouds.",
       "caption": "The lake basin and arrow-bamboo grassland on the southeast side of Sancha Mountain inspired this scene.",
       "prompt": "Create one original photographic-style editorial landscape for Taiwan’s ABOVE 3,000 hiking journal, a wide horizontal frame around 3:2, composed for cropping to 16:10 and 1.91:1, no typography. Jiaming Lake (嘉明湖), beneath the broad grassy shoulder of Sancha Mountain in Taitung, Taiwan. View diagonally down from the slope into a small, calm, elongated oval slate-blue tarn cupped in a shallow open hollow of tawny-green Yushan arrow bamboo grassland. Let the close basin rim and gently folding slopes fill most of the composition, with the small lake slightly below center, a thin stony margin on part of the shoreline, no inlet or outlet visible. Soft cool mountain daylight and broken cloud, natural muted colors, credible scale, no dramatic alpine horns, trees at the shoreline, snow, islands, trails marked on the image, humans, structures, labels, captions, borders, or watermark. Quiet natural-history journal illustration inspired by the site's real topography, not a map.",
       "sources": ["jiaming"]
     },
     "chilai": {
       "place": "Chilai ridgeline",
-      "alt": "AI-generated illustration. Rocky mountain ridges rising above a cloud-filled valley.",
+      "alt": "Rocky mountain ridges rising above a cloud-filled valley.",
       "caption": "A high ridge inspired by Taiwan’s Chilai massif.",
       "sources": ["qilai","xiaoqilai"],
       "prompt": "A sweeping Taiwan Central Mountain Range ridgeline inspired by Chilai, seen from an adjacent high shoulder. Weathered dark slate teeth in the center, deep folds of silvergrass and low juniper, a thin quilt of cloud down in the valley and restrained blue morning sky. Broad perspective, like a 32 mm lens."
     },
     "paiyun": {
       "place": "A Yushan mountain refuge",
-      "alt": "AI-generated illustration. A mountain refuge with a metal roof among high-elevation trees.",
+      "alt": "A mountain refuge with a metal roof among high-elevation trees.",
       "caption": "A mountain refuge inspired by the approach to Paiyun Lodge.",
       "sources": ["lodge","yushan"],
       "prompt": "Atmospheric Yushan backcountry lodge concept near Taiwan's alpine tree line. A modest two-storey red-brick mountain refuge with a dull green-gray corrugated metal roof stands among Taiwan hemlocks on a steep slope. View diagonally across the ravine in soft afternoon light. The structure is illustrative. No signs or letters. Do not show people or a path diagram."
     },
     "hehuan": {
       "place": "Hehuanshan grassland",
-      "alt": "AI-generated illustration. Morning light falling across an open ridge of golden arrow bamboo.",
+      "alt": "Morning light falling across an open ridge of golden arrow bamboo.",
       "caption": "Open, grassy ridges inspired by Hehuanshan.",
       "sources": ["main","hehuanNorth"],
       "prompt": "Sunrise on the rounded, open high slopes of Taiwan's Hehuanshan. Layers of intensely textured golden-green dwarf arrow bamboo and silvergrass on a broad convex ridge, cutting diagonally toward the left with muted distant summits, blue haze and a very faint walking path. Warm sidelighting, quiet cloudless patches, no buildings, roads or signs."
     },
     "taroko": {
       "place": "Taroko marble gorge",
-      "alt": "AI-generated illustration. A narrow river passing between folded marble walls and forest.",
+      "alt": "A narrow river passing between folded marble walls and forest.",
       "caption": "Marble, forest and river forms inspired by Taroko Gorge.",
       "sources": ["tarokoGeology"],
       "prompt": "A river-level telephoto view into a narrow marble canyon in the style of Taiwan's Taroko Gorge. Tall walls of diagonally folded pale marble and dark schist, green subtropical forest crowded above, a winding opaque turquoise-gray river and gravel shoal below, soft overcast light. No roads, people, footpaths, bridges, tunnels or signs."
     },
     "xueshan": {
       "place": "Xueshan cirque in winter",
-      "alt": "AI-generated illustration. Old snow among the rocks of a broad mountain cirque.",
+      "alt": "Old snow among the rocks of a broad mountain cirque.",
       "caption": "A winter cirque inspired by the Xueshan range.",
       "sources": ["xuePlants","xueSnow"],
       "prompt": "An alpine cirque in Taiwan's Xueshan range in late winter, seen from inside the broad rocky bowl. Small irregular patches of old snow among dark gray scree and tawny alpine vegetation, Taiwan fir forest ending lower down, muted cloud on the skyline. No markers, people, glaciers or Alpine chalets."
     },
     "yushan-trail": {
       "place": "Yushan forest approach",
-      "alt": "AI-generated illustration. A narrow, moss-edged trail among mountain trees in mist.",
+      "alt": "A narrow, moss-edged trail among mountain trees in mist.",
       "caption": "A forest approach inspired by Yushan.",
       "sources": ["yushan"],
       "prompt": "On a misty forest approach inspired by Yushan in Taiwan, looking along a narrow mountain footpath on damp earth and slate, twisting hemlock trunks, moss, delicate fern fronds and a cloud-softened background. Quiet low-contrast greens, no people, signage, handrails or buildings."
     },
     "yushan-light": {
       "place": "High-mountain sunrise",
-      "alt": "AI-generated illustration. An orange dawn over overlapping mountain ridges and a sea of clouds.",
+      "alt": "An orange dawn over overlapping mountain ridges and a sea of clouds.",
       "caption": "Dawn above Taiwan’s high mountains.",
       "sources": ["yushanSunrise"],
       "prompt": "Sunrise from Taiwan's high mountains, above a stratified sea of clouds. Thin orange-red line at the sun against distant overlapping blue-gray silhouettes with one close dark ridge. Natural light and restrained natural tones, not a fantasy sunset. No snowcaps or structures."
     },
     "chilai-north": {
       "place": "Chilai’s high ridges",
-      "alt": "AI-generated illustration. A steep grass-covered ridge and exposed, layered rock.",
+      "alt": "A steep grass-covered ridge and exposed, layered rock.",
       "caption": "A northern Chilai ridge study.",
       "sources": ["qilai"],
       "prompt": "A close, steep triangular slate ridge inspired by northern Chilai, Taiwan, dark fractured rock faces beside a green tussock-grass crest and tightly folded mountains behind. Late afternoon thin high cloud, clear detail in rock layers. No trail marks, no people, no identifiable summit signage."

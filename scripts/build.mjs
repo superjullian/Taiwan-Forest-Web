@@ -2,6 +2,7 @@ import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { pages, sources, faqGroups } from "./editorial.mjs";
+import { articles, latestArticles } from "./articles.mjs";
 import { routeGroups, routeIndex } from "./route-index.mjs";
 import { icon } from "./icons.mjs";
 import { access, humanDate, notice, paiyun, permitMatrixReviewed } from "./facts.mjs";
@@ -24,7 +25,7 @@ const brand = "ABOVE 3,000";
 const siteName = "ABOVE 3,000 — Taiwan Mountain Journal";
 const logoPath = "/assets/brand/above-3000.png";
 const pixels = value => ({ "@type": "QuantitativeValue", value, unitText: "px" });
-const { generator, images: photos } = JSON.parse(await readFile(new URL("scripts/photos.json", root), "utf8"));
+const { images: photos } = JSON.parse(await readFile(new URL("scripts/photos.json", root), "utf8"));
 const esc = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const pathFor = file => file === "index.html" ? "/" : `/${file}`;
 const sourceLink = key => `<a href="${esc(sources[key][1])}">${esc(sources[key][0])}</a>`;
@@ -58,7 +59,7 @@ function responsiveImage(id, sizes, priority = false, cover = false) {
 function figure(id, isHero = false) {
   const sizes = isHero ? "(min-width: 1300px) 690px, (min-width: 820px) 53vw, 100vw" : "(min-width: 960px) 744px, 94vw";
   return `<figure class="${isHero ? "cover-photo" : "inline-photo"}">${responsiveImage(id, sizes, isHero, isHero)}
-    <figcaption><b>AI illustration</b> · ${esc(photos[id].caption)} <a href="/credits.html#photo-${id}">Image notes</a></figcaption></figure>`;
+    <figcaption>${esc(photos[id].caption)} <a href="/credits.html#photo-${id}">Image notes</a></figcaption></figure>`;
 }
 function faqSection() {
   return faqGroups.map(group => `<section class="chapter" id="${group.id}"><h2>${esc(group.title)}</h2>
@@ -70,7 +71,7 @@ function faqSection() {
 function credits() {
   return Object.entries(photos).map(([id, p]) => `<figure class="credit-tile" id="photo-${id}">
     ${responsiveImage(id, "(min-width: 760px) 305px, 90vw")}
-    <figcaption><p class="image-label">AI illustration</p><h3>${esc(p.place)}</h3><p>${esc(p.caption)}</p>
+    <figcaption><h3>${esc(p.place)}</h3><p>${esc(p.caption)}</p>
     ${p.sources ? `<p class="source-line">${p.sources.map(sourceLink).join(" · ")}</p>` : ""}
     <a class="original" href="${imagePath(id, 1280)}">View full image<span class="sr-only"> of ${esc(p.place)}</span> ↗</a></figcaption></figure>`).join("\n");
 }
@@ -99,7 +100,7 @@ function routeRows() {
   return routeIndex.map(route => {
     const [startName, startChinese] = route.trailhead.split(" · ");
     const guide = pages[route.key.split("#")[0]];
-    const photo = guide ? `<div class="result-image">${thumbnail(guide.image)}<span>AI illustration</span></div>` : "";
+    const photo = guide ? `<div class="result-image">${thumbnail(guide.image)}</div>` : "";
     const references = route.indexSources.map(key => `<li>${sourceLink(key)}</li>`).join("");
     return `<li class="route-result${guide ? "" : " agency-result"}" data-route="${route.categories.join(" ")}" data-key="${esc(route.key)}" data-area="${esc(route.area)}" data-aliases="${esc(route.aliases)}">
       ${photo}
@@ -128,7 +129,6 @@ function featuredRoutes() {
     const guide = pages[key.split("#")[0]];
     return `<article class="route-card">
       <div class="card-photo">${responsiveImage(guide.image, "(min-width: 1250px) 400px, (min-width: 801px) 30vw, 90vw", index === 0)}
-        <span class="image-flag">AI illustration</span>
       </div>
       <div class="card-copy">
         <div class="card-meta">${tripLabel(route)}<span>${area}</span></div>
@@ -138,6 +138,24 @@ function featuredRoutes() {
       ${saveButton(route)}
     </article>`;
   }).join("\n");
+}
+
+function articleCards(items, home = false) {
+  const heading = home ? "h3" : "h2";
+  const cards = items.map((story, i) => {
+    const sizes = i === 0 ? "(min-width: 1300px) 600px, (min-width: 801px) 43vw, 90vw" : "(min-width: 801px) 200px, 90vw";
+    return `<article class="story-card">
+      <div class="card-photo">${responsiveImage(story.image, sizes, !home && i === 0)}</div>
+      <div class="story-copy">
+        <p class="eyebrow">${esc(story.topic)} · <span lang="zh-Hant">${esc(story.chineseName)}</span></p>
+        <${heading}><a href="/${esc(story.file)}">${esc(story.h1)}</a></${heading}>
+        <p class="story-deck">${esc(story.description)}</p>
+        <div class="story-meta"><time datetime="${story.published}">${humanDate(story.published)}</time>
+          <span aria-hidden="true">Read article ${icon("arrow")}</span></div>
+      </div>
+    </article>`;
+  });
+  return `<div class="story-list">${cards.join("\n")}</div>`;
 }
 
 function regionalGuides() {
@@ -151,7 +169,7 @@ function regionalGuides() {
     });
     return `<details class="regional-group">
       <summary>
-        <span class="region-photo">${thumbnail(group.image)}<span>AI illustration</span></span>
+        <span class="region-photo">${thumbnail(group.image)}</span>
         <span class="region-name">${esc(group.name)}</span><span class="region-count">${routes.length} routes</span>${icon("expand")}
       </summary>
       <div class="regional-content"><ul>${links.join("")}</ul>
@@ -176,6 +194,8 @@ function renderBody(template, citations) {
     if (type === "paiyunAdvance") return esc(paiyun.advance);
     if (type === "icon") return icon(id);
     if (type === "featured") return featuredRoutes();
+    if (type === "latestArticles") return articleCards(latestArticles, true);
+    if (type === "allArticles") return articleCards(articles);
     if (type === "routeCount") return String(routeIndex.length);
     if (type === "savePeak") {
       const entry = routeIndex.find(route => route.key === "hehuanshan-day-hikes.html#" + id);
@@ -195,7 +215,8 @@ function breadcrumbs(file, page) {
   const zh = page.lang === "zh-Hant-TW";
   return [
     { name: zh ? "首頁" : "Home", item: "/" },
-    ...(page.type === "Article" ? [{ name: "Route index", item: "/routes.html" }] : []),
+    ...(page.section === "articles" ? [{ name: "Articles", item: "/articles.html" }]
+      : page.type === "Article" ? [{ name: "Route index", item: "/routes.html" }] : []),
     { name: page.name, item: pathFor(file) }
   ];
 }
@@ -226,7 +247,19 @@ function graph(file, p, canonical, citations) {
     page.mainEntity = { "@id": canonical + "#article" };
     nodes.push({ "@type": "Article", ...page.mainEntity, url: canonical, headline: p.h1, description: p.description, inLanguage: page.inLanguage,
       mainEntityOfPage: { "@id": page["@id"] }, image: page.primaryImageOfPage, author: { "@id": org["@id"] }, publisher: { "@id": org["@id"] },
-      datePublished: p.published, dateModified: p.modified, citation: [...citations] });
+      datePublished: p.published, dateModified: p.modified, citation: [...citations],
+      ...(p.section === "articles" ? { articleSection: p.topic, isPartOf: {
+        "@type": "CollectionPage", "@id": origin + "/articles.html#webpage", url: origin + "/articles.html", name: pages["articles.html"].title
+      } } : {}) });
+  }
+  if (file === "articles.html") {
+    page.mainEntity = { "@id": canonical + "#article-list" };
+    nodes.push({
+      "@type": "ItemList", ...page.mainEntity, name: p.h1, numberOfItems: articles.length,
+      itemListElement: articles.map((article, i) => ({
+        "@type": "ListItem", position: i + 1, name: article.h1, url: origin + pathFor(article.file)
+      }))
+    });
   }
   if (file === "routes.html") {
     page.mainEntity = { "@id": canonical + "#route-results" };
@@ -256,16 +289,19 @@ function photoNode(id) {
     "@type": "ImageObject", "@id": origin + "/credits.html#photo-" + id, name: photo.place, caption: photo.caption,
     url, contentUrl: url, width: pixels(1280), height: pixels(800),
     description: photo.alt, creator: { "@id": origin + "/#publisher" },
-    creditText: `AI illustration created with ${generator} for ${brand}`,
+    creditText: brand,
     license: origin + "/usage-policy.html",
     acquireLicensePage: origin + "/usage-policy.html#contact"
   };
 }
 
-const nav = [["routes.html", "Routes"], ["faq.html", "Hiking FAQ"], ["editorial-policy.html", "About"]];
+const nav = [["routes.html", "Routes"], ["articles.html", "Articles"], ["faq.html", "Hiking FAQ"], ["editorial-policy.html", "About"]];
 
 function header(file) {
-  const links = nav.map(([href, label]) => `<a href="/${href}"${href === file ? ' aria-current="page"' : ""}>${label}</a>`);
+  const links = nav.map(([href, label]) => {
+    const current = href === file ? "page" : href === "articles.html" && pages[file]?.section === "articles" ? "true" : "";
+    return `<a href="/${href}"${current ? ` aria-current="${current}"` : ""}>${label}</a>`;
+  });
   return `<header lang="en" class="bar"><div class="shell bar-inner">
     <a class="wordmark" href="/">${logoImage(58)}<span>${brand}</span><span class="sr-only">Home</span></a>
     <nav id="primary-nav" aria-label="Primary">${links.join("")}
@@ -319,7 +355,7 @@ function homeMast(page) {
         <div aria-live="polite" aria-atomic="true">${scenes.map(([id, name, zh, file], i) =>
           `<div class="scene-info"${i ? " hidden" : ""}>
             <a href="/${file}">${icon("pin")}${esc(name)} <span lang="zh-Hant">${zh}</span></a>
-            <a href="/credits.html#photo-${id}">AI illustration</a>
+            <a href="/credits.html#photo-${id}">Image notes</a>
           </div>`).join("")}</div>
         <div class="scene-switch" hidden>
           <button type="button" aria-label="Previous landscape">${icon("previous")}</button>
@@ -358,7 +394,7 @@ function pageMast(file, page) {
   if (article) {
     const jump = page.accessSection
       ? `<a class="button attention" href="#${esc(page.accessSection)}">${icon("alert")}Access notice</a>`
-      : `<a class="button" href="#guide-contents">In this guide ${icon("down")}</a>`;
+      : `<a class="button" href="#guide-contents">In this ${page.section === "articles" ? "article" : "guide"} ${icon("down")}</a>`;
     actions = `<div class="mast-actions">${jump}${route ? saveButton(route, true) : ""}</div>`;
   }
   if (file === "credits.html") actions = `<div class="mast-actions"><a class="arrow-link" href="#sources">Official planning sources ${icon("down")}</a></div>`;
@@ -398,6 +434,7 @@ function renderPage(file, page, body) {
   <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" sizes="180x180">
   ${unavailable ? "" : `<link rel="canonical" href="${esc(canonical)}">
   <meta property="og:type" content="${article ? "article" : "website"}"><meta property="og:locale" content="${page.lang === "zh-Hant-TW" ? "zh_TW" : "en_US"}">
+  ${page.section === "articles" ? `<meta property="article:section" content="${esc(page.topic)}"><meta property="article:published_time" content="${page.published}"><meta property="article:modified_time" content="${page.modified}">` : ""}
   <meta property="og:site_name" content="${esc(siteName)}"><meta property="og:url" content="${esc(canonical)}">
   <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(page.description)}">
   <meta property="og:image" content="${esc(shareUrl)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(shareAlt)}">
@@ -412,7 +449,7 @@ ${header(file)}
 </main>
 <footer class="footer" lang="en"><div class="shell foot-inner">
   <div><a class="wordmark" href="/">${logoImage(50)}<span>${brand}</span></a><p>An independent Taiwan mountain journal.</p></div>
-  <nav aria-label="Footer"><a href="/routes.html">Route index</a><a href="/faq.html">Hiking FAQ</a><a href="/editorial-policy.html">Editorial standards</a><a href="/credits.html">Image notes &amp; sources</a><a href="/usage-policy.html" lang="zh-Hant">使用規則</a></nav>
+  <nav aria-label="Footer"><a href="/routes.html">Route index</a><a href="/articles.html">Articles</a><a href="/faq.html">Hiking FAQ</a><a href="/editorial-policy.html">Editorial standards</a><a href="/credits.html">Image notes &amp; sources</a><a href="/usage-policy.html" lang="zh-Hant">使用規則</a></nav>
   <a class="to-top" href="#top" aria-label="Back to top">${icon("down")}</a>
 </div></footer>
 <p class="toast" lang="en" role="status" aria-live="polite"></p>

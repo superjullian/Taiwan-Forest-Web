@@ -6,6 +6,7 @@ import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { pages, faqGroups, sources } from "./editorial.mjs";
+import { articles } from "./articles.mjs";
 import { routeGroups, routeIndex } from "./route-index.mjs";
 import { validateCatalog } from "./validate.mjs";
 import { humanDate } from "./facts.mjs";
@@ -39,6 +40,8 @@ test("production links, dates, metadata and public inventory", () => {
   assert(!existsSync(join(root, "dist/scripts")));
   for (const [file, page] of Object.entries(pages)) {
     const html = read(file);
+    assert(!/AI[-\s]*(?:generated|illustration|生成|示意)|image-flag|image-label/i.test(html), file);
+    assert(html.includes('href="/articles.html"'), file);
     const canonical = origin + (file === "index.html" ? "/" : "/" + file);
     assert(sitemap.includes(`<loc>${canonical}</loc><lastmod>${page.modified.slice(0, 10)}</lastmod>`), file);
     assert(!html.includes("noindex"));
@@ -59,6 +62,7 @@ test("production links, dates, metadata and public inventory", () => {
         origin + "/assets/images/ai-" + page.image + "-1280.webp");
     }
     for (const image of [...graph, ...(node.hasPart ?? [])].filter(i => i["@type"] === "ImageObject")) {
+      assert.equal(image.creditText, "ABOVE 3,000");
       assert.equal(image.license, origin + "/usage-policy.html");
       assert.equal(image.acquireLicensePage, image.license + "#contact");
       assert(read("usage-policy.html").includes('id="contact"'));
@@ -82,6 +86,55 @@ User-agent: *
 Allow: /
 
 Sitemap: ${origin}/sitemap.xml`);
+});
+
+test("article directory, home links, timestamps and breadcrumbs match the visible stories", () => {
+  assert.equal(build({}).status, 0);
+  const graph = file => JSON.parse(read(file).match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])["@graph"];
+  const archive = graph("articles.html");
+  const list = archive.find(n => n["@type"] === "ItemList");
+  assert.equal(archive.find(n => n["@type"] === "CollectionPage").mainEntity["@id"], list["@id"]);
+  assert.equal(list.numberOfItems, articles.length);
+  assert.deepEqual(list.itemListElement.map(i => i.url), articles.map(a => origin + "/" + a.file));
+  const cards = file => [...read(file).matchAll(/<article class="story-card">[\s\S]*?<a href="\/([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(cards("articles.html"), articles.map(a => a.file));
+  assert.deepEqual(cards("index.html"), cards("articles.html").slice(0, 3));
+  assert.equal(pages["articles.html"].modified, articles.map(a => a.modified).sort().at(-1));
+  for (const { file, topic, published } of articles) {
+    const nodes = graph(file);
+    assert.equal(nodes.find(n => n["@type"] === "Article").articleSection, topic);
+    assert.equal(nodes.find(n => n["@type"] === "BreadcrumbList").itemListElement[1].item, origin + "/articles.html");
+    assert(read(file).includes('property="article:published_time" content="' + published + '"'));
+    assert(read(file).includes('href="/articles.html">Articles</a>'));
+    assert(!read(file).includes("data-save="));
+    assert(!read("routes.html").includes('href="/' + file + '"'));
+  }
+});
+
+test("each scheduled Taipei date accepts one Monday or Wednesday feature", () => {
+  const copy = structuredClone(pages);
+  const check = () => validateCatalog({ pages: copy, sources, photos, routeGroups, routeIndex, faqGroups });
+  const first = copy["taiwan-100-peaks-baiyue.html"];
+  const sample = { ...first, file: "test-article.html", title: "Test title", h1: "Test heading", description: "Test description" };
+  copy[sample.file] = sample;
+  assert.throws(check, /Duplicate article slot/);
+  sample.slot = "2026-12-13";
+  assert.throws(check, /invalid article slot/);
+  sample.slot = "2026-12-09";
+  check();
+  first.slot = sample.slot;
+  assert.throws(check, /Duplicate article slot/);
+});
+
+test("image labels cannot creep back into shared alt text or social previews", () => {
+  const file = join(root, "scripts/photos.json");
+  const original = readFileSync(file, "utf8");
+  try {
+    writeFileSync(file, original.replace('"alt": "', '"alt": "AI-generated illustration. '));
+    assert.match(build({}).stderr, /image label/);
+  } finally {
+    writeFileSync(file, original);
+  }
 });
 
 test("early morning releases keep the Taipei calendar day and support date-only entries", () => {

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { articles } from "./articles.mjs";
 
 const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Taipei" }).format(new Date());
 const types = new Set(["WebPage", "Article", "CollectionPage", "FAQPage", "AboutPage"]);
@@ -47,6 +48,10 @@ export function validateCatalog({ pages, photos, sources, routeIndex, routeGroup
     for (const key of ["place", "alt", "caption"]) required(photo[key], id + "." + key);
     refs(photo.sources, id);
   }
+  unique(articles.map(a => a.file), "article URL");
+  assert(articles.every(a => pages[a.file]?.section === "articles"), "Article URL conflicts with another page");
+  const stories = Object.values(pages).filter(page => page.section === "articles");
+  unique(stories.map(p => p.slot), "article slot");
   for (const [file, p] of Object.entries(pages)) {
     assert(/^[a-z0-9-]+\.html$/.test(file) && !["404.html", "article.html"].includes(file), file);
     assert(types.has(p.type) && (p.lang === undefined || ["en", "zh-Hant-TW"].includes(p.lang)), file);
@@ -62,7 +67,18 @@ export function validateCatalog({ pages, photos, sources, routeIndex, routeGroup
       publicationDate(p.published, file + ".published");
       const length = Math.min(p.published.length, p.modified.length);
       assert(p.published.slice(0, length) <= p.modified.slice(0, length), file + " publication date");
-      assert(routeIndex.some(r => r.key.split("#")[0] === file), file + " missing from directory");
+      const inRoutes = routeIndex.some(r => r.key.split("#")[0] === file);
+      if (p.section === "articles") {
+        assert(!inRoutes && p.file === file, file + " article directory");
+        required(p.topic, file + ".topic");
+        required(p.chineseName, file + ".chineseName");
+        if (p.slot !== "launch") {
+          date(p.slot, file + ".slot");
+          assert([1, 3].includes(new Date(p.slot).getUTCDay()) && p.slot <= p.published.slice(0, 10), file + " invalid article slot");
+        }
+      } else {
+        assert(inRoutes, file + " missing from directory");
+      }
     }
     if (p.type === "Article" || file === "routes.html") date(p.reviewed, file + ".reviewed");
   }
@@ -93,6 +109,7 @@ export function validateOutput({ documents, origin, exists, redirects, preview }
   const assets = new Set();
   for (const [path, html] of documents) {
     assert(!/\b(?:undefined|NaN)\b|{{|localhost|\.vercel\.app/.test(html), path + " unresolved output");
+    assert(!/\bAI[\s-]*(?:generated|illustration|image|artwork)\b|AI\s*(?:生成|示意)/i.test(html), path + " image label");
     const anchors = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
     unique(anchors, path + " id");
     ids.set(path, new Set(anchors));
