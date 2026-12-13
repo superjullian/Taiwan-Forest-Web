@@ -4,64 +4,125 @@
   "installCommand": "",
   "buildCommand": "node scripts/build.mjs",
   "outputDirectory": "dist",
-  "trailingSlash": false,
   "headers": [
     {
       "source": "/routes.html",
-      "has": [{ "type": "query", "key": "q" }],
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+      "has": [
+        {
+          "type": "query",
+          "key": "q"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
     },
     {
       "source": "/routes.html",
-      "has": [{ "type": "query", "key": "saved" }],
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+      "has": [
+        {
+          "type": "query",
+          "key": "saved"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
     },
     {
       "source": "/assets/fonts/(.*).woff2",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, must-revalidate" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, must-revalidate"
+        }
+      ]
     }
   ],
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "taiwan-forest-web.vercel.app" }],
-      "destination": "https://taiwan-forest.com/:path*",
+      "source": "/index.html",
+      "destination": "https://taiwan-forest.com/",
       "permanent": true
     },
     {
-      "source": "/index.html",
-      "destination": "/",
+      "source": "/index.html/",
+      "destination": "https://taiwan-forest.com/",
       "permanent": true
     },
     {
       "source": "/article.html",
-      "destination": "/yushan-permit-guide.html",
+      "destination": "https://taiwan-forest.com/yushan-permit-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/article.html/",
+      "destination": "https://taiwan-forest.com/yushan-permit-guide.html",
       "permanent": true
     },
     {
       "source": "/assets/images/hero-ridge.jpg",
-      "destination": "/assets/images/ai-chilai-1280.webp",
+      "destination": "https://taiwan-forest.com/assets/images/ai-chilai-1280.webp",
       "permanent": true
     },
     {
       "source": "/assets/images/article-chilai-ridge.jpg",
-      "destination": "/assets/images/ai-chilai-north-1280.webp",
+      "destination": "https://taiwan-forest.com/assets/images/ai-chilai-north-1280.webp",
       "permanent": true
     },
     {
       "source": "/assets/images/film-yushan-sunrise.jpg",
-      "destination": "/assets/images/ai-yushan-light-1280.webp",
+      "destination": "https://taiwan-forest.com/assets/images/ai-yushan-light-1280.webp",
       "permanent": true
     },
     {
       "source": "/assets/images/route-day-hikes.jpg",
-      "destination": "/assets/images/ai-taroko-1280.webp",
+      "destination": "https://taiwan-forest.com/assets/images/ai-taroko-1280.webp",
       "permanent": true
     },
     {
       "source": "/assets/images/field-test-pack.jpg",
-      "destination": "/assets/images/ai-yushan-trail-1280.webp",
+      "destination": "https://taiwan-forest.com/assets/images/ai-yushan-trail-1280.webp",
       "permanent": true
+    },
+    {
+      "source": "/:path(.+)/",
+      "destination": "https://taiwan-forest.com/:path",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "taiwan-forest-web.vercel.app"
+        }
+      ],
+      "destination": "https://taiwan-forest.com/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "taiwan-forest-web.vercel.app"
+        }
+      ],
+      "destination": "https://taiwan-forest.com/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/404.html",
+      "destination": "/404"
     }
   ]
 }
